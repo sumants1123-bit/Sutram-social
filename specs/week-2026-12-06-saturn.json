@@ -1,0 +1,283 @@
+{
+ "id": "week-2026-12-06-saturn",
+ "look": "night",
+ "kicker": "Week ahead · 7 to 13 December",
+ "slides": [
+  {
+   "type": "cover",
+   "orbs": [
+    {
+     "kind": "saturn",
+     "r": 120
+    }
+   ],
+   "title": "Saturn turns\nforward",
+   "titlesize": 112,
+   "subtitle": "Thursday 10 December · what moves again for you",
+   "subsize": 42
+  },
+  {
+   "type": "stack",
+   "label": "What happens",
+   "title": "It stops, then\nwalks on",
+   "titlesize": 84,
+   "linesize": 39,
+   "items": [
+    [
+     "26 July to 10 December",
+     "Saturn walked backward in Pisces"
+    ],
+    [
+     "Thursday 10 December, about 7:30 PM",
+     "It stands still, then turns forward"
+    ],
+    [
+     "Until 2 June 2027",
+     "Forward through the rest of Pisces, then into Aries"
+    ]
+   ],
+   "body": [
+    "In R. G. Rao’s Nadi table Saturn stands for profession, the sincere worker and slowness."
+   ],
+   "bodysize": 34,
+   "note": "Times for Toronto · Rao, Fundamentals of Rao’s System of Nadi Astrology, ch. 7"
+  },
+  {
+   "type": "text",
+   "art": {
+    "kind": "loop",
+    "size": 930,
+    "mode": "turn"
+   },
+   "motion": "still",
+   "label": "Why it seems to walk backward",
+   "title": "We overtake it",
+   "titlesize": 84,
+   "body": [
+    "Earth circles the Sun on the inside track, faster than Saturn. As we pass, Saturn seems to slide back against the stars, like a slower car when you overtake it."
+   ],
+   "bodysize": 34,
+   "closing": "It crossed the same stretch of Pisces three times",
+   "closingsize": 40,
+   "note": "Plain astronomy · degrees of Pisces"
+  },
+  {
+   "type": "stack",
+   "label": "What the Nadi books say",
+   "title": "Still, then\nforward",
+   "titlesize": 84,
+   "linesize": 36,
+   "items": [
+    [
+     "A graha standing still",
+     "Its stillness decides how strongly it acts on the others."
+    ],
+    [
+     "A graha walking backward",
+     "It brings the results of past actions quickly, and it also looks into the sign behind it."
+    ],
+    [
+     "Saturn walking backward",
+     "Goals left idle come back to be tried again."
+    ]
+   ],
+   "closing": "Sutram’s reading: on Thursday the review ends and the slow work moves on",
+   "closingsize": 38,
+   "note": "J. Kumar, Nadi Jyotisha, ch. 3 and 4 · 100 Nadi Sutras, p. 29 · Rao, Fundamentals, ch. 12"
+  },
+  {
+   "type": "text",
+   "art": {
+    "kind": "zodiac",
+    "size": 600,
+    "count_from": 1,
+    "good": [
+     3,
+     6,
+     11
+    ],
+    "lit": [
+     11
+    ],
+    "moon": true,
+    "mode": "count"
+   },
+   "motion": "still",
+   "label": "Find your house",
+   "title": "Count from your Moon",
+   "titlesize": 78,
+   "body": [
+    "Your Moon sign is the sign the Moon was in at your birth. Call it 1 and count on to Pisces. Taurus Moon: Pisces is the 11th."
+   ],
+   "bodysize": 33,
+   "closing": "Ringed: Saturn’s good houses, 3rd, 6th, 11th",
+   "closingsize": 36,
+   "note": "Phaladeepika 26.22 to 23"
+  },
+  {
+   "type": "grid",
+   "cols": 2,
+   "cellsize": 42,
+   "celltext": 29,
+   "celllab": 19,
+   "cellpad": 22,
+   "note": "Gold: a good house for Saturn, Phaladeepika 26.22 to 23 · the lines are Sutram’s reading",
+   "label": "Your Moon sign · from Thursday",
+   "title": "Aries to Virgo",
+   "cells": [
+    [
+     "Aries Moon",
+     "Saturn in your 12th",
+     "Moving again: plans abroad, old expenses",
+     false
+    ],
+    [
+     "Taurus Moon",
+     "Saturn in your 11th",
+     "Moving again: delayed gains, group plans",
+     true
+    ],
+    [
+     "Gemini Moon",
+     "Saturn in your 10th",
+     "Moving again: a stalled work goal",
+     false
+    ],
+    [
+     "Cancer Moon",
+     "Saturn in your 9th",
+     "Moving again: travel, study, paperwork",
+     false
+    ],
+    [
+     "Leo Moon",
+     "Saturn in your 8th",
+     "Moving again: shared money, old debts",
+     false
+    ],
+    [
+     "Virgo Moon",
+     "Saturn in your 7th",
+     "Moving again: a partnership decision",
+     false
+    ]
+   ]
+  },
+  {
+   "type": "grid",
+   "cols": 2,
+   "cellsize": 42,
+   "celltext": 29,
+   "celllab": 19,
+   "cellpad": 22,
+   "note": "Gold: a good house for Saturn, Phaladeepika 26.22 to 23 · the lines are Sutram’s reading",
+   "label": "Your Moon sign · from Thursday",
+   "title": "Libra to Pisces",
+   "cells": [
+    [
+     "Libra Moon",
+     "Saturn in your 6th",
+     "Moving again: daily work, a long dispute",
+     true
+    ],
+    [
+     "Scorpio Moon",
+     "Saturn in your 5th",
+     "Moving again: a creative or study project",
+     false
+    ],
+    [
+     "Sagittarius Moon",
+     "Saturn in your 4th",
+     "Moving again: home and property matters",
+     false
+    ],
+    [
+     "Capricorn Moon",
+     "Saturn in your 3rd",
+     "Moving again: your own effort, a skill",
+     true
+    ],
+    [
+     "Aquarius Moon",
+     "Saturn in your 2nd",
+     "Moving again: money plans, savings",
+     false
+    ],
+    [
+     "Pisces Moon",
+     "Saturn in your 1st",
+     "Moving again: your own direction",
+     false
+    ]
+   ]
+  },
+  {
+   "type": "stack",
+   "label": "Also this week",
+   "title": "Two more turns",
+   "titlesize": 84,
+   "linesize": 38,
+   "items": [
+    [
+     "Tuesday 8 December, about 8 PM",
+     "New Moon in Scorpio: the Sun and Moon meet"
+    ],
+    [
+     "Saturday 12 December, about 7:30 PM",
+     "Jupiter stands still in Leo and turns backward, until 13 April"
+    ],
+    [
+     "Sutram’s reading",
+     "Finish with Saturn, review with Jupiter"
+    ]
+   ],
+   "note": "Times for Toronto"
+  },
+  {
+   "type": "stack",
+   "label": "What it does not mean",
+   "title": "Read it wisely",
+   "titlesize": 82,
+   "linesize": 37,
+   "items": [
+    [
+     "Not one day",
+     "Saturn barely moves from 5 to 15 December. The change builds slowly."
+    ],
+    [
+     "Not your whole chart",
+     "Your rising sign, your dasha (the graha period you are in) and your birth grahas change the picture."
+    ],
+    [
+     "Not fixed fate",
+     "A harder house asks for care in that part of life."
+    ]
+   ],
+   "note": "Sutram’s reading"
+  },
+  {
+   "type": "rows",
+   "label": "Your turn",
+   "title": "Check your own chart",
+   "titlesize": 80,
+   "items": [
+    [
+     "1",
+     "Find your Moon sign: ask your chart at asksutram.com"
+    ],
+    [
+     "2",
+     "Count from it to Pisces: that house is where Saturn works"
+    ],
+    [
+     "3",
+     "Look for birth grahas between 13° and 21° of Pisces: Saturn crosses them three times"
+    ]
+   ],
+   "closing": "Ask what Saturn’s turn means for you at asksutram.com",
+   "closingsize": 40,
+   "note": "Weekly newsletter · sutram.ca/newsletter"
+  }
+ ]
+}

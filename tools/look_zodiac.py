@@ -15,6 +15,8 @@ skywheel(P, size, grahas, ...)  (28 Nov 2026, for the Nadi lesson "Which graha a
     on the line between the two signs. One or more grahas can be ringed and named outside the ring (the question they answer),
     or one graha can be ringed with the signs around it lit: its own, one ahead, one behind, the one across.
     mode 'asks': the questions light one after the other. mode 'around': the signs around the graha light one after the other.
+loop(P, size, graha, ...)  (28 Nov 2026, for the week ahead of 7 to 13 Dec) a graha's backward loop laid flat in three lanes:
+    forward, backward, forward again over the same stretch of a sign. mode 'turn': the graha runs the path once.
 
 Every drawing is made in its finished state, which is the still; MOTION (appended to the page by tools/render_look.py)
 moves it and comes back to that state at the end of the 8 s loop."""
@@ -257,6 +259,43 @@ def skywheel(P, size=700, grahas=None, asks=(), focus=None, around=(), mode='', 
             f'<defs>{"".join(defs)}</defs>{"".join(o)}</svg></div>')
 
 
+# ------------------------------------------------------------------ a graha's backward loop, laid flat (28 Nov 2026)
+def loop(P, size=900, graha='Saturn', back='26 July, at 20.5°: it turned back', turn='Thursday 10 December, at 13.7°: it turns forward',
+         lanes=('April to July · forward', 'July to December · backward', 'December to March · forward again'), mode=''):
+    """the same stretch of one sign crossed three times: forward (top lane), backward (middle), forward again (bottom).
+    The still has the graha standing at the second turn. mode 'turn': it runs the whole path once, slows into each turn
+    and waits at the second one."""
+    night = P['name'] == 'night'; ab, day, ngt = GRAHA[graha]; col = ngt if night else day
+    X0, X1, Y = -75.0, 75.0, 24.0; o = []
+    faint = P['mute']; ink = P['ink']
+    o.append(f'<path d="M-104,{-Y} L{X1},{-Y} A12,12 0 0 1 {X1},0" fill="none" stroke="{faint}" stroke-width="2.2" stroke-linecap="round"/>')
+    o.append(f'<path d="M{X1},0 L{X0},0 A12,12 0 0 0 {X0},{Y}" fill="none" stroke="{P["terra"]}" stroke-width="2.6" stroke-linecap="round"/>')
+    o.append(f'<path d="M{X0},{Y} L104,{Y}" fill="none" stroke="{P["brass"]}" stroke-width="2.6" stroke-linecap="round"/>')
+    head = lambda x, y, d, c: f'<path d="M{x + 5 * d:.1f},{y} L{x - 3 * d:.1f},{y - 4.4} L{x - 3 * d:.1f},{y + 4.4} Z" fill="{c}"/>'
+    o += [head(-10, -Y, 1, faint), head(0, 0, -1, P['terra']), head(22, Y, 1, P['brass']), head(104, Y, 1, P['brass'])]
+    small = lambda x, y, t, c, anchor='middle': (f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="Inter" font-weight="600" font-size="6.1" '
+                                                 f'letter-spacing="1" fill="{c}">{t.upper()}</text>')
+    o += [small(-14, -Y - 6, lanes[0], faint), small(0, -6, lanes[1], P['terra']), small(30, Y - 6, lanes[2], P['brass'])]
+    tag = lambda x, y, t, anchor: (f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="Cormorant Garamond" font-style="italic" font-weight="600" '
+                                   f'font-size="10.5" fill="{ink}">{t}</text>')
+    o += [tag(104, -Y - 16, back, 'end'), tag(-104, Y + 19, turn, 'start')]
+    for x, y in ((X1 + 12, -Y / 2), (X0 - 12, Y / 2)): o.append(f'<circle cx="{x}" cy="{y}" r="2.6" fill="{P["paper"]}" stroke="{ink}" stroke-width="1.2"/>')
+    # the path the graha runs, as points: top lane, right turn, middle lane, left turn (to the tip, where it waits), bottom lane
+    pts = [(-104 + (X1 + 104) * k / 29, -Y) for k in range(30)]
+    pts += [(X1 + 12 * math.sin(math.pi * k / 10), -Y + 12 * (1 - math.cos(math.pi * k / 10))) for k in range(1, 10)]
+    pts += [(X1 - (X1 - X0) * k / 29, 0.0) for k in range(30)]
+    pts += [(X0 - 12 * math.sin(math.pi * k / 12), 12 * (1 - math.cos(math.pi * k / 12))) for k in range(1, 12)]
+    tip = 30 + 9 + 30 + 5          # the point furthest left: the turn itself
+    pts += [(X0 + (60 - X0) * k / 19, Y) for k in range(20)]
+    sx, sy = pts[tip]
+    o.append(f'<g class="lpg" data-tip="{tip}" data-pts="{";".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" transform="translate({sx:.2f} {sy:.2f})">'
+             f'<circle r="13" fill="{col}" opacity=".2"/><circle r="8" fill="{col}"/>'
+             f'<text y="2.9" text-anchor="middle" font-family="Inter" font-weight="700" font-size="8.3" fill="{_ink_on(col)}">{ab}</text></g>')
+    VX, VY0, VY1 = 112, -Y - 30, Y + 26; h = size * (VY1 - VY0) / (2 * VX)
+    return (f'<div class="loopw" data-mode="{mode}" style="position:relative;flex:0 0 auto;width:{size:.1f}px;height:{h:.1f}px">'
+            f'<svg viewBox="{-VX} {VY0} {2 * VX} {VY1 - VY0}" width="{size:.1f}" height="{h:.1f}" style="display:block;overflow:visible;font-variant-numeric:lining-nums">{"".join(o)}</svg></div>')
+
+
 MOTION = r"""(function(){
 const sm=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)};
 const pt=(r,a)=>{a=a*Math.PI/180;return [r*Math.sin(a),-r*Math.cos(a)]};
@@ -298,5 +337,13 @@ function skw(W,t){   // still: all there. 0.5-1.0 s the marks go and the grahas 
  const out=sm(.5,1.0,t), back=sm(6.9,7.5,t), T0=1.4, D=(6.2-T0)/W.n, on=k=>k<0?1:sm(T0+k*D,T0+k*D+.5,t);
  W.st.forEach(e=>e.setAttribute('opacity',(1-out+Math.min(out,on(+e.dataset.step))).toFixed(3)));
  W.d.forEach(e=>{const k=+e.dataset.s, v=k>=99?back:Math.max(on(k),back); e.setAttribute('opacity',(1-.74*(out-Math.min(out,v))).toFixed(3));});}
-const prev=window.__fab; window.__fab=function(t){if(prev)prev(t); zods.forEach(Z=>zod(Z,t)); pws.forEach(W=>pw(W,t)); sks.forEach(W=>skw(W,t));};
+const lps=[...document.querySelectorAll('.body .loopw')].map(W=>{const g=W.querySelector('.lpg');return {mode:W.dataset.mode,g,tip:+g.dataset.tip,p:g.dataset.pts.split(';').map(q=>q.split(',').map(Number))}});
+function lpw(W,t){   // still: standing at the second turn. 0.5-0.9 s it goes; 1.0 s it starts on the top lane, turns back at 2.6 s, reaches the second turn at 5.0 s, waits to 5.9 s, walks on to 7.0 s; 7.5-8 s back to the still
+ if(W.mode!=='turn')return;
+ const K=[[1.0,0],[2.3,29],[2.9,39],[4.6,69],[5.0,W.tip],[5.9,W.tip],[7.0,W.p.length-1]];
+ let i=W.tip; if(t>=1.0&&t<7.4){i=W.p.length-1; for(let k=0;k<K.length-1;k++){if(t>=K[k][0]&&t<K[k+1][0]){const u=sm(K[k][0],K[k+1][0],t);i=K[k][1]+(K[k+1][1]-K[k][1])*u;break;}}}
+ const a=Math.floor(i),b=Math.min(W.p.length-1,a+1),f=i-a,x=W.p[a][0]+(W.p[b][0]-W.p[a][0])*f,y=W.p[a][1]+(W.p[b][1]-W.p[a][1])*f;
+ W.g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+ W.g.setAttribute('opacity',(1-(sm(.5,.9,t)-sm(1.0,1.3,t))-(sm(7.0,7.4,t)-sm(7.5,7.9,t))).toFixed(3));}
+const prev=window.__fab; window.__fab=function(t){if(prev)prev(t); zods.forEach(Z=>zod(Z,t)); pws.forEach(W=>pw(W,t)); sks.forEach(W=>skw(W,t)); lps.forEach(W=>lpw(W,t));};
 window.__fab(0);})();"""

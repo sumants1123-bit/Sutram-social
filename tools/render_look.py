@@ -63,6 +63,9 @@ def art_html(a, P, s=1.0):
     if a['kind'] == 'sky':      # 28 Nov 2026: the nine grahas in the twelve signs, a question's graha and the signs around it
         k = {x: a[x] for x in ('grahas', 'asks', 'focus', 'around', 'mode', 'tag_size', 'disc_r', 'name_size', 'marks') if x in a}
         return Z.skywheel(P, a.get('size', 700) * s, **k)
+    if a['kind'] == 'loop':     # 28 Nov 2026: a graha's backward loop laid flat in three lanes
+        k = {x: a[x] for x in ('graha', 'back', 'turn', 'lanes', 'mode') if x in a}
+        return Z.loop(P, a.get('size', 900) * s, **k)
     raise ValueError(a['kind'])
 
 
