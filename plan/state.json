@@ -1749,6 +1749,23 @@
   "thin_versions": "lesson22-its-graha and sutra-10th-house stay paused in Buffer drafts (week48.paused_23nov); not deleted.",
   "site_feed": "plan/week49.json: 3 rows added (62 rows).",
   "left": "Thread part 5 'Your body type' stays paused for later.",
-  "next_batch": "plan/batch_5dec_prompt.txt, Sat 5 Dec 7 PM Toronto, for 7 to 13 Dec: Mon rule 14 standing still as the week's video (cream), Wed the 11th house (cream), Fri Nachiketa and Death (dark), Sun week ahead 14 to 20 Dec (cream)."
+  "next_batch": "plan/batch_5dec_prompt.txt, Sat 5 Dec 7 PM Toronto, for 7 to 13 Dec: Mon rule 14 standing still as the week's video (cream), Wed the 11th house (cream), Fri Nachiketa and Death (dark), Sun week ahead 14 to 20 Dec (cream).",
+  "extra_post_1dec": {
+   "what": "Rhythm+ in one glance: the explainer film, Instagram cut (29 s). Not one of the four weekly posts.",
+   "why": "Sumant, 29 Nov 12:33 PM Toronto: 'Love the rhythm video, and you can post as well on Instagram'",
+   "id": "rhythm-plus",
+   "files": "posts/rhythm-plus/rhythm-plus-1.mp4 and -1.jpg, captions/rhythm-plus.txt, commit e10dae5",
+   "instagram": {
+    "buffer_post": "6b0c6416ccd886702816c5b8",
+    "due": "Tue 1 Dec 2026 6:30 PM Toronto",
+    "type": "reel, shared to feed, thumbnailOffset 27500"
+   },
+   "x": "not posted (he said Instagram)",
+   "site_feed": "no row (it is not a lesson, sutra, thread or sky post)",
+   "look": "cream",
+   "grid": "An extra post: the grid count is one higher from Tue 1 Dec on (Tue 6, Wed 2 Dec 7, Fri 4 Dec 8, Sun 6 Dec 9 dark). Looks for 7 to 13 Dec stay as planned: cream, cream, dark, cream, counted every third from Sun 6 Dec's dark.",
+   "truth_checks": "No 'note before each date' (date emails are off on the site). The Month step shows three best days, as the live page does; the month calendar is not built yet. 'Your people: three more charts' is live. Values are the made-up test chart, tagged example. No price.",
+   "generator": "kept outside this repo with the redesign boards (make_reel.py, from make_film.py)"
+  }
  }
 }
