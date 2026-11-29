@@ -55,13 +55,13 @@ def art_html(a, P, s=1.0):
         inner = orb_box({'kind': 'moon', 'r': a['moon']}, P, s) if a.get('moon') else ''
         return A.wheel(P, a.get('size', 520) * s, a.get('lit'), a.get('mode', ''), a.get('pick'), a.get('quarters', False), a.get('dot', False), inner, a.get('hole', .6))
     if a['kind'] == 'zodiac':   # 24 Nov 2026: the twelve signs, Rahu and Ketu (tools/look_zodiac.py)
-        k = {x: a[x] for x in ('rahu', 'ketu', 'rahu_from', 'ketu_from', 'count_from', 'good', 'lit', 'mode', 'labels', 'name_size', 'num_size', 'node_r', 'node_at', 'moon', 'tags', 'tag_size') if x in a}
+        k = {x: a[x] for x in ('rahu', 'ketu', 'rahu_from', 'ketu_from', 'count_from', 'good', 'lit', 'mode', 'labels', 'name_size', 'num_size', 'node_r', 'node_at', 'moon', 'tags', 'tag_size', 'rising') if x in a}
         return Z.zodiac(P, a.get('size', 760) * s, **k)
     if a['kind'] == 'strip':    # 24 Nov 2026: the sky laid flat, the Sun's path and the Moon's path crossing at Rahu and Ketu
         k = {x: a[x] for x in ('mode', 'amp', 'labels', 'tag_size') if x in a}
         return Z.strip(P, a.get('size', 920) * s, **k)
     if a['kind'] == 'sky':      # 28 Nov 2026: the nine grahas in the twelve signs, a question's graha and the signs around it
-        k = {x: a[x] for x in ('grahas', 'asks', 'focus', 'around', 'mode', 'tag_size', 'disc_r', 'name_size') if x in a}
+        k = {x: a[x] for x in ('grahas', 'asks', 'focus', 'around', 'mode', 'tag_size', 'disc_r', 'name_size', 'marks') if x in a}
         return Z.skywheel(P, a.get('size', 700) * s, **k)
     raise ValueError(a['kind'])
 

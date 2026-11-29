@@ -57,7 +57,7 @@ def _tag(name, x, y, P, size, cls='zt', extra=''):
 
 
 def zodiac(P, size=760, rahu=None, ketu=None, rahu_from=None, ketu_from=None, count_from=None, good=(), lit=(), mode='',
-           labels=True, name_size=10.6, num_size=15.0, node_r=8.0, node_at=None, moon=False, tags=True, tag_size=10.5, inner=''):
+           labels=True, name_size=10.6, num_size=15.0, node_r=8.0, node_at=None, moon=False, tags=True, tag_size=10.5, inner='', rising=False):
     """size in px. rahu, ketu, rahu_from, ketu_from: sidereal longitudes. count_from: index of the Moon sign (Aries 0).
     good: house numbers to ring. lit: sign indices drawn warm. node_at: radius where Rahu and Ketu stand."""
     R1, R0 = 100.0, 72.0; gap = 1.1; o = []; uid = f'{int(size)}{len(lit)}{count_from}{mode}'
@@ -119,6 +119,11 @@ def zodiac(P, size=760, rahu=None, ketu=None, rahu_from=None, ketu_from=None, co
         o.append(f'<g class="zmoon" transform="translate({mx:.2f} {my:.2f})"><circle r="{node_r + 1:.1f}" fill="#FBF3E2" stroke="{P["brass"]}" stroke-width="1.2"/>'
                  f'<path d="M-2.4,-6 A6.4,6.4 0 1 0 -2.4,6 A5,5 0 1 1 -2.4,-6 Z" fill="{P["brass"]}" opacity=".6"/></g>')
         if tags: o.append(_tag('your Moon', mx, my + node_r + tag_size * 1.05, P, tag_size * .9))
+    if rising and count_from is not None:   # 28 Nov 2026: houses counted from the rising sign (the 10th house Sutra)
+        mx, my = _xy(rn_node, count_from * 30)
+        o.append(f'<g class="zmoon" transform="translate({mx:.2f} {my:.2f})"><circle r="{node_r + 1:.1f}" fill="{"#FBF3E2" if P["name"] == "day" else "#1C1611"}" stroke="{P["brass"]}" stroke-width="1.2"/>'
+                 f'<path d="M0,{-node_r * .55:.2f} L{node_r * .52:.2f},{node_r * .36:.2f} L{-node_r * .52:.2f},{node_r * .36:.2f} Z" fill="{P["terra"]}"/></g>')
+        if tags: o.append(_tag('rising sign', mx, my + node_r + tag_size * 1.05, P, tag_size * .9))
     V = 106
     mid = f'<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);line-height:0">{inner}</div>' if inner else ''
     return (f'<div class="zodw" data-mode="{mode}" style="position:relative;flex:0 0 auto;width:{size:.1f}px;height:{size:.1f}px">'
@@ -194,7 +199,7 @@ def _outer(word, ang, size, R=100.0):
     return x, by, anchor, (x0, by - size * .78, x0 + w, by + size * .26)
 
 
-def skywheel(P, size=700, grahas=None, asks=(), focus=None, around=(), mode='', tag_size=13.5, disc_r=8.0, name_size=10.6):
+def skywheel(P, size=700, grahas=None, asks=(), focus=None, around=(), mode='', tag_size=13.5, disc_r=8.0, name_size=10.6, marks=()):
     """size: the width in px of the ring itself. grahas: {name: sidereal longitude}.
     asks: [[graha, word]]: each is ringed, its sign lit, and the word written outside the ring.
     focus, around: the focus graha is ringed; around is [[signs ahead of it (0, 1, 11, 6), word]]: each of those signs is lit and named,
@@ -204,12 +209,14 @@ def skywheel(P, size=700, grahas=None, asks=(), focus=None, around=(), mode='', 
     warm = 'rgba(217,165,122,.2)' if night else '#FFF1D2'; base = 'rgba(255,240,214,.05)' if night else '#FFFFFF'
     pos = sky_places(grahas); sign_of = {g: int(l // 30) % 12 for g, l in grahas.items()}
     steps = []          # (sign index, word, [grahas ringed]) one per step
-    if asks: steps = [(sign_of[g], w, [g]) for g, w in asks]
+    if marks: steps = [(k, w, list(gs)) for k, w, gs in marks]   # [[sign index, word or '', [grahas to ring]]]: full control
+    elif asks: steps = [(sign_of[g], w, [g]) for g, w in asks]
     elif focus:
         for off, w in around:
             k = (sign_of[focus] + off) % 12
             steps.append((k, w, [g for g in grahas if sign_of[g] == k and g != focus and not pos[g][2]]))
-    lit = {k: i for i, (k, _w, _g) in enumerate(steps)}
+    lit = {}
+    for i, (k, _w, _g) in enumerate(steps): lit.setdefault(k, i)
     for k, s in enumerate(SIGNS):
         a0 = k * 30 - 15 + gap / 2; a1 = k * 30 + 15 - gap / 2
         o.append(f'<path d="{_wedge(R0, R1, a0, a1)}" fill="{base}" stroke="{P["line"]}" stroke-width="1.1"/>')
@@ -240,6 +247,7 @@ def skywheel(P, size=700, grahas=None, asks=(), focus=None, around=(), mode='', 
             o.append(f'<circle data-step="{st}" cx="{x:.2f}" cy="{y:.2f}" r="{disc_r + (3.6 if g == focus else 3.0):.2f}" fill="none" stroke="{P["terra"] if g == focus else P["brass"]}" stroke-width="{2.2 if g == focus else 1.7}"/>')
     box = [-106.0, -106.0, 106.0, 106.0]
     for i, (k, w, _g) in enumerate(steps):
+        if not w: continue
         x, y, anchor, bb = _outer(w, k * 30, tag_size)
         o.append(f'<text data-step="{i}" x="{x:.2f}" y="{y:.2f}" text-anchor="{anchor}" font-family="Cormorant Garamond" font-style="italic" font-weight="600" font-size="{tag_size}" fill="{P["terra"]}">{w}</text>')
         box = [min(box[0], bb[0] - 2), min(box[1], bb[1] - 2), max(box[2], bb[2] + 2), max(box[3], bb[3] + 2)]
