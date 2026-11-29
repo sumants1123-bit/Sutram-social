@@ -1,0 +1,357 @@
+{
+ "id": "lesson22-which-graha",
+ "look": "night",
+ "kicker": "Nadi lesson 22 · Reading a chart",
+ "slides": [
+  {
+   "type": "cover",
+   "orbs": [
+    {
+     "kind": "saturn",
+     "r": 64
+    },
+    {
+     "kind": "mercury",
+     "r": 56
+    },
+    {
+     "kind": "venus",
+     "r": 66
+    }
+   ],
+   "orbgap": 34,
+   "motion": "rise",
+   "title": "Which graha answers\nyour question?",
+   "titlesize": 98,
+   "subtitle": "Where a Nadi reading begins",
+   "subsize": 46
+  },
+  {
+   "type": "text",
+   "label": "The rule",
+   "title": "Start with its graha",
+   "titlesize": 92,
+   "body": [
+    "Nadi (NAA-dee) is an Indian school of chart reading. This series follows the books of R. G. Rao.",
+    "Its first move: to read one part of your life, find the graha that stands for it.",
+    "That graha is its karaka (KAA-ra-ka), Sanskrit for “the one who does”."
+   ],
+   "bodysize": 37,
+   "closing": "Work has a graha. So does study. So does your mother.",
+   "closingsize": 42,
+   "note": "R. G. Rao, Bhrigu Nandi Nadi, author’s introduction"
+  },
+  {
+   "type": "stack",
+   "label": "Why start there",
+   "title": "Two ways into a chart",
+   "titlesize": 84,
+   "linesize": 39,
+   "items": [
+    [
+     "The house way",
+     "Start at the rising sign and count houses. Work is the 10th house."
+    ],
+    [
+     "The Nadi way",
+     "Start at the graha. Work is Saturn, wherever Saturn sits."
+    ]
+   ],
+   "body": [
+    "Rao writes that the rising sign is not the main factor. A later Nadi book adds that the karakas carry the most weight.",
+    "Sutram’s reading: the house is the place, the graha is the one who acts."
+   ],
+   "bodysize": 34,
+   "closing": "A graha keeps its sign for days or years. The rising sign changes about every two hours.",
+   "closingsize": 38,
+   "note": "Rao, Bhrigu Nandi Nadi, introduction · J. Kumar, 100 Nadi Sutras, p. 33"
+  },
+  {
+   "type": "grid",
+   "cols": 2,
+   "cellsize": 46,
+   "celltext": 29,
+   "celllab": 20,
+   "cellpad": 14,
+   "label": "Rao’s table · what you ask about",
+   "title": "Find your question",
+   "titlesize": 84,
+   "cellorbs": [
+    {
+     "kind": "saturn",
+     "r": 22
+    },
+    {
+     "kind": "mercury",
+     "r": 24
+    },
+    {
+     "kind": "venus",
+     "r": 25
+    },
+    {
+     "kind": "jupiter",
+     "r": 27
+    },
+    {
+     "kind": "venus",
+     "r": 25
+    },
+    {
+     "kind": "moon",
+     "r": 24,
+     "illum": 1.0
+    }
+   ],
+   "cells": [
+    [
+     "Work",
+     "Saturn",
+     "profession"
+    ],
+    [
+     "Study, business",
+     "Mercury",
+     "education, knowledge"
+    ],
+    [
+     "Marriage",
+     "Venus",
+     "the wife · a husband is read from Mars"
+    ],
+    [
+     "Children",
+     "Jupiter",
+     "also your teacher and guide"
+    ],
+    [
+     "Money, home",
+     "Venus",
+     "wealth, the house, luxury"
+    ],
+    [
+     "Your mind",
+     "The Moon",
+     "the mind, changes"
+    ]
+   ],
+   "note": "R. G. Rao, Fundamentals, ch. 7 · Bhrigu Nandi Nadi, introduction"
+  },
+  {
+   "type": "grid",
+   "cols": 2,
+   "cellsize": 44,
+   "celltext": 28,
+   "celllab": 20,
+   "cellpad": 20,
+   "label": "Rao’s table · who you ask about",
+   "title": "Find the person",
+   "titlesize": 84,
+   "cells": [
+    [
+     "Father",
+     "The Sun",
+     ""
+    ],
+    [
+     "Mother",
+     "The Moon",
+     ""
+    ],
+    [
+     "Wife",
+     "Venus",
+     ""
+    ],
+    [
+     "Husband",
+     "Mars",
+     "in a woman’s chart"
+    ],
+    [
+     "Teacher, guide",
+     "Jupiter",
+     ""
+    ],
+    [
+     "Friends",
+     "Mercury",
+     ""
+    ],
+    [
+     "Brothers",
+     "Saturn, Mars, Mercury",
+     "the elder, the second, the third"
+    ],
+    [
+     "You yourself",
+     "Jupiter or Venus",
+     "a man’s chart · a woman’s chart"
+    ]
+   ],
+   "note": "Rao, Fundamentals of Rao’s System of Nadi Astrology, ch. 7"
+  },
+  {
+   "type": "text",
+   "art": {
+    "kind": "sky",
+    "size": 620,
+    "grahas": {
+     "Sun": 224.26,
+     "Moon": 127.36,
+     "Mars": 127.59,
+     "Mercury": 207.39,
+     "Jupiter": 122.54,
+     "Venus": 183.6,
+     "Saturn": 343.79,
+     "Rahu": 300.27,
+     "Ketu": 120.27
+    },
+    "asks": [
+     [
+      "Saturn",
+      "Work"
+     ],
+     [
+      "Mercury",
+      "Study"
+     ],
+     [
+      "Moon",
+      "Mother"
+     ]
+    ],
+    "mode": "asks"
+   },
+   "motion": "still",
+   "label": "Watch it work · Monday’s sky as a chart",
+   "title": "One chart, three questions",
+   "titlesize": 74,
+   "closing": "Each question starts at a different graha",
+   "closingsize": 40,
+   "note": "Su Sun · Mo Moon · Ma Mars · Me Mercury · Ju Jupiter · Ve Venus · Sa Saturn · Ra Rahu · Ke Ketu · dashed: between two signs"
+  },
+  {
+   "type": "text",
+   "art": {
+    "kind": "sky",
+    "size": 610,
+    "grahas": {
+     "Sun": 224.26,
+     "Moon": 127.36,
+     "Mars": 127.59,
+     "Mercury": 207.39,
+     "Jupiter": 122.54,
+     "Venus": 183.6,
+     "Saturn": 343.79,
+     "Rahu": 300.27,
+     "Ketu": 120.27
+    },
+    "focus": "Mercury",
+    "around": [
+     [
+      0,
+      "with it"
+     ],
+     [
+      1,
+      "one ahead"
+     ],
+     [
+      11,
+      "one behind"
+     ],
+     [
+      6,
+      "across"
+     ]
+    ],
+    "mode": "around"
+   },
+   "motion": "still",
+   "label": "A question about study · Mercury",
+   "title": "Then look around it",
+   "titlesize": 74,
+   "closing": "Venus sits with Mercury. The Sun is one sign ahead.",
+   "closingsize": 40,
+   "note": "What to weigh: Rao, Bhrigu Nandi Nadi, introduction"
+  },
+  {
+   "type": "stack",
+   "label": "What we found",
+   "title": "Study, in this chart",
+   "titlesize": 84,
+   "linesize": 37,
+   "items": [
+    [
+     "Its graha",
+     "Mercury, in Libra"
+    ],
+    [
+     "With it",
+     "Venus, lord of Libra and Mercury’s friend: wealth, luxury, the home"
+    ],
+    [
+     "One sign ahead",
+     "The Sun, also Mercury’s friend: status, people in high places"
+    ],
+    [
+     "Behind it and across",
+     "No one"
+    ]
+   ],
+   "closing": "Sutram’s reading: learning tied to money and comfort, with standing as the next step",
+   "closingsize": 38,
+   "note": "Friends: Rao, Fundamentals, ch. 14 · meanings: ch. 7"
+  },
+  {
+   "type": "stack",
+   "label": "What it does not mean",
+   "title": "Read it wisely",
+   "titlesize": 84,
+   "linesize": 36,
+   "items": [
+    [
+     "On the rising sign",
+     "Rao says it is not the main factor. Some writers go further and drop it. Teachers differ here."
+    ],
+    [
+     "One graha, many meanings",
+     "Venus is wealth, the home and the wife at once. Your question picks which one you read."
+    ],
+    [
+     "A start, not a verdict",
+     "The graha shows where to look. Its sign, its neighbours and the timing finish the reading."
+    ]
+   ],
+   "note": "The second and third cards are Sutram’s reading"
+  },
+  {
+   "type": "rows",
+   "label": "Your turn",
+   "title": "Check your own chart",
+   "titlesize": 80,
+   "items": [
+    [
+     "1",
+     "Name your question: work, study, a parent"
+    ],
+    [
+     "2",
+     "Pick its graha from Rao’s table"
+    ],
+    [
+     "3",
+     "Find that graha’s sign in your birth chart"
+    ],
+    [
+     "4",
+     "Note who sits with it, one sign behind, one ahead and across"
+    ]
+   ],
+   "closing": "Ask which graha carries your question at asksutram.com",
+   "closingsize": 40,
+   "note": "Weekly newsletter · sutram.ca/newsletter"
+  }
+ ]
+}

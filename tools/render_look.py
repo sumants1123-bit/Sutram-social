@@ -60,6 +60,9 @@ def art_html(a, P, s=1.0):
     if a['kind'] == 'strip':    # 24 Nov 2026: the sky laid flat, the Sun's path and the Moon's path crossing at Rahu and Ketu
         k = {x: a[x] for x in ('mode', 'amp', 'labels', 'tag_size') if x in a}
         return Z.strip(P, a.get('size', 920) * s, **k)
+    if a['kind'] == 'sky':      # 28 Nov 2026: the nine grahas in the twelve signs, a question's graha and the signs around it
+        k = {x: a[x] for x in ('grahas', 'asks', 'focus', 'around', 'mode', 'tag_size', 'disc_r', 'name_size') if x in a}
+        return Z.skywheel(P, a.get('size', 700) * s, **k)
     raise ValueError(a['kind'])
 
 

@@ -10,6 +10,12 @@ strip(P, size, ...)  the sky around Earth laid flat: the Sun's path as a straigh
     crosses it twice, at Rahu (going up) and at Ketu (going down). The Sun waits at Rahu.
     mode 'orbit': the Moon runs once along its path; at Rahu it hides the Sun, at Ketu, full and across from the Sun, it darkens.
 
+skywheel(P, size, grahas, ...)  (28 Nov 2026, for the Nadi lesson "Which graha answers your question?") the same ring with the
+    nine grahas standing in their signs, as coloured discs with two letters. A graha within 1.5 degrees of a sign edge sits
+    on the line between the two signs. One or more grahas can be ringed and named outside the ring (the question they answer),
+    or one graha can be ringed with the signs around it lit: its own, one ahead, one behind, the one across.
+    mode 'asks': the questions light one after the other. mode 'around': the signs around the graha light one after the other.
+
 Every drawing is made in its finished state, which is the still; MOTION (appended to the page by tools/render_look.py)
 moves it and comes back to that state at the end of the 8 s loop."""
 import math
@@ -153,6 +159,96 @@ def strip(P, size=920, mode='', amp=32.0, labels=True, tag_size=9.5):
             f'<svg viewBox="{-VX} {-VY} {2 * VX} {2 * VY}" width="{size:.1f}" height="{h:.1f}" style="display:block;overflow:visible;font-variant-numeric:lining-nums">{"".join(o)}</svg></div>')
 
 
+# ------------------------------------------------------------------ the nine grahas in the twelve signs (28 Nov 2026)
+GRAHA = {'Sun': ('Su', '#D49A3C', '#E0A94A'), 'Moon': ('Mo', '#8B97A8', '#EFE9DD'), 'Mars': ('Ma', '#C2643A', '#E07B4F'),
+         'Mercury': ('Me', '#6C8F6A', '#8DB389'), 'Jupiter': ('Ju', '#D8B25A', '#E3C26A'), 'Venus': ('Ve', '#C79AB4', '#D9AFC6'),
+         'Saturn': ('Sa', '#4B5C8C', '#97A5D4'), 'Rahu': ('Ra', '#77706A', '#B0A89E'), 'Ketu': ('Ke', '#8A6A4A', '#C29A72')}
+# where n grahas stand inside one sign: (degrees from the middle of the sign, distance from the centre). They show the sign, not the degree.
+_SLOTS = {1: [(0, 56)], 2: [(-8, 60), (8, 42)], 3: [(-9, 60), (0, 40), (9, 60)], 4: [(-9.5, 61), (-4, 42), (5, 40), (9.5, 61)]}
+
+
+def _ink_on(hexcol):
+    r, g, b = (int(hexcol[i:i + 2], 16) for i in (1, 3, 5))
+    return '#16110D' if (.299 * r + .587 * g + .114 * b) > 135 else '#FFFDF8'
+
+
+def sky_places(grahas):
+    """{graha: (clock angle, radius, on_the_line)} for skywheel; a graha within 1.5 degrees of a sign edge goes on the line"""
+    pos = {}; by = {}
+    for g, lon in grahas.items():
+        d = lon % 30
+        if d < 1.5 or d > 28.5: pos[g] = ((round(lon / 30) % 12 * 30 - 15) % 360, 20.0, True)
+        else: by.setdefault(int(lon // 30) % 12, []).append((d, g))
+    for k, lst in by.items():
+        lst.sort()
+        for (d, g), (da, rr) in zip(lst, _SLOTS[len(lst)]): pos[g] = ((k * 30 + da) % 360, float(rr), False)
+    return pos
+
+
+def _outer(word, ang, size, R=100.0):
+    """a word just outside the ring at clock angle ang: (x, y, anchor, bbox)"""
+    x, y = _xy(R + 6, ang); a = math.radians(ang); sn, cs = math.sin(a), math.cos(a)
+    anchor = 'middle' if abs(sn) < .26 else ('start' if sn > 0 else 'end')
+    by = y + size * (.34 - .46 * cs); w = len(word) * size * .46
+    x0 = x - w / 2 if anchor == 'middle' else (x if anchor == 'start' else x - w)
+    return x, by, anchor, (x0, by - size * .78, x0 + w, by + size * .26)
+
+
+def skywheel(P, size=700, grahas=None, asks=(), focus=None, around=(), mode='', tag_size=13.5, disc_r=8.0, name_size=10.6):
+    """size: the width in px of the ring itself. grahas: {name: sidereal longitude}.
+    asks: [[graha, word]]: each is ringed, its sign lit, and the word written outside the ring.
+    focus, around: the focus graha is ringed; around is [[signs ahead of it (0, 1, 11, 6), word]]: each of those signs is lit and named,
+    and the grahas standing in it are ringed."""
+    R1, R0 = 100.0, 72.0; gap = 1.1; o = []; defs = []; uid = f'sw{int(size)}{mode}{len(asks)}{focus or ""}'
+    night = P['name'] == 'night'
+    warm = 'rgba(217,165,122,.2)' if night else '#FFF1D2'; base = 'rgba(255,240,214,.05)' if night else '#FFFFFF'
+    pos = sky_places(grahas); sign_of = {g: int(l // 30) % 12 for g, l in grahas.items()}
+    steps = []          # (sign index, word, [grahas ringed]) one per step
+    if asks: steps = [(sign_of[g], w, [g]) for g, w in asks]
+    elif focus:
+        for off, w in around:
+            k = (sign_of[focus] + off) % 12
+            steps.append((k, w, [g for g in grahas if sign_of[g] == k and g != focus and not pos[g][2]]))
+    lit = {k: i for i, (k, _w, _g) in enumerate(steps)}
+    for k, s in enumerate(SIGNS):
+        a0 = k * 30 - 15 + gap / 2; a1 = k * 30 + 15 - gap / 2
+        o.append(f'<path d="{_wedge(R0, R1, a0, a1)}" fill="{base}" stroke="{P["line"]}" stroke-width="1.1"/>')
+        if k in lit: o.append(f'<path data-step="{lit[k]}" d="{_wedge(R0, R1, a0, a1)}" fill="{warm}" stroke="{P["brass"]}" stroke-opacity=".8" stroke-width="1.5"/>')
+        c = k * 30; bottom = 90 < c < 270; fs = name_size * (.84 if len(s) > 9 else .9 if len(s) > 7 else 1)
+        rr = (R0 + R1) / 2 + (fs * .32 if bottom else -fs * .32)
+        if bottom:
+            x0, y0 = _xy(rr, c + 14.6); x1, y1 = _xy(rr, c - 14.6); d = f'M{x0:.2f},{y0:.2f} A{rr:.2f},{rr:.2f} 0 0 0 {x1:.2f},{y1:.2f}'
+        else:
+            x0, y0 = _xy(rr, c - 14.6); x1, y1 = _xy(rr, c + 14.6); d = f'M{x0:.2f},{y0:.2f} A{rr:.2f},{rr:.2f} 0 0 1 {x1:.2f},{y1:.2f}'
+        pid = f'{uid}p{k}'; defs.append(f'<path id="{pid}" d="{d}" fill="none"/>')
+        o.append(f'<text font-family="Cormorant Garamond" font-weight="{700 if k in lit else 600}" font-size="{fs:.2f}" fill="{P["ink"] if k in lit else P["ink2"]}">'
+                 f'<textPath href="#{pid}" startOffset="50%" text-anchor="middle">{s}</textPath></text>')
+    if 'Rahu' in pos and 'Ketu' in pos:
+        (ar, rr_, _a), (ak, rk, _b) = pos['Rahu'], pos['Ketu']; x0, y0 = _xy(rr_, ar); x1, y1 = _xy(rk, ak)
+        o.append(f'<line x1="{x0:.2f}" y1="{y0:.2f}" x2="{x1:.2f}" y2="{y1:.2f}" stroke="{P["brass"]}" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="1 3.2" stroke-linecap="round"/>')
+    ringed = {}                                  # graha -> the step at which its ring shows (-1: always)
+    if focus: ringed[focus] = -1
+    for i, (_k, _w, gs) in enumerate(steps):
+        for g in gs: ringed.setdefault(g, i)
+    for g, (ang, rr, edge) in pos.items():
+        ab, day, ngt = GRAHA[g]; col = ngt if night else day; x, y = _xy(rr, ang)
+        st = ringed.get(g, 99)
+        rim = f'<circle r="{disc_r + 1.6:.2f}" fill="none" stroke="{col}" stroke-width="1" stroke-dasharray="2 2"/>' if edge else ''
+        o.append(f'<g class="gd" data-s="{st}" transform="translate({x:.2f} {y:.2f})">{rim}<circle r="{disc_r}" fill="{col}"/>'
+                 f'<text y="{disc_r * .36:.2f}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="{disc_r * 1.04:.2f}" fill="{_ink_on(col)}">{ab}</text></g>')
+        if g in ringed:
+            o.append(f'<circle data-step="{st}" cx="{x:.2f}" cy="{y:.2f}" r="{disc_r + (3.6 if g == focus else 3.0):.2f}" fill="none" stroke="{P["terra"] if g == focus else P["brass"]}" stroke-width="{2.2 if g == focus else 1.7}"/>')
+    box = [-106.0, -106.0, 106.0, 106.0]
+    for i, (k, w, _g) in enumerate(steps):
+        x, y, anchor, bb = _outer(w, k * 30, tag_size)
+        o.append(f'<text data-step="{i}" x="{x:.2f}" y="{y:.2f}" text-anchor="{anchor}" font-family="Cormorant Garamond" font-style="italic" font-weight="600" font-size="{tag_size}" fill="{P["terra"]}">{w}</text>')
+        box = [min(box[0], bb[0] - 2), min(box[1], bb[1] - 2), max(box[2], bb[2] + 2), max(box[3], bb[3] + 2)]
+    ppu = size / 212.0; w_px = (box[2] - box[0]) * ppu; h_px = (box[3] - box[1]) * ppu
+    return (f'<div class="skyw" data-mode="{mode}" data-n="{len(steps)}" style="position:relative;flex:0 0 auto;width:{w_px:.1f}px;height:{h_px:.1f}px">'
+            f'<svg viewBox="{box[0]:.2f} {box[1]:.2f} {box[2] - box[0]:.2f} {box[3] - box[1]:.2f}" width="{w_px:.1f}" height="{h_px:.1f}" style="display:block;overflow:visible;font-variant-numeric:lining-nums">'
+            f'<defs>{"".join(defs)}</defs>{"".join(o)}</svg></div>')
+
+
 MOTION = r"""(function(){
 const sm=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)};
 const pt=(r,a)=>{a=a*Math.PI/180;return [r*Math.sin(a),-r*Math.cos(a)]};
@@ -188,5 +284,11 @@ function pw(W,t){   // the Moon runs once along its path in 8 s, left to right, 
  W.d.setAttribute('fill',red>0?mix([244,239,230],[150,62,44],red):mix([52,47,42],[244,239,230],lit));
  if(W.s)W.s.setAttribute('opacity',(1-.25*cover).toFixed(3));
  W.e1.forEach(e=>e.setAttribute('opacity',Math.min(1,cover*1.6).toFixed(3))); W.e2.forEach(e=>e.setAttribute('opacity',Math.min(1,red*1.6).toFixed(3)));}
-const prev=window.__fab; window.__fab=function(t){if(prev)prev(t); zods.forEach(Z=>zod(Z,t)); pws.forEach(W=>pw(W,t));};
+const sks=[...document.querySelectorAll('.body .skyw')].map(W=>({mode:W.dataset.mode,n:Math.max(1,+W.dataset.n),d:[...W.querySelectorAll('.gd')],st:[...W.querySelectorAll('[data-step]')]}));
+function skw(W,t){   // still: all there. 0.5-1.0 s the marks go and the grahas dim; from 1.4 s each step lights in turn (its sign, its word, its grahas); 6.9-7.5 s the rest come back
+ if(!W.mode)return;
+ const out=sm(.5,1.0,t), back=sm(6.9,7.5,t), T0=1.4, D=(6.2-T0)/W.n, on=k=>k<0?1:sm(T0+k*D,T0+k*D+.5,t);
+ W.st.forEach(e=>e.setAttribute('opacity',(1-out+Math.min(out,on(+e.dataset.step))).toFixed(3)));
+ W.d.forEach(e=>{const k=+e.dataset.s, v=k>=99?back:Math.max(on(k),back); e.setAttribute('opacity',(1-.74*(out-Math.min(out,v))).toFixed(3));});}
+const prev=window.__fab; window.__fab=function(t){if(prev)prev(t); zods.forEach(Z=>zod(Z,t)); pws.forEach(W=>pw(W,t)); sks.forEach(W=>skw(W,t));};
 window.__fab(0);})();"""
