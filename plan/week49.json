@@ -1,0 +1,41 @@
+{
+ "said": "Weekly batch for Mon 30 Nov to Sun 6 Dec 2026 (plan/batch_28nov_prompt.txt), made Sat 28 Nov under rules_23nov and rules_25nov. Friday's post is the Samkhya Reel (plan/week49t.json).",
+ "posts": [
+  {
+   "id": "lesson22-which-graha",
+   "kind": "carousel",
+   "ig": "2026-11-30T12:00:00-05:00",
+   "x": "2026-11-30T13:00:00-05:00",
+   "site": {
+    "slug": "which-graha-answers-your-question",
+    "title": "Which graha answers your question? Where a Nadi reading begins, with R. G. Rao's table",
+    "ask": "Which graha carries my question about work, and who sits around it in my chart?",
+    "family": "lesson"
+   }
+  },
+  {
+   "id": "sutra-10th-house-work",
+   "kind": "carousel",
+   "ig": "2026-12-02T10:00:00-05:00",
+   "x": "2026-12-02T11:00:00-05:00",
+   "site": {
+    "slug": "tenth-house-where-is-work-in-your-chart",
+    "title": "Where is work in your chart? The 10th house, step by step, from Parashara",
+    "ask": "What does my 10th house say about my work, and where does its lord sit?",
+    "family": "sutra"
+   }
+  },
+  {
+   "id": "week-2026-12-06-saturn",
+   "kind": "carousel",
+   "ig": "2026-12-06T18:30:00-05:00",
+   "x": "2026-12-06T20:00:00-05:00",
+   "site": {
+    "slug": "saturn-turns-forward-10-december-2026",
+    "title": "Saturn turns forward on 10 December 2026: what moves again for each Moon sign",
+    "ask": "Which house does Saturn turn forward in for me, and what moves again?",
+    "family": "sky"
+   }
+  }
+ ]
+}

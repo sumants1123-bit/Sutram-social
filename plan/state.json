@@ -1697,7 +1697,7 @@
   "model_post": "tools/post_rahu_ketu.py (week-2026-11-29-rk): ten slides, three moving (tools/look_zodiac.py: the twelve-sign wheel, the sky laid flat, the count from a Moon sign), docstring with every engine value and source",
   "after": "24 Nov: Awareness back on Thu 26 Nov 6:30 PM (X 8 PM), same Buffer IDs; the Rahu and Ketu week ahead made and scheduled Sun 29 Nov 6:30 PM (Instagram 6b051c7fbc151fa8ad260e92) and 8 PM (X 6b051c8abc151fa8ad2611ce). Next batch: plan/batch_28nov_prompt.txt, Sat 28 Nov 7 PM, through trig_01X2psPjFfXoeagqzjK7wFYz."
  },
- "next_lesson_plan": "One lesson a week from 30 Nov: rule 12 (30 Nov), rule 14 (7 Dec), rule 13, rule 11, each rebuilt in depth; next_lesson stays 25 as the lesson number",
+ "next_lesson_plan": "One lesson a week: rule 12 went out 30 Nov (lesson22-which-graha); rule 14 standing still on 7 Dec (the week's video), rule 13 walking backward on 14 Dec, rule 11 whose star on 21 Dec, each rebuilt in depth; next_lesson stays 25 as the lesson number",
  "rules_25nov": {
   "said": "Sumant, Wed 25 Nov 2026 about 8:15 AM (Mexico), about the 75-second video 'How a transit becomes an event' (Ketu in Cancer facing Saturn, Parashari and Nadi) made with him in chat that morning: 'Great u can post it. And add more videos in scheduler.' Earlier that morning he picked an unnamed example chart (his own placements, no name or birth details), vertical 9:16 and a soft tanpura drone.",
   "answer": "Asked how more videos fit the 23 Nov cap of 4 or 5 posts a week, he picked 'One video a week': one of the four weekly posts is a 60 to 90 second vertical video (Reel) like the Ketu one. Same total.",
@@ -1713,5 +1713,42 @@
   "order_note": "Sumant said 'intellect, then consciousness, then mind'; the Karika's order (22) is intellect, the I-maker (ahamkara), then mind, and consciousness is the seer (Purusha) itself. The post follows the Karika; told to him with the post.",
   "batch": "plan/batch_28nov_prompt.txt changed the same evening: Fri 4 Dec done, Mon 30 Nov lesson a carousel, The four aims of life moved to Fri 25 Dec; the scheduled Saturday batch carries the same change.",
   "style_note": "Sumant on version 1 (26 Nov 10:26 PM): 'quite confusing and long ... just high level and make it a little slower.' For every Maps of reality Reel: one idea a scene, about 9 seconds each, the big picture only, no sub-lists."
+ },
+ "week49": {
+  "said": "Weekly batch for 30 Nov to 6 Dec 2026 (plan/batch_28nov_prompt.txt), fired Sat 28 Nov 7 PM Toronto into the long-running Sutram session and made that evening under rules_23nov and rules_25nov. Sumant, 28 Nov 8:45 PM (Mexico): 'continue above unfinished task before usage limit'.",
+  "posts": {
+   "lesson22-which-graha": {
+    "what": "Nadi lesson 22 (rule 12), 'Which graha answers your question?', night look, 10 slides, moving 1, 6, 7",
+    "script": "tools/post_which_graha.py",
+    "commit": "136cd7dd58bf6222403466936f739e213e0f7957",
+    "instagram": "6b0b963764285fb33759cdd4 Mon 30 Nov 12:00 PM",
+    "x": "6b0b963e5d4376bde3fb795c Mon 30 Nov 1:00 PM"
+   },
+   "sutra-10th-house-work": {
+    "what": "Sutra, 'Where is work in your chart?' the 10th house from BPHS 11.11 and ch. 21, cream look, 10 slides, moving 1, 4, 6",
+    "script": "tools/post_tenth_house.py",
+    "commit": "13af8c4a2113c080daff6e8b6d7eb3a624e824fc",
+    "instagram": "6b0b9871c2c05b6cf4c2d3fe Wed 2 Dec 10:00 AM",
+    "x": "6b0b9878c2c05b6cf4c2d52c Wed 2 Dec 11:00 AM"
+   },
+   "samkhya-map-of-reality": {
+    "what": "Friday's Thread, the week's video, made 26 Nov (plan/week49t.json)",
+    "instagram": "6b08dea970e2a88e2ce8d034 Fri 4 Dec 6:30 PM",
+    "x": "6b08deab9131f7416c63c569 Fri 4 Dec 8:00 PM"
+   },
+   "week-2026-12-06-saturn": {
+    "what": "Week ahead 7 to 13 Dec, 'Saturn turns forward', night look, 10 slides, moving 1, 3, 5",
+    "script": "tools/post_saturn_forward.py",
+    "commit": "2193493113753b767502399261c74fabc08f029e",
+    "instagram": "6b0b9a6c1a50ad40508ce213 Sun 6 Dec 6:30 PM",
+    "x": "6b0b9a7264285fb3375b9851 Sun 6 Dec 8:00 PM"
+   }
+  },
+  "drawings": "tools/look_zodiac.py gained skywheel (the nine grahas standing in their signs as lettered discs; a graha within 1.5 degrees of an edge goes on the line; asks, around or marks light in turn), loop (a backward loop in three lanes, the graha runs it once) and zodiac(rising=True) (the count from the rising sign). tools/render_look.py art kinds 'sky' and 'loop'.",
+  "sources_opened_28nov": "Nadi bank rows (see each script's docstring); kaikki.org for karaka; Brihat Parashara Hora Shastra with Santhanam's notes at archive.org (11.11, ch. 21, ch. 4, 7.33 to 36, 3.11) and ch. 21 at enjoylearningsanskrit.com; Phaladeepika 26.22 to 23 at siva.sh.",
+  "thin_versions": "lesson22-its-graha and sutra-10th-house stay paused in Buffer drafts (week48.paused_23nov); not deleted.",
+  "site_feed": "plan/week49.json: 3 rows added (62 rows).",
+  "left": "Thread part 5 'Your body type' stays paused for later.",
+  "next_batch": "plan/batch_5dec_prompt.txt, Sat 5 Dec 7 PM Toronto, for 7 to 13 Dec: Mon rule 14 standing still as the week's video (cream), Wed the 11th house (cream), Fri Nachiketa and Death (dark), Sun week ahead 14 to 20 Dec (cream)."
  }
 }
