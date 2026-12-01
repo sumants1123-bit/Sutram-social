@@ -34,17 +34,23 @@ Because classical Samkhya counts one seer per being (18), the slides say "pure c
 Sumant, 6:42 PM: every quote at the end, the inquiry first; the Gita 6.35 slide deleted, the chariot kept. 14 slides; moving 1, 3, 12
 (the layers slide keeps seed 13 * 13 + 25, the border it was filmed with, so its clip needs no new render).
 
-    python3 tools/post_mind_song.py && python3 tools/render_look.py specs/inquiry-song-in-your-head.json --motion
+    python3 tools/post_mind_song.py && python3 tools/render_look.py specs/inquiry-song-in-your-head.json --motion --only 1
+    python3 tools/render_look.py specs/inquiry-what-is-the-mind.json --motion --only 1   (slide 7's clip is the layers clip, as it is)
 """
 import json, os
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PID = 'inquiry-song-in-your-head'
 YS = 'Patanjali, Yoga Sutras 1.11 · translated by Charles Johnston, 1912'
 
-SLIDES = [
+PID2 = 'inquiry-what-is-the-mind'
+
+# Sumant, Tue 1 Dec 2026 6:51 PM: "maybe the mind pictures, because they are like 12 or 14 posts, we can split into two different so
+# that people don't have to scroll all the way. It can also become a sequential form of two different". Part 1 asks (the inquiry and
+# the practice of watching the song); Part 2 answers (five teachers, Samkhya's layers, the witness, a practice of watching a thought).
+SLIDES1 = [
     {'type': 'cover', 'art': {'kind': 'mind', 'name': 'groove', 'size': 860}, 'motion': 'mind', 'secs': 16,
      'title': 'A song gets stuck\nin your head.\nWhere is it playing?', 'titlesize': 86,
-     'subtitle': 'A small question about the mind', 'subsize': 42},
+     'subtitle': 'A small question about the mind · Part 1 of 2', 'subsize': 40},
     {'type': 'grid', 'cols': 2, 'cellsize': 46, 'celllab': 21, 'cellpad': 24, 'label': 'Think about it', 'title': 'It comes back whole', 'titlesize': 84,
      'cells': [['The tune', 'every note', ''], ['The words', 'every line', ''], ['The voice', 'even someone else’s', ''], ['The beat', 'and the pitch', '']],
      'body': ['Hours later it plays again, exactly as you heard it. You never pressed record.'], 'bodysize': 38},
@@ -59,7 +65,16 @@ SLIDES = [
      'closing': 'They come up the way the song did. And we call them mine.', 'closingsize': 40},
     {'type': 'text', 'label': 'The question', 'title': 'So what\nis the mind?', 'titlesize': 104,
      'body': ['We think with it, choose with it, like and dislike with it, every moment of the day.', 'Do we know what it is? Or where a thought comes from?'],
-     'bodysize': 40, 'closing': 'Five teachers looked closely. Here is what they saw.', 'closingsize': 42},
+     'bodysize': 40, 'closing': 'Five teachers answer in part 2.', 'closingsize': 44},
+    {'type': 'rows', 'label': 'Try this', 'title': 'Watch the song', 'titlesize': 84,
+     'items': [['1', 'When a song plays in your head, let it play'], ['2', 'Listen closely: the voice, the beat, the words'], ['3', 'Then ask: who is listening?']],
+     'closing': 'What song is playing in your head right now? Tell us in the comments', 'closingsize': 38, 'note': 'Weekly newsletter · sutram.ca/newsletter'},
+]
+
+SLIDES2 = [
+    {'type': 'cover', 'art': {'kind': 'mind', 'name': 'listen', 'size': 860}, 'motion': 'mind', 'secs': 16,
+     'title': 'So what\nis the mind?', 'titlesize': 100,
+     'subtitle': 'Five teachers answer · Part 2 of 2', 'subsize': 40},
     {'type': 'quote', 'label': 'Patanjali', 'quote': 'Memory is holding to mind-images of things perceived, without modifying them.',
      'source': YS, 'quotesize': 76, 'body': ['Over 1,500 years ago, he counted memory as one of the five activities of the mind (1.6).']},
     {'type': 'quote', 'label': 'The Buddha', 'quotesize': 64,
@@ -78,7 +93,8 @@ SLIDES = [
      'quote': 'Know the Atman (Self) as the lord of the chariot, and the body as the chariot. Know also the intellect to be the driver and mind the reins. The senses are called the horses; the sense objects are the roads…',
      'source': 'Katha Upanishad 1.3.3 and 1.3.4 · translated by Swami Paramananda, 1919',
      'body': ['Self, intellect, mind, senses: the same layers Samkhya maps.'], 'bodysize': 36},
-    {'type': 'text', 'artpos': 'after', 'art': {'kind': 'mind', 'name': 'layers', 'size': 900}, 'motion': 'mind', 'secs': 16, 'seed': 13 * 13 + len(PID),
+    # seed 194 = 13 * 13 + 25: the border this slide was filmed with at place 13 of the one-part post, so its clip is used as it is
+    {'type': 'text', 'artpos': 'after', 'art': {'kind': 'mind', 'name': 'layers', 'size': 900}, 'motion': 'mind', 'secs': 16, 'seed': 194,
      'label': 'Samkhya, layer by layer', 'title': 'Where the song goes', 'titlesize': 74,
      'note': 'Samkhya Karika of Ishvarakrishna · verses 19, 22, 35, 36'},
     {'type': 'rows', 'label': 'And you?', 'title': 'You are the witness', 'titlesize': 84, 'keyw': 236,
@@ -86,22 +102,40 @@ SLIDES = [
                ['Manas', 'the mind. It keeps and replays.'], ['Purusha', 'the seer, pure consciousness.\nIt only watches.']],
      'closing': 'The song plays in the mind. The one watching it is you.', 'closingsize': 42,
      'note': 'Samkhya Karika of Ishvarakrishna · verses 19, 23, 24, 27, 33'},
-    {'type': 'rows', 'label': 'Try this', 'title': 'Watch the song', 'titlesize': 84,
-     'items': [['1', 'When a song plays in your head, let it play'], ['2', 'Listen closely: the voice, the beat, the words'], ['3', 'Then ask: who is listening?']],
-     'closing': 'What song is playing in your head right now? Tell us in the comments', 'closingsize': 38, 'note': 'Weekly newsletter · sutram.ca/newsletter'},
+    {'type': 'rows', 'label': 'Try this', 'title': 'Watch a thought', 'titlesize': 84,
+     'items': [['1', 'Sit still for one minute'], ['2', 'When a thought comes, watch it the way you watched the song'], ['3', 'Then ask: who is watching?']],
+     'closing': 'What did you notice? Tell us in the comments', 'closingsize': 38, 'note': 'Weekly newsletter · sutram.ca/newsletter'},
 ]
 
-SPEC = {'id': PID, 'look': 'day', 'kicker': 'Self-inquiry · The mind', 'border': 'arcs', 'foot': 'word', 'slides': SLIDES}
+SPEC1 = {'id': PID, 'look': 'day', 'kicker': 'Self-inquiry · The mind', 'border': 'arcs', 'foot': 'word', 'slides': SLIDES1}
+SPEC2 = {'id': PID2, 'look': 'day', 'kicker': 'Self-inquiry · The mind', 'border': 'arcs', 'foot': 'word', 'slides': SLIDES2}
 
-CAPTION = """A song gets stuck in your head. Where is it playing?
+CAPTION1 = """A song gets stuck in your head. Where is it playing? (Part 1 of 2)
 
 The tune, the words, the singer's voice, the beat. Hours later it plays again, exactly as you heard it. You never pressed record.
 
 A cassette player does this. So does your phone. The mind did it first: it takes in an impression, keeps it as it is, and plays it back.
 
-It plays on its own. And thoughts arrive the same way: I want this. I don't like that. I am doing this. We call them mine.
+It plays on its own. While you cook, drive or try to sleep, a smell, a word or a face sets off an old moment again. Nobody pressed play.
 
-So what is the mind? Five teachers looked closely.
+And thoughts arrive the same way. I want this. I don't like that. I am doing this. They come up the way the song did, and we call them mine.
+
+We think with this mind, choose with it, like and dislike with it, every moment. Do we know what it is? Or where a thought comes from?
+
+Try this. When a song plays in your head, let it play. Listen closely: the voice, the beat, the words. Then ask: who is listening?
+
+Part 2 comes next, with what five teachers saw when they looked at the mind.
+
+What song is playing in your head right now? Tell us in the comments.
+
+Ask your own question at asksutram.com
+Weekly newsletter: sutram.ca/newsletter
+
+#selfinquiry #mind #awareness #meditation #sutram"""
+
+CAPTION2 = """So what is the mind? (Part 2 of 2)
+
+In part 1, a song stuck in your head showed the mind at work: it takes in an impression, keeps it as it is, and plays it back. Thoughts arrive the same way, and we call them mine. Five teachers looked closely.
 Patanjali (Yoga Sutras 1.11): "Memory is holding to mind-images of things perceived, without modifying them" (translated by Charles Johnston, 1912)
 The Buddha (Dhammapada 35): it runs wherever it likes, and a tamed mind brings happiness
 Krishnamurti: thought makes the thinker, and the thinker calls the thoughts his
@@ -110,9 +144,9 @@ The Katha Upanishad (1.3.3): the Self is the lord of the chariot, the mind is th
 
 Samkhya maps us in layers: mahat, universal intelligence; ahamkara, the I that says "I" and "mine"; manas, the mind; the senses; the body. A song comes in through the senses, the mind keeps it, the I calls it mine, intelligence knows it. And purusha, the seer, pure consciousness, only watches (Samkhya Karika 19). You are that witness.
 
-Try this. When a song plays in your head, let it play. Listen closely: the voice, the beat, the words. Then ask: who is listening?
+Try this. Sit still for one minute. When a thought comes, watch it the way you watched the song. Then ask: who is watching?
 
-What song is playing in your head right now? Tell us in the comments.
+What did you notice? Tell us in the comments.
 
 Ask your own question at asksutram.com
 Weekly newsletter: sutram.ca/newsletter
@@ -120,6 +154,7 @@ Weekly newsletter: sutram.ca/newsletter
 #selfinquiry #mind #samkhya #yogasutras #sutram"""
 
 if __name__ == '__main__':
-    json.dump(SPEC, open(os.path.join(REPO, 'specs', f'{PID}.json'), 'w'), indent=1, ensure_ascii=False)
-    open(os.path.join(REPO, 'captions', f'{PID}.txt'), 'w').write(CAPTION)
-    print(PID, 'spec and caption written')
+    for pid, spec, cap in ((PID, SPEC1, CAPTION1), (PID2, SPEC2, CAPTION2)):
+        json.dump(spec, open(os.path.join(REPO, 'specs', f'{pid}.json'), 'w'), indent=1, ensure_ascii=False)
+        open(os.path.join(REPO, 'captions', f'{pid}.txt'), 'w').write(cap)
+        print(pid, len(spec['slides']), 'slides: spec and caption written')

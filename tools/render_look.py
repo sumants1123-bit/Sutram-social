@@ -210,7 +210,7 @@ window.__fab=function(t){const w=TAU*t/8;
 window.__fab(0);})();"""
 
 
-def render(spec_path, motion=False, border=None, foot=None):
+def render(spec_path, motion=False, border=None, foot=None, only=None):
     spec = json.load(open(spec_path)); pid = spec['id']; P = L.PAL[spec.get('look', 'day')]
     border = border or spec.get('border', 'arcs'); foot = foot or spec.get('foot', 'word')
     out = os.path.join(REPO, 'posts', pid); os.makedirs(out, exist_ok=True); outs = []
@@ -227,7 +227,7 @@ def render(spec_path, motion=False, border=None, foot=None):
             raw = os.path.join(out, f'_raw{i}.png'); pg.screenshot(path=raw)
             o = os.path.join(out, f'{pid}-{i}.jpg'); Image.open(raw).convert('RGB').resize((1080, 1350), Image.LANCZOS).save(o, quality=93, optimize=True, progressive=True); outs.append(o)
             os.remove(raw)
-            if motion and (i == 1 or sp.get('motion')):
+            if motion and (i == 1 or sp.get('motion')) and (not only or i in only):   # 1 Dec 2026: --only 1,7 films just those slides
                 mode = json.dumps(sp.get('motion', 'breathe'))
                 open(fn, 'w').write(html.replace('</body>', f'<script>{MOTION.replace("%MODE%", mode)}</script><script>{Z.MOTION}</script><script>{B.BLEND_MOTION}</script><script>{RU.RULES_MOTION}</script><script>{FL.FLOW_MOTION}</script><script>{CH.CHAIN_MOTION}</script><script>{MI.MIND_MOTION}</script></body>')); pg.goto('file://' + fn); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(250)
                 tmp = os.path.join(out, '_frames') + '/'; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
@@ -252,4 +252,5 @@ def render(spec_path, motion=False, border=None, foot=None):
 
 if __name__ == '__main__':
     a = sys.argv[1:]; opt = lambda k: a[a.index(k) + 1] if k in a else None
-    for f in [x for x in a if x.endswith('.json')]: render(f, '--motion' in a, opt('--border'), opt('--foot'))
+    only = [int(x) for x in opt('--only').split(',')] if opt('--only') else None
+    for f in [x for x in a if x.endswith('.json')]: render(f, '--motion' in a, opt('--border'), opt('--foot'), only)

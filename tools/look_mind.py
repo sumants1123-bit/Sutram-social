@@ -11,6 +11,7 @@ observer of all."
 groove(P, size)  a sound wave flows in from the left and is cut into a groove, like a record: what is heard is kept. Moving:
     the song flows into the ring, a light cuts the groove as it goes in; then the light runs the groove back and the same wave
     comes back out, the same shape in the same place ("rewind it and replay it").
+listen(P, size)  Part 2's cover: the record plays, the same song travels to a steady light (the seer) and turns gold there.
 steps(P, size)   hear, keep, replay. Moving: one light carries the song: the sound rings out, the light crosses to the groove and
     winds it, crosses to the play sign, and the sound rings out again.
 layers(P, size)  Samkhya's layers as a yantra round one light, in the colours of the Reel samkhya-map-of-reality
@@ -119,6 +120,42 @@ def steps(P, size=900, labels=('hear', 'keep', 'replay')):
     h = size * H / W
     return (f'<svg viewBox="0 0 {W} {H}" width="{size:.1f}" height="{h:.1f}" style="display:block;overflow:visible">'
             f'<g class="mindw" data-kind="steps" data-g=\'{g}\'>{"".join(o)}</g></svg>')
+
+
+def listen(P, size=900):
+    """Part 2's cover (Sumant, 6:51 PM: split the post in two). The record from Part 1 plays: a light runs the groove, the same
+    song comes out of it and travels to a steady light, the seer, and turns gold where it reaches it. The light never changes."""
+    W, H = 900.0, 400.0; cx, cy, R = 210.0, 200.0, 168.0
+    gate = cx + R - 22                     # 356: the groove starts on the right, where the sound leaves the record
+    lx, lr = 792.0, 34.0                   # the seer's light
+    end = lx - lr - 8                      # 750: where the song reaches it
+    lw = end - gate
+    wave = _wave_pts(0, lw, cy, 70)        # local x; placed at the gate in the still
+    sp = _spiral_pts(cx, cy, R - 22, 16, 7.5, start=0.0)
+    g = json.dumps({'gate': gate, 'lw': lw, 'cy': cy})
+    fade = lambda k, pts: (f'<linearGradient id="{k}g" gradientUnits="userSpaceOnUse" x1="{pts[0][0]}" y1="0" x2="{pts[-1][0]}" y2="0">'
+                           + ''.join(f'<stop offset="{(x - pts[0][0]) / (pts[-1][0] - pts[0][0]):.4f}" stop-color="#fff" stop-opacity="{op}"/>' for x, op in pts)
+                           + f'</linearGradient><mask id="{k}" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><rect width="{W}" height="{H}" fill="url(#{k}g)"/></mask>')
+    o = [f'<defs><radialGradient id="mll"><stop offset="0" stop-color="{P["brass"]}" stop-opacity=".18"/><stop offset="1" stop-color="{P["brass"]}" stop-opacity="0"/></radialGradient>',
+         _light_defs(P, 'mlt'),
+         f'<radialGradient id="mlsh"><stop offset="0" stop-color="{GOLD_LT}" stop-opacity=".95"/><stop offset=".45" stop-color="{GOLD_LT}" stop-opacity=".42"/><stop offset="1" stop-color="{GOLD_LT}" stop-opacity="0"/></radialGradient>'
+         f'<radialGradient id="mlsc" cx=".38" cy=".38" r=".75"><stop offset="0" stop-color="#FFF6DC"/><stop offset="1" stop-color="{GOLD}"/></radialGradient>',
+         # the song comes out of the ring softly, is terracotta on its way, and gold where the light reaches it
+         fade('mlm1', ((gate - 4, 0), (gate + 18, 1), (end - 130, 1), (end - 40, 0))),
+         fade('mlm2', ((end - 150, 0), (end - 60, 1), (end + 30, 1))), '</defs>',
+         f'<circle cx="{cx}" cy="{cy}" r="{R + 26}" fill="url(#mll)"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="{_disc(P)}" stroke="{P["brass"]}" stroke-width="2.2"/>',
+         f'<path class="lgs" data-len="{_len(sp):.1f}" d="{_d(sp)}" fill="none" stroke="{P["terra"]}" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/>',
+         f'<circle cx="{cx}" cy="{cy}" r="9" fill="{P["brass"]}"/>',
+         f'<circle cx="{lx}" cy="{cy}" r="{lr * 3.3:.1f}" fill="url(#mlsh)"/>',
+         f'<g mask="url(#mlm1)"><path class="lgw" transform="translate({gate} 0)" d="{_d(wave)}" fill="none" stroke="{P["terra"]}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>',
+         f'<g mask="url(#mlm2)"><path class="lgw" transform="translate({gate} 0)" d="{_d(wave)}" fill="none" stroke="{GOLD}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>',
+         f'<circle cx="{lx}" cy="{cy}" r="{lr + 10}" fill="none" stroke="{GOLD}" stroke-opacity=".35" stroke-width="2"/>',
+         f'<circle cx="{lx}" cy="{cy}" r="{lr}" fill="url(#mlsc)"/>',
+         f'<g class="lgl" opacity="0"><circle r="26" fill="url(#mlth)"/><circle r="9" fill="url(#mltc)" stroke="#B9822A" stroke-opacity=".7" stroke-width="1.4"/></g>']
+    h = size * H / W
+    return (f'<svg viewBox="0 0 {W} {H}" width="{size:.1f}" height="{h:.1f}" style="display:block;overflow:visible">'
+            f'<g class="mindw" data-kind="listen" data-g=\'{g}\'>{"".join(o)}</g></svg>')
 
 
 # Samkhya's layers, innermost first; fills and walls as in the Reel samkhya-map-of-reality (its "Body and world" layer left out:
@@ -241,6 +278,15 @@ function steps(w,t){
  set(pp,.25+.75*sm(B1-.1,B1+.3,t));rings(ra,P0,t);
  sl.forEach(e=>{const i=+e.dataset.i,on=[H0-.1,A1,B1-.1][i];set(e,.38+.62*sm(on,on+.4,t));});}
 
+function listen(w,t){
+ const g=w.g,waves=w.qa('.lgw'),sp=w.q('.lgs'),bead=w.q('.lgl'),Ls=+sp.dataset.len,out=sm(.4,.9,t);
+ const put=dx=>waves.forEach(e=>e.setAttribute('transform',`translate(${dx.toFixed(2)} 0)`));
+ if(t<.95){put(g.gate);waves.forEach(e=>set(e,1-out));set(bead,0);return;}
+ waves.forEach(e=>set(e,1));
+ // the record plays: a light runs the groove from the outside in, and the song comes out at an even speed toward the light
+ const P0=2.0,P1=10.0,u=ln(P0,P1,t);put(g.gate-g.lw*(1-u));
+ const q=sp.getPointAtLength(u*Ls);at(bead,q.x,q.y);set(bead,sm(P0-.3,P0,t)*(1-sm(P1,P1+.5,t)));}
+
 function layers(w,t){
  const g=w.g,cx=g.cx,cy=g.cy,X=g.x,out=sm(.4,.9,t);
  const lb=w.qa('.lb'),lw=w.qa('.lw'),lnm=w.qa('.ln'),lt=w.qa('.lt'),gt=w.q('.gt'),pth=w.q('.pth'),sa=w.qa('.sa'),sg=w.q('.sg'),sgg=w.q('.sgg'),sgb=w.q('.sgb'),sgc=w.q('.sgc'),gv=w.q('.gv'),mn=w.q('.mn'),Lg=+gv.dataset.len;
@@ -270,5 +316,5 @@ function layers(w,t){
  set(sgb,sm(12.1,12.5,t));set(lt[0],sm(12.3,12.7,t));
  set(sgg,sm(13.4,14.0,t));set(lt[4],sm(13.8,14.2,t));}
 
-const prev=window.__fab;window.__fab=function(t){if(prev)prev(t);ws.forEach(w=>{if(w.k==='groove')groove(w,t);if(w.k==='steps')steps(w,t);if(w.k==='layers')layers(w,t);});};
+const prev=window.__fab;window.__fab=function(t){if(prev)prev(t);ws.forEach(w=>{if(w.k==='groove')groove(w,t);if(w.k==='steps')steps(w,t);if(w.k==='layers')layers(w,t);if(w.k==='listen')listen(w,t);});};
 window.__fab(0);})();"""
