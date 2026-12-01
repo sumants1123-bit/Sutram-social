@@ -1,0 +1,16 @@
+{
+ "id": "wisdom-krishnamurti-fear",
+ "look": "night",
+ "kicker": "Wisdom · On fear",
+ "border": "mandala",
+ "foot": "word",
+ "wisdom": "km-fear",
+ "slides": [
+  {
+   "type": "quote",
+   "label": "Wisdom · On fear",
+   "quote": "Fear is thought about tomorrow. Look at it without running away.",
+   "source": "J. Krishnamurti, His teaching in our words · Freedom from the Known, 1969"
+  }
+ ]
+}

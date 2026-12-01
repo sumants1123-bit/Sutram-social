@@ -49,8 +49,15 @@ def card(q, P, s=1.0):
         halves = [h.strip() for h in q['devanagari'].replace('॥', '').split('।') if h.strip()]
         deva = (f'<div lang="sa" style="font:400 {29 * s:.0f}px/1.75 \'Noto Serif Devanagari\';color:{P["ink2"]};max-width:900px;margin-top:{40 * s:.0f}px">'
                 + '<br>'.join(esc(h) + (' ।' if k < len(halves) - 1 else ' ॥') for k, h in enumerate(halves)) + '</div>')
-    return (f'<div style="font:600 {200 * s:.0f}px/1 \'Cormorant Garamond\';color:{P["brass"]};opacity:.55;height:{96 * s:.0f}px;margin-bottom:{18 * s:.0f}px">“</div>'
-            f'<div class="t" style="font-size:{fs:.0f}px;line-height:1.1;max-width:900px;text-wrap:balance">{keep(esc(q["text"]))}</div>'
+    kind = q.get('kind', 'quote')
+    mark = '' if kind == 'teaching' else f'<div style="font:600 {200 * s:.0f}px/1 \'Cormorant Garamond\';color:{P["brass"]};opacity:.55;height:{96 * s:.0f}px;margin-bottom:{18 * s:.0f}px">“</div>'
+    if kind == 'stack':
+        body = '<br>'.join(esc(w.strip().rstrip('.')) for w in q['text'].split(','))
+        main = f'<div class="t" style="font-size:{84 * s:.0f}px;line-height:1.08;letter-spacing:.01em">{body}</div>'
+    else:
+        style = 'font-style:italic;font-weight:500;' if kind == 'teaching' else ''
+        main = f'<div class="t" style="{style}font-size:{fs:.0f}px;line-height:1.1;max-width:900px;text-wrap:balance">{keep(esc(q["text"]))}</div>'
+    return (mark + main +
             f'<div style="display:flex;align-items:center;gap:22px;margin-top:{52 * s:.0f}px">{rule}{flame}{rule}</div>'
             f'<div class="lab" style="margin-top:{30 * s:.0f}px;font-size:{25 * s:.0f}px">{esc(q["who"])}</div>'
             f'<div class="sub" style="margin-top:{12 * s:.0f}px;font-size:{38 * s:.0f}px;color:{P["ink2"]}">{esc(q["where"])}</div>{deva}')

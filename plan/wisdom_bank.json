@@ -1,6 +1,6 @@
 {
  "said": "Sumant, Mon 30 Nov 2026 6:56 PM Toronto: add spiritual posts on jnana to the weekly mix, one or two a week, quotes from well-known teachers and old scriptures and books on emotions, thoughts, mind, breath, fear and fearlessness, in a beautiful design, so the page is one of self-knowledge and self-growth.",
- "rule": "Every quote here is word for word from a book printed before 1929 and was opened before use (see checked). Use the text exactly; a shorter cut is allowed only at a sentence end. Krishnamurti, B.K.S. Iyengar, Swami Sivananda and other modern teachers are under copyright: their words are not quoted. A new quote enters this bank only after it is read in the book itself.",
+ "rule": "Every quote here is word for word from a book printed before 1929 and was opened before use (see checked). Use the text exactly; a shorter cut is allowed only at a sentence end. Krishnamurti, B.K.S. Iyengar, Swami Sivananda, Ramana Maharshi and other modern teachers are under copyright: their words are never quoted. They come in as kind \"teaching\": their teaching in our own words, set in italic with no quotation mark, the card saying \"His teaching in our words\" and the book; the caption says the line is our summary and keeps every fact to the \"facts\" field. A new quote enters this bank only after it is read in the book itself.",
  "to_check": [
   "Vivekananda: \"Stand up, be bold, be strong. Take the whole responsibility on your own shoulders, and know that you are the creator of your own destiny.\" (Wikiquote cites only the compilation Pearls of Wisdom; find it in the Complete Works first)",
   "Vivekananda: \"Strength is life, weakness is death.\" (find the letter or lecture)",
@@ -11,6 +11,12 @@
  "order": [
   "viv-no-fear",
   "dhp-1",
+  "km-fear",
+  "iyengar-body",
+  "sivananda-six",
+  "kabir-breath",
+  "ramana-who",
+  "laozi-33",
   "gita-6-35",
   "hyp-2-2",
   "dhp-212",
@@ -693,6 +699,65 @@
    "where": "Raja Yoga, 1896",
    "full_source": "Raja Yoga (1896), the opening page",
    "checked": "30 Nov 2026, vivekananda.net"
+  },
+  "km-fear": {
+   "id": "km-fear",
+   "kind": "teaching",
+   "theme": "fear",
+   "text": "Fear is thought about tomorrow. Look at it without running away.",
+   "who": "J. Krishnamurti",
+   "where": "His teaching in our words · Freedom from the Known, 1969",
+   "facts": "Jiddu Krishnamurti, born 1895 in Madanapalle (Andhra Pradesh), died 1986 in Ojai, California. Raised by the Theosophical Society as a coming world teacher; on 3 August 1929 he dissolved the Order of the Star built around him (the talk known as Truth is a Pathless Land) and spent the rest of his life travelling and talking. His books are under copyright: never quote them; the card line is our summary. On fear: Freedom from the Known (1969) and the talks collected as On Fear (1995).",
+   "checked": "30 Nov 2026: summary of his teaching in our own words, no quotation. Facts from general reference."
+  },
+  "iyengar-body": {
+   "id": "iyengar-body",
+   "kind": "teaching",
+   "theme": "the body",
+   "text": "Steady the body with care, and the mind follows it inward.",
+   "who": "B.K.S. Iyengar",
+   "where": "His teaching in our words · Light on Yoga, 1966",
+   "facts": "Bellur Krishnamachar Sundararaja Iyengar, born 1918 in Bellur (Karnataka), died 2014 in Pune. Learned yoga as a teenager from his brother-in-law T. Krishnamacharya; taught in Pune from 1937. Precise postures, props (blocks, belts, chairs), attention moving inward from body to breath to mind. Light on Yoga (1966), Light on Pranayama (1981), Light on Life (2005), all under copyright: never quote them. No health claims.",
+   "checked": "30 Nov 2026: summary of his teaching in our own words, no quotation."
+  },
+  "sivananda-six": {
+   "id": "sivananda-six",
+   "kind": "stack",
+   "theme": "the path",
+   "text": "Serve, Love, Give, Purify, Meditate, Realize",
+   "who": "Swami Sivananda",
+   "where": "His motto · Divine Life Society, Rishikesh",
+   "facts": "Swami Sivananda Saraswati, born 1887 in Pattamadai (Tamil Nadu), died 1963 in Rishikesh. A doctor in Malaya until 1923; a monk in Rishikesh from 1924; founded the Divine Life Society in 1936 at Muni Ki Reti, Rishikesh. His books are not quoted (copyright); the six-word motto is used as the society gives it.",
+   "checked": "30 Nov 2026, motto as given on en.wikipedia.org/wiki/Divine_Life_Society"
+  },
+  "kabir-breath": {
+   "id": "kabir-breath",
+   "theme": "the breath",
+   "text": "God is the breath of all breath.",
+   "who": "Kabir",
+   "where": "Songs of Kabir, tr. Rabindranath Tagore, 1915",
+   "full_source": "Songs of Kabir, poem I, its last line: Kabir says, O Sadhu! God is the breath of all breath. Translated by Rabindranath Tagore, introduction by Evelyn Underhill (Macmillan, New York, 1915). The poem: God is in no temple, mosque, Kaaba or Kailash, in no rite or renunciation; a true seeker meets Him in a moment.",
+   "checked": "30 Nov 2026, gutenberg.org ebook 6519 (Songs of Kabir): the words appear in poem I, its closing line"
+  },
+  "laozi-33": {
+   "id": "laozi-33",
+   "theme": "knowing yourself",
+   "text": "He who knows other men is discerning; he who knows himself is intelligent. He who overcomes others is strong; he who overcomes himself is mighty.",
+   "who": "Lao Tzu",
+   "where": "Tao Te Ching, chapter 33",
+   "translator": "tr. James Legge, 1891",
+   "full_source": "Tao Te Ching, chapter 33, tr. James Legge (Sacred Books of the East vol. 39, 1891).",
+   "checked": "30 Nov 2026, standardebooks.org Tao Te Ching (James Legge), chapter XXXIII"
+  },
+  "ramana-who": {
+   "id": "ramana-who",
+   "kind": "teaching",
+   "theme": "knowing yourself",
+   "text": "When a thought comes, ask to whom it came. To me. Then ask: who am I?",
+   "who": "Ramana Maharshi",
+   "where": "His teaching in our words · Who Am I?",
+   "facts": "Ramana Maharshi, born 1879 near Madurai (Tamil Nadu), died 1950 at Tiruvannamalai, where he lived at the foot of the hill Arunachala for over fifty years. Who Am I? (Nan Yar) holds his answers to a seeker, Sivaprakasam Pillai, from around 1902. His method is self-enquiry. Translations are under copyright: never quote them; the card line is our summary.",
+   "checked": "30 Nov 2026: summary of his method in our own words, no quotation."
   }
  }
 }

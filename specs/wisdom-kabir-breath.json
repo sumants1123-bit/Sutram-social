@@ -1,0 +1,16 @@
+{
+ "id": "wisdom-kabir-breath",
+ "look": "day",
+ "kicker": "Wisdom · On the breath",
+ "border": "mandala",
+ "foot": "word",
+ "wisdom": "kabir-breath",
+ "slides": [
+  {
+   "type": "quote",
+   "label": "Wisdom · On the breath",
+   "quote": "God is the breath of all breath.",
+   "source": "Kabir, Songs of Kabir, tr. Rabindranath Tagore, 1915"
+  }
+ ]
+}

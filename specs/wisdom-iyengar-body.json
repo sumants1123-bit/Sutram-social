@@ -1,0 +1,16 @@
+{
+ "id": "wisdom-iyengar-body",
+ "look": "day",
+ "kicker": "Wisdom · On the body",
+ "border": "mandala",
+ "foot": "word",
+ "wisdom": "iyengar-body",
+ "slides": [
+  {
+   "type": "quote",
+   "label": "Wisdom · On the body",
+   "quote": "Steady the body with care, and the mind follows it inward.",
+   "source": "B.K.S. Iyengar, His teaching in our words · Light on Yoga, 1966"
+  }
+ ]
+}
