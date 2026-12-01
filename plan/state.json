@@ -1697,7 +1697,7 @@
   "model_post": "tools/post_rahu_ketu.py (week-2026-11-29-rk): ten slides, three moving (tools/look_zodiac.py: the twelve-sign wheel, the sky laid flat, the count from a Moon sign), docstring with every engine value and source",
   "after": "24 Nov: Awareness back on Thu 26 Nov 6:30 PM (X 8 PM), same Buffer IDs; the Rahu and Ketu week ahead made and scheduled Sun 29 Nov 6:30 PM (Instagram 6b051c7fbc151fa8ad260e92) and 8 PM (X 6b051c8abc151fa8ad2611ce). Next batch: plan/batch_28nov_prompt.txt, Sat 28 Nov 7 PM, through trig_01X2psPjFfXoeagqzjK7wFYz."
  },
- "next_lesson_plan": "One lesson a week: rule 12 went out 30 Nov (lesson22-which-graha); rule 14 standing still on 7 Dec (the week's video), rule 13 walking backward on 14 Dec, rule 11 whose star on 21 Dec, each rebuilt in depth; next_lesson stays 25 as the lesson number",
+ "next_lesson_plan": "Stopped by Sumant's 1 Dec pick (rules_1dec): no more weekly Nadi lessons; next_lesson stays 25 if lessons ever come back.",
  "rules_25nov": {
   "said": "Sumant, Wed 25 Nov 2026 about 8:15 AM (Mexico), about the 75-second video 'How a transit becomes an event' (Ketu in Cancer facing Saturn, Parashari and Nadi) made with him in chat that morning: 'Great u can post it. And add more videos in scheduler.' Earlier that morning he picked an unnamed example chart (his own placements, no name or birth details), vertical 9:16 and a soft tanpura drone.",
   "answer": "Asked how more videos fit the 23 Nov cap of 4 or 5 posts a week, he picked 'One video a week': one of the four weekly posts is a 60 to 90 second vertical video (Reel) like the Ketu one. Same total.",
@@ -1712,7 +1712,8 @@
   "part1": "samkhya-map-of-reality, 'What is reality made of?', Reel 87 s (version 2, 26 Nov 10:40 PM: slower and high level, a yantra of nested squares around the seer's light, one layer a scene: mahat the intellect, ahamkara the I, manas the mind, the senses, the body and the world; no subtle elements), cream, Fri 4 Dec 6:30 PM Instagram 6b08dea970e2a88e2ce8d034, X 8 PM 6b08deab9131f7416c63c569; plan/week49t.json; tools/reel/samkhya_map_of_reality.py (sources in its docstring).",
   "order_note": "Sumant said 'intellect, then consciousness, then mind'; the Karika's order (22) is intellect, the I-maker (ahamkara), then mind, and consciousness is the seer (Purusha) itself. The post follows the Karika; told to him with the post.",
   "batch": "plan/batch_28nov_prompt.txt changed the same evening: Fri 4 Dec done, Mon 30 Nov lesson a carousel, The four aims of life moved to Fri 25 Dec; the scheduled Saturday batch carries the same change.",
-  "style_note": "Sumant on version 1 (26 Nov 10:26 PM): 'quite confusing and long ... just high level and make it a little slower.' For every Maps of reality Reel: one idea a scene, about 9 seconds each, the big picture only, no sub-lists."
+  "style_note": "Sumant on version 1 (26 Nov 10:26 PM): 'quite confusing and long ... just high level and make it a little slower.' For every Maps of reality Reel: one idea a scene, about 9 seconds each, the big picture only, no sub-lists.",
+  "stopped_1dec": "The Thread stops as a separate series by Sumant's 1 Dec pick (rules_1dec), so part 2 Yoga (was Fri 18 Dec) is not made unless he asks for it again."
  },
  "week49": {
   "said": "Weekly batch for 30 Nov to 6 Dec 2026 (plan/batch_28nov_prompt.txt), fired Sat 28 Nov 7 PM Toronto into the long-running Sutram session and made that evening under rules_23nov and rules_25nov. Sumant, 28 Nov 8:45 PM (Mexico): 'continue above unfinished task before usage limit'.",
@@ -1749,7 +1750,7 @@
   "thin_versions": "lesson22-its-graha and sutra-10th-house stay paused in Buffer drafts (week48.paused_23nov); not deleted.",
   "site_feed": "plan/week49.json: 3 rows added (62 rows).",
   "left": "Thread part 5 'Your body type' stays paused for later.",
-  "next_batch": "plan/batch_5dec_prompt.txt, Sat 5 Dec 7 PM Toronto, for 7 to 13 Dec: Mon rule 14 standing still as the week's video (cream), Wed the 11th house (cream), Fri Nachiketa and Death (dark), Sun week ahead 14 to 20 Dec (cream).",
+  "next_batch": "plan/batch_5dec_prompt.txt, Sat 5 Dec 7 PM Toronto, for 7 to 13 Dec, rewritten 1 Dec for rules_1dec: Mon Chart signs, a life abroad (the week's video, cream), Wed Chart signs, tech and screens (made 1 Dec, to schedule), Fri Chart signs, a career that changes (cream), Sun week ahead 14 to 20 Dec (dark); Thu and Sat Wisdom already scheduled.",
   "extra_post_1dec": {
    "what": "Rhythm+ in one glance: the explainer film, Instagram cut (29 s). Not one of the four weekly posts.",
    "why": "Sumant, 29 Nov 12:33 PM Toronto: 'Love the rhythm video, and you can post as well on Instagram'",
@@ -1829,5 +1830,132 @@
   },
   "next": "Scheduled through Sat 19 Dec. Next in the queue: ramana-who (Thu 24 Dec, dark) and laozi-33 (Sat 26 Dec, cream), made by the 19 Dec batch.",
   "said_2": "Sumant, Mon 30 Nov 2026 9:23 PM: \"Post for Krishnamurti, Iyengar and Sivananda as well and others too\". Done the same evening as teacher cards in our own words (their books are under copyright), Sivananda's six-word motto, Kabir (Tagore 1915) and, in the queue, Ramana Maharshi (teaching card) and Lao Tzu (Legge 1891)."
+ },
+ "rules_1dec": {
+  "said": "Sumant, Tue 1 Dec 2026 11:05 AM Toronto, with four screenshots of @uiu_astrology's carousel '15 rare Jyotish secrets that predict your life with 99% accuracy' (Saturn and Ketu: walk away from the first career; 11th lord in the 8th or with Rahu: hidden jealousy; Badhakesh in 1st or 10th: delays; Mercury at 0 or 29 degrees; Darakaraka in 6, 8 or 12; Sun in the 10th of D10): 'Honestly, all the [Nadi] posts, I wanna more or less make these kind of things, these combination, these observations, these like results and predictions based on the latest modern realities and practical implications. So make sure that most of the posts are around that as well. And then show me what categories you already have. Maybe we'll take out few categories that doesn't make sense anymore.'",
+  "answer": "Shown the categories, he picked '3 chart-sign days (Recommended)': Mon, Wed and Fri are Chart signs; Thu and Sat Wisdom; Sun the week ahead. The Nadi lesson, the Sutra and The Thread stop as separate series, from Mon 7 Dec.",
+  "stopped": "Lessons rule 14 (standing still, was 7 Dec), rule 13 (14 Dec) and rule 11 (21 Dec); the 11th house Sutra (was 9 Dec); The Thread: Nachiketa and Death (was 11 Dec), Maps of reality 2 Yoga (was 18 Dec) and the paused part 5 'Your body type'. Paused Buffer drafts stay untouched.",
+  "standard": "The honest version of the screenshots' format: every combination is a checked row of the Nadi bank with its book and page; 'The threads' from the same author's table show why; 'Sutram's reading for 2026' is labelled; no accuracy numbers, no 'secrets', 'may' and 'can'; no health, death, crime or accusation rows; rules_23nov depth (how to read it, a made-up example chart drawn step by step, check your own chart, read it wisely). Model: tools/post_signs_tech.py.",
+  "video": "One video a week stays (rules_25nov): Monday's Chart signs is the week's video unless the week's sky event is better shown moving.",
+  "week": "Mon 12 PM, Wed 10 AM, Fri 6:30 PM Chart signs; Thu and Sat 9 AM Wisdom; Sun 6:30 PM week ahead; X an hour or 90 minutes later. Looks: Mon cream, Wed cream, Thu dark, Fri cream, Sat cream, Sun dark."
+ },
+ "signs": {
+  "said": "Chart signs, from 7 Dec (rules_1dec).",
+  "model": "tools/post_signs_tech.py, specs/signs-tech-screens.json, captions/signs-tech-screens.txt, x-drafts/signs-tech-screens-x.txt",
+  "used": [
+   "NADI-M-1283",
+   "NADI-M-1104",
+   "NADI-M-998",
+   "NADI-M-947",
+   "NADI-M-969",
+   "NADI-M-925",
+   "NADI-M-965",
+   "NADI-M-968",
+   "NADI-M-289"
+  ],
+  "posts": {
+   "signs-tech-screens": {
+    "question": "Which grahas point to work in tech and screens?",
+    "look": "day",
+    "commit": "212777a10588432381f06d8ee518cb5c95ad6845",
+    "motion": [
+     1,
+     3
+    ],
+    "slot": "Wed 9 Dec 10 AM, X 11 AM",
+    "buffer": "Not scheduled on 1 Dec: Instagram held 10 of 10 scheduled (free plan). The 5 Dec batch schedules it."
+   }
+  },
+  "planned": {
+   "Mon 7 Dec": "Which grahas point to a life abroad? (the week's video; rows in plan/batch_5dec_prompt.txt)",
+   "Fri 11 Dec": "Which grahas point to a career that changes?"
+  },
+  "queue": [
+   {
+    "theme": "Job, business or your own thing?",
+    "rows": [
+     "NADI-M-1051 (label placed by layout: say so or leave out)",
+     "NADI-M-1044 (man's chart)",
+     "NADI-M-565",
+     "NADI-M-967",
+     "NADI-M-982",
+     "NADI-M-602",
+     "NADI-M-821"
+    ]
+   },
+   {
+    "theme": "Which grahas point to work with money?",
+    "rows": [
+     "NADI-M-944",
+     "NADI-M-955",
+     "NADI-M-967",
+     "NADI-M-972",
+     "NADI-M-988",
+     "NADI-M-1010",
+     "NADI-M-1021",
+     "NADI-M-1087",
+     "NADI-M-1115"
+    ]
+   },
+   {
+    "theme": "Which grahas point to teaching, guiding and counselling?",
+    "rows": [
+     "NADI-M-1077",
+     "NADI-M-1079",
+     "NADI-M-1089",
+     "NADI-M-1105",
+     "NADI-M-999",
+     "NADI-M-1030",
+     "NADI-M-1048"
+    ]
+   },
+   {
+    "theme": "Which grahas point to government, uniform or law?",
+    "rows": [
+     "NADI-M-946",
+     "NADI-M-1053",
+     "NADI-M-1092",
+     "NADI-M-1041",
+     "NADI-M-1126",
+     "NADI-M-758 (the author says case studies do not always confirm it: say so)"
+    ]
+   },
+   {
+    "theme": "A partner from another place?",
+    "rows": [
+     "man's chart: NADI-M-330",
+     "NADI-M-355",
+     "NADI-M-938",
+     "NADI-M-1085",
+     "NADI-M-1108",
+     "woman's chart: NADI-M-373 if not used on 7 Dec",
+     "NADI-M-394 (the page does not define outside: say so or leave out)"
+    ]
+   },
+   {
+    "theme": "What does your chart say about your partner's work?",
+    "rows": [
+     "woman's chart: NADI-M-964",
+     "NADI-M-993",
+     "NADI-M-1063",
+     "NADI-M-411",
+     "man's chart: NADI-M-996",
+     "NADI-M-1256",
+     "NADI-M-1259",
+     "NADI-M-272"
+    ]
+   },
+   {
+    "theme": "Which grahas show what you will study?",
+    "rows": [
+     "NADI-M-1261",
+     "NADI-M-1285",
+     "NADI-M-998 if not repeated within a month",
+     "NADI-M-1055",
+     "NADI-M-1089"
+    ]
+   }
+  ],
+  "queue_note": "Read every row in sutras.jsonl before use (status, note, sources); check for rows not listed here; no health, death, crime, accusation or evil-spirit rows."
  }
 }
