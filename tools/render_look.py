@@ -18,6 +18,8 @@ Slide types
   rows   label, title, items [[key, line]]                    a number as key makes a numbered list
   stack  label, title, items [[label, line]]                  plain cards
   quote  label, quote, source, body
+  chain  label, title, story, credit, secs (16): one thing passes from graha to graha, changes at each, and lands as the object
+         (tools/look_chain.py, 1 Dec 2026, built from Sumant's two answers after he turned down flow and blend)
   flow   label, title, cols [{graha, words [.., picked]}] (2 or 3), result, icon, credit: a combination as a process from subtle to
          gross (tools/look_flow.py, 1 Dec 2026): each graha's meanings, one picked, the threads join, the result forms
   blend  label, title, blend [{graha, word}] (2 or 3), result, items [[label, line]] as stack cards: the grahas' circles mix into one
@@ -36,6 +38,7 @@ import render_thread as R
 import look_blend as B
 import look_rules as RU
 import look_flow as FL
+import look_chain as CH
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
@@ -112,6 +115,8 @@ def slide_html(sp, P, s=1.0):
         n = max(len(x) for x in str(sp['title']).split('\n'))
         size = sp.get('titlesize') or (90 if n <= 18 else 78 if n <= 24 else 68)
         H.append(f'<div class="t" style="font-size:{F(size)};margin-top:{F(18 if sp.get("label") else 0)}">{esc(sp["title"])}</div>')
+    if t == 'chain':   # 1 Dec 2026: one thing passes from graha to graha and lands as the object (tools/look_chain.py)
+        H.append(f'<div style="display:flex;justify-content:center;margin-top:{F(sp.get("gap", 26))}">{CH.chain(P, sp.get("size", 880) * s, sp.get("story", "software"), sp.get("credit", ""))}</div>')
     if t == 'flow':    # 1 Dec 2026: a combination as a process from subtle to gross (tools/look_flow.py)
         H.append(f'<div style="display:flex;justify-content:center;margin-top:{F(sp.get("gap", 26))}">{FL.flow(P, sp.get("size", 900) * s, sp["cols"], sp["result"], sp.get("icon", "laptop"), sp.get("credit", ""))}</div>')
     if t == 'blend':   # 1 Dec 2026: the grahas' circles slide together and make one result (tools/look_blend.py)
@@ -217,9 +222,9 @@ def render(spec_path, motion=False, border=None, foot=None):
             os.remove(raw)
             if motion and (i == 1 or sp.get('motion')):
                 mode = json.dumps(sp.get('motion', 'breathe'))
-                open(fn, 'w').write(html.replace('</body>', f'<script>{MOTION.replace("%MODE%", mode)}</script><script>{Z.MOTION}</script><script>{B.BLEND_MOTION}</script><script>{RU.RULES_MOTION}</script><script>{FL.FLOW_MOTION}</script></body>')); pg.goto('file://' + fn); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(250)
+                open(fn, 'w').write(html.replace('</body>', f'<script>{MOTION.replace("%MODE%", mode)}</script><script>{Z.MOTION}</script><script>{B.BLEND_MOTION}</script><script>{RU.RULES_MOTION}</script><script>{FL.FLOW_MOTION}</script><script>{CH.CHAIN_MOTION}</script></body>')); pg.goto('file://' + fn); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(250)
                 tmp = os.path.join(out, '_frames') + '/'; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
-                for f in range(240):
+                for f in range(int(sp.get('secs', 8) * 30)):   # 1 Dec 2026: a slide may run longer than 8 s (16 keeps the border's 8 s loop whole)
                     pg.evaluate('(t)=>window.__fab(t)', f / 30); pg.screenshot(path=tmp + f'f{f:04d}.jpg', type='jpeg', quality=92)
                 part = os.path.join(out, f'_{pid}-{i}.part.mp4')
                 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', '30', '-i', tmp + 'f%04d.jpg', '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=48000', '-shortest',

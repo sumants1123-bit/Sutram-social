@@ -1842,7 +1842,7 @@
    "said": "Sumant, Tue 1 Dec 2026 11:30 AM Toronto, after the first sample (signs-tech-screens): 'add the chart. I like it kind of in Western, but it has to be in the North Indian diamond shape as well. So that both Western and North Indian can see.' 'when you combine 3 of them, show it in a nice animated visual way ... how significators of Saturn, maybe pick one, his profession, but like Mercury, pick one, and Rahu, pick one, how they can come together and create a one specific profession ... how they blend and make one.' 'other rules ... how 5, 9 support him, 2, 1[2] are whatever the function they perform, and how 3, 11 are opposition, energetically, visually explain ... That's why it's an opposition.' 'there's a Nadi concept like the lower degree becomes a source, middle degree becomes a medium, and higher degree becomes a result, or visible tangible manifested results. So highlight those rules and make some post on these two ... make some animations ... so that it becomes a prediction hub. Overall, we need to make Sutram as a prediction hub, mastery, prediction through like mostly Brigunandi and whatever else we can think. Obviously Jnana Yoga and extra.'",
    "standing": [
     "Every example chart on a post shows the Western wheel and the North Indian chart side by side (art kind 'pair' of 'sky' and 'diamond' in tools/render_look.py; Z.diamond in tools/look_zodiac.py). A made-up example puts Aries in house 1, since Nadi counts from the grahas.",
-    "How a combination of grahas is drawn is OPEN: Sumant turned down the blend of circles (11:56 AM) and the flow of chips and threads (12:06 PM). Use neither as animation. Build what he approves next.",
+    "How a combination of grahas is drawn: Sumant turned down the blend of circles (11:56 AM) and the flow of chips and threads (12:06 PM), then asked for one thing transforming in order, with real orbs and light (answer_1210). tools/look_chain.py is built to that; use it only after his yes.",
     "The reading rules get their own Chart signs posts with moving drawings (tools/look_rules.py: dirwheel for the four directions, degbar for the order of degree).",
     "Direction: Sutram as a prediction hub, mostly Bhrigu Nandi Nadi, with the Wisdom (jnana) posts beside it."
    ],
@@ -1858,6 +1858,19 @@
     "said": "Sumant, Tue 1 Dec 2026 12:06 PM Toronto, on the second try (tools/look_flow.py: each graha's words as chips, one picked, threads join, a result card forms): 'No, again, really bad animation. What's your guys' problem with the animation? Why such a stupid animation? Literally.'",
     "lesson": "Two tries failed the same way: boxes of words and thin lines revealed in order, small and fast, inside an 8 second slide loop. Do not make a third on a guess. Ask him what was missing and build only what he describes or approves; he was asked at 12:10 PM (order source to medium to result, the real orbs and light, a slow Reel, or his own words).",
     "hold": "The combination slide has no approved design, still or moving. All three Chart signs posts stay on hold."
+   },
+   "answer_1210": {
+    "asked": "What was missing in both clips? (pick all that apply): One thing transforming; Real orbs and light; Slow, step by step; I'll send an example.",
+    "picked": [
+     "One thing transforming: a chain in order, not three things meeting: Saturn's profession passes into Mercury and changes, then into Rahu and becomes software. Source, medium, result.",
+     "Real orbs and light: the 3D grahas, big on screen, their light pouring together and forming the object itself. Almost no words or boxes."
+    ],
+    "not_picked": [
+     "Slow, step by step (a 60 to 90 second Reel)",
+     "I'll send an example"
+    ],
+    "built": "tools/look_chain.py, slide type 'chain' (16 s): light comes in to Saturn; a blank slab comes out of it (profession gives it a body); it travels on a ray to Mercury, passes behind and comes out as a written page (knowledge); travels to Rahu, comes out as a dark screen that lights up (illusion); lands as a laptop running code: software (Rao p. 60). Each graha adds a strand of its own colour to the ray. One clip shown to him about 12:35 PM; nothing else is built on it until he says yes.",
+    "model_he_loved": "posts/gems-how-they-work (18 Nov: 'I absolutely love this design, the post, the visual, the animation'): a beam of light, a prism, faceted gems; a real thing happening, few words. The gem drawings are in the project doc claude/wear-your-stone-kit/art.py (not in this public repo)."
    }
   }
  },
