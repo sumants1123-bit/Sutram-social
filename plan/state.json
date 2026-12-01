@@ -1774,10 +1774,14 @@
   "format": "One picture, no carousel, no motion: python3 tools/wisdom.py <bank-id> <post-id> day|night (mandala corners, kicker 'Wisdom · On <theme>', the quote in Cormorant Garamond, the Sutram flame between two hairlines, who and where, the verse in Devanagari when the bank has it). Caption: '<Teacher> on <theme>', the quote, where and when it was said or written and whose translation, one or two short paragraphs in plain words, 'Try it today' with one small practice, the comment question, 'Ask your own question at asksutram.com', 'Weekly newsletter: sutram.ca/newsletter', five hashtags; tools/check_caption.py. X: the quote, the credit line, the two links, the same picture. Instagram type post with shouldShareToFeed true. No site feed row.",
   "slots": "Thursday 9 AM (night look) and Saturday 9 AM (cream) on Instagram, X at 10 AM. With them the week is six posts and Grid X (every third dark) falls the same way each week from 7 Dec: Mon cream, Wed cream, Thu dark, Fri cream, Sat cream, Sun dark.",
   "bank": "plan/wisdom_bank.json: 61 quotes from books printed before 1929 (Vivekananda's Raja, Karma, Bhakti and Jnana Yoga and Inspired Talks; Patanjali in Vivekananda's 1896 translation; the Gita, tr. Swarupananda 1909; the Upanishads, tr. Paramananda 1919; the Hatha Yoga Pradipika, tr. Pancham Sinh 1914; the Dhammapada, tr. Max Muller 1881; Sri Aurobindo, Arya 1914), each opened before use (see 'checked'). 'order' is the queue: take the next two unused ids each week. Use the text exactly; a shorter cut only at a sentence end. 'to_check' holds sayings Sumant sent that are not yet found in the books: find one in the Complete Works before it is used, then move it into 'quotes'.",
-  "copyright": "Krishnamurti (died 1986), B.K.S. Iyengar (died 2014) and Swami Sivananda's books (from the 1930s on) are under copyright, so their words are not put on posts. Sumant was told on 30 Nov.",
+  "copyright": "Krishnamurti (died 1986), B.K.S. Iyengar (died 2014), Swami Sivananda's books (1930s on) and Ramana Maharshi's translations are under copyright: never quote them. They appear as kind 'teaching' cards (our summary, italic, no quotation mark, 'His teaching in our words' and the book). Sivananda's six-word motto is used as the Divine Life Society gives it. Sumant was told on 30 Nov.",
   "used": [
    "viv-no-fear",
-   "dhp-1"
+   "dhp-1",
+   "km-fear",
+   "iyengar-body",
+   "sivananda-six",
+   "kabir-breath"
   ],
   "posts": {
    "wisdom-vivekananda-no-fear": {
@@ -1793,8 +1797,37 @@
     "commit": "d2fee165a052e74d9e57f967b0c3a692f024a8e5",
     "instagram": "6b0e0ff0d7825bcd3c6b31a7 Sat 5 Dec 9:00 AM",
     "x": "6b0e0ff356eae3eece51db73 Sat 5 Dec 10:00 AM"
+   },
+   "wisdom-krishnamurti-fear": {
+    "bank": "km-fear",
+    "look": "night",
+    "commit": "662c0947f501616f451909e1cfbd583ff4dc3e6c",
+    "instagram": "6b0e30d49c075e0c0e30a4b7 Thu 10 Dec 9:00 AM",
+    "x": "6b0e30d780dc8b4d7f3ce03c Thu 10 Dec 10:00 AM"
+   },
+   "wisdom-iyengar-body": {
+    "bank": "iyengar-body",
+    "look": "day",
+    "commit": "662c0947f501616f451909e1cfbd583ff4dc3e6c",
+    "instagram": "6b0e30dccc53e2ea4f3d8d2d Sat 12 Dec 9:00 AM",
+    "x": "6b0e30df96b3c445a8b2535b Sat 12 Dec 10:00 AM"
+   },
+   "wisdom-sivananda-six-steps": {
+    "bank": "sivananda-six",
+    "look": "night",
+    "commit": "662c0947f501616f451909e1cfbd583ff4dc3e6c",
+    "instagram": "6b0e30e59c075e0c0e30aa76 Thu 17 Dec 9:00 AM",
+    "x": "6b0e30e89c075e0c0e30abfe Thu 17 Dec 10:00 AM"
+   },
+   "wisdom-kabir-breath": {
+    "bank": "kabir-breath",
+    "look": "day",
+    "commit": "662c0947f501616f451909e1cfbd583ff4dc3e6c",
+    "instagram": "6b0e30ed80dc8b4d7f3ce6a9 Sat 19 Dec 9:00 AM",
+    "x": "6b0e30ef7378ab8d190d9f74 Sat 19 Dec 10:00 AM"
    }
   },
-  "next": "gita-6-35 (Thu 10 Dec, dark) and hyp-2-2 (Sat 12 Dec, cream), in plan/batch_5dec_prompt.txt"
+  "next": "Scheduled through Sat 19 Dec. Next in the queue: ramana-who (Thu 24 Dec, dark) and laozi-33 (Sat 26 Dec, cream), made by the 19 Dec batch.",
+  "said_2": "Sumant, Mon 30 Nov 2026 9:23 PM: \"Post for Krishnamurti, Iyengar and Sivananda as well and others too\". Done the same evening as teacher cards in our own words (their books are under copyright), Sivananda's six-word motto, Kabir (Tagore 1915) and, in the queue, Ramana Maharshi (teaching card) and Lao Tzu (Legge 1891)."
  }
 }
