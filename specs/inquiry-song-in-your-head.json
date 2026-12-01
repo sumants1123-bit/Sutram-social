@@ -74,16 +74,6 @@
    "bodysize": 38
   },
   {
-   "type": "quote",
-   "label": "Patanjali saw it too",
-   "quote": "Memory is holding to mind-images of things perceived, without modifying them.",
-   "source": "Patanjali, Yoga Sutras 1.11 · translated by Charles Johnston, 1912",
-   "quotesize": 76,
-   "body": [
-    "Over 1,500 years ago, he counted memory as one of the five activities of the mind (1.6)."
-   ]
-  },
-  {
    "type": "text",
    "label": "Nobody pressed play",
    "title": "It plays on its own",
@@ -133,14 +123,13 @@
   },
   {
    "type": "quote",
-   "label": "Krishna, in the Gita",
-   "quotesize": 62,
-   "quote": "Without doubt, O mighty-armed, the mind is restless, and difficult to control; but through practice and renunciation, O son of Kunti, it may be governed.",
-   "source": "Bhagavad Gita 6.35 · translated by Swami Swarupananda, 1909",
+   "label": "Patanjali",
+   "quote": "Memory is holding to mind-images of things perceived, without modifying them.",
+   "source": "Patanjali, Yoga Sutras 1.11 · translated by Charles Johnston, 1912",
+   "quotesize": 76,
    "body": [
-    "Arjuna had just said the mind is as hard to hold as the wind (6.34)."
-   ],
-   "bodysize": 36
+    "Over 1,500 years ago, he counted memory as one of the five activities of the mind (1.6)."
+   ]
   },
   {
    "type": "quote",
@@ -198,6 +187,7 @@
    },
    "motion": "mind",
    "secs": 16,
+   "seed": 194,
    "label": "Samkhya, layer by layer",
    "title": "Where the song goes",
    "titlesize": 74,

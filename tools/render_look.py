@@ -217,7 +217,7 @@ def render(spec_path, motion=False, border=None, foot=None):
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1080, 'height': 1350}, device_scale_factor=2)
         for i, sp in enumerate(spec['slides'], 1):
-            kicker = sp.get('kicker', spec.get('kicker', 'Sutram')); seed = i * 13 + len(pid)
+            kicker = sp.get('kicker', spec.get('kicker', 'Sutram')); seed = sp.get('seed', i * 13 + len(pid))   # 1 Dec 2026: a slide that moves place keeps its border
             for s in (1, .96, .92, .88, .84, .8, .76):
                 html = L.page(P, esc(kicker), slide_html(sp, P, s), seed, border, foot)
                 fn = os.path.join(out, f'_s{i}.html'); open(fn, 'w').write(html); pg.goto('file://' + fn); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(250)

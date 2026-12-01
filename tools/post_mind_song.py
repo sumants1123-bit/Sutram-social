@@ -31,6 +31,8 @@ opened 1 Dec); Ramana, ask to whom the thought came (Who Am I?, the bank's raman
 of the layers, 23 intellect ascertains, 24 the I is self-assertion, 27 the mind, 33 the inner instrument works in all three times,
 the senses only in the present, 35 the senses are the gates, 36 the instruments present all to the intellect for the seer.
 Because classical Samkhya counts one seer per being (18), the slides say "pure consciousness" for the seer, and Sumant is told.
+Sumant, 6:42 PM: every quote at the end, the inquiry first; the Gita 6.35 slide deleted, the chariot kept. 14 slides; moving 1, 3, 12
+(the layers slide keeps seed 13 * 13 + 25, the border it was filmed with, so its clip needs no new render).
 
     python3 tools/post_mind_song.py && python3 tools/render_look.py specs/inquiry-song-in-your-head.json --motion
 """
@@ -49,8 +51,6 @@ SLIDES = [
     {'type': 'text', 'art': {'kind': 'mind', 'name': 'steps', 'size': 860}, 'motion': 'mind', 'secs': 16, 'label': 'Like a recorder', 'title': 'Hear. Keep. Replay.', 'titlesize': 84,
      'body': ['A cassette player does this. So does your phone.', 'The mind did it long before either was invented: it takes in an impression, keeps it as it is, and plays it back.'],
      'bodysize': 38},
-    {'type': 'quote', 'label': 'Patanjali saw it too', 'quote': 'Memory is holding to mind-images of things perceived, without modifying them.',
-     'source': YS, 'quotesize': 76, 'body': ['Over 1,500 years ago, he counted memory as one of the five activities of the mind (1.6).']},
     {'type': 'text', 'label': 'Nobody pressed play', 'title': 'It plays on its own', 'titlesize': 88,
      'body': ['It starts by itself: while you cook, drive, or try to sleep.', 'A smell, a word, a face, and an old moment plays again.', 'You did not choose it. It arrived.'],
      'bodysize': 40},
@@ -60,10 +60,8 @@ SLIDES = [
     {'type': 'text', 'label': 'The question', 'title': 'So what\nis the mind?', 'titlesize': 104,
      'body': ['We think with it, choose with it, like and dislike with it, every moment of the day.', 'Do we know what it is? Or where a thought comes from?'],
      'bodysize': 40, 'closing': 'Five teachers looked closely. Here is what they saw.', 'closingsize': 42},
-    {'type': 'quote', 'label': 'Krishna, in the Gita', 'quotesize': 62,
-     'quote': 'Without doubt, O mighty-armed, the mind is restless, and difficult to control; but through practice and renunciation, O son of Kunti, it may be governed.',
-     'source': 'Bhagavad Gita 6.35 · translated by Swami Swarupananda, 1909',
-     'body': ['Arjuna had just said the mind is as hard to hold as the wind (6.34).'], 'bodysize': 36},
+    {'type': 'quote', 'label': 'Patanjali', 'quote': 'Memory is holding to mind-images of things perceived, without modifying them.',
+     'source': YS, 'quotesize': 76, 'body': ['Over 1,500 years ago, he counted memory as one of the five activities of the mind (1.6).']},
     {'type': 'quote', 'label': 'The Buddha', 'quotesize': 64,
      'quote': 'It is good to tame the mind, which is difficult to hold in and flighty, rushing wherever it listeth; a tamed mind brings happiness.',
      'source': 'Dhammapada, verse 35 · translated by F. Max Müller, 1881',
@@ -80,7 +78,7 @@ SLIDES = [
      'quote': 'Know the Atman (Self) as the lord of the chariot, and the body as the chariot. Know also the intellect to be the driver and mind the reins. The senses are called the horses; the sense objects are the roads…',
      'source': 'Katha Upanishad 1.3.3 and 1.3.4 · translated by Swami Paramananda, 1919',
      'body': ['Self, intellect, mind, senses: the same layers Samkhya maps.'], 'bodysize': 36},
-    {'type': 'text', 'artpos': 'after', 'art': {'kind': 'mind', 'name': 'layers', 'size': 900}, 'motion': 'mind', 'secs': 16,
+    {'type': 'text', 'artpos': 'after', 'art': {'kind': 'mind', 'name': 'layers', 'size': 900}, 'motion': 'mind', 'secs': 16, 'seed': 13 * 13 + len(PID),
      'label': 'Samkhya, layer by layer', 'title': 'Where the song goes', 'titlesize': 74,
      'note': 'Samkhya Karika of Ishvarakrishna · verses 19, 22, 35, 36'},
     {'type': 'rows', 'label': 'And you?', 'title': 'You are the witness', 'titlesize': 84, 'keyw': 236,
@@ -99,12 +97,12 @@ CAPTION = """A song gets stuck in your head. Where is it playing?
 
 The tune, the words, the singer's voice, the beat. Hours later it plays again, exactly as you heard it. You never pressed record.
 
-A cassette player does this. So does your phone. The mind did it first: it takes in an impression, keeps it as it is, and plays it back. Patanjali counts memory among the five activities of the mind (Yoga Sutras 1.6): "Memory is holding to mind-images of things perceived, without modifying them." (1.11, translated by Charles Johnston, 1912)
+A cassette player does this. So does your phone. The mind did it first: it takes in an impression, keeps it as it is, and plays it back.
 
 It plays on its own. And thoughts arrive the same way: I want this. I don't like that. I am doing this. We call them mine.
 
 So what is the mind? Five teachers looked closely.
-Krishna in the Gita (6.35): the mind is restless, and practice can govern it
+Patanjali (Yoga Sutras 1.11): "Memory is holding to mind-images of things perceived, without modifying them" (translated by Charles Johnston, 1912)
 The Buddha (Dhammapada 35): it runs wherever it likes, and a tamed mind brings happiness
 Krishnamurti: thought makes the thinker, and the thinker calls the thoughts his
 Ramana Maharshi: when a thought comes, ask to whom it came
