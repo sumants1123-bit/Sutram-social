@@ -1,0 +1,313 @@
+{
+ "id": "signs-tech-screens",
+ "look": "day",
+ "kicker": "Chart signs · Tech and screens",
+ "border": "arcs",
+ "foot": "word",
+ "slides": [
+  {
+   "type": "cover",
+   "orbs": [
+    {
+     "kind": "saturn",
+     "r": 70
+    },
+    {
+     "kind": "mercury",
+     "r": 50
+    },
+    {
+     "kind": "rahu",
+     "r": 60
+    }
+   ],
+   "orbgap": 40,
+   "title": "Which grahas point\nto work in tech\nand screens?",
+   "titlesize": 96,
+   "subtitle": "Five combinations from a Nadi book, read for 2026",
+   "subsize": 44
+  },
+  {
+   "type": "text",
+   "orbs": [
+    {
+     "kind": "saturn",
+     "r": 54
+    }
+   ],
+   "label": "How to read them",
+   "title": "Start from Saturn",
+   "titlesize": 88,
+   "body": [
+    "In Nadi astrology, Saturn stands for your work. R. G. Rao goes further: Saturn alone signifies profession.",
+    "The grahas joined to Saturn tell what kind of work.",
+    "Joined means in Saturn’s sign, or in the 5th or 9th sign from it, which share its element. The 2nd and 7th from Saturn count too."
+   ],
+   "bodysize": 37,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, pp. 98 to 99, p. 53 and the direction page · J. Kumar, Nadi Jyotisha, p. 13"
+  },
+  {
+   "type": "text",
+   "art": {
+    "kind": "sky",
+    "size": 600,
+    "grahas": {
+     "Saturn": 285.0,
+     "Mercury": 45.0,
+     "Rahu": 165.0
+    },
+    "mode": "asks",
+    "marks": [
+     [
+      9,
+      "Saturn’s sign",
+      [
+       "Saturn"
+      ]
+     ],
+     [
+      1,
+      "5th",
+      [
+       "Mercury"
+      ]
+     ],
+     [
+      5,
+      "9th",
+      [
+       "Rahu"
+      ]
+     ]
+    ]
+   },
+   "motion": "still",
+   "label": "Example chart · made up",
+   "title": "Step by step",
+   "titlesize": 74,
+   "closing": "Saturn sits in Capricorn. Count on: Mercury is 5th, Rahu 9th. All earth signs, so both are joined. This chart has sign 1.",
+   "closingsize": 37,
+   "note": "Sa Saturn · Me Mercury · Ra Rahu · only these three are drawn"
+  },
+  {
+   "type": "stack",
+   "orbs": [
+    {
+     "kind": "saturn",
+     "r": 40
+    },
+    {
+     "kind": "mercury",
+     "r": 30
+    },
+    {
+     "kind": "rahu",
+     "r": 36
+    }
+   ],
+   "orbgap": 26,
+   "label": "Chart sign 1",
+   "title": "Saturn + Mercury + Rahu",
+   "titlesize": 76,
+   "linesize": 40,
+   "items": [
+    [
+     "The book",
+     "Software, or trade in plastic goods. Knowledge of film, computers and photography."
+    ],
+    [
+     "The threads",
+     "Saturn is work. Mercury is knowledge and business. Rahu is illusion and bigness."
+    ]
+   ],
+   "closing": "Sutram’s reading for 2026: coding, apps, AI tools, digital products",
+   "closingsize": 44,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 19, p. 60 and ch. 18, p. 51 · the threads: his table, p. 15"
+  },
+  {
+   "type": "stack",
+   "orbs": [
+    {
+     "kind": "saturn",
+     "r": 40
+    },
+    {
+     "kind": "moon",
+     "r": 34
+    },
+    {
+     "kind": "rahu",
+     "r": 36
+    }
+   ],
+   "orbgap": 26,
+   "label": "Chart sign 2",
+   "title": "Saturn + Moon + Rahu",
+   "titlesize": 76,
+   "linesize": 40,
+   "items": [
+    [
+     "The book",
+     "Arts, films, and computer or travel aids. Elsewhere: films, magic or drama."
+    ],
+    [
+     "The threads",
+     "Saturn is work. The Moon is change and the mind. Rahu is illusion."
+    ]
+   ],
+   "closing": "Sutram’s reading for 2026: video, streaming, animation, games, travel apps",
+   "closingsize": 44,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 19, pp. 58 and 69 · the threads: p. 15; J. Kumar, 100 Nadi Sutras Vol 2, p. 50"
+  },
+  {
+   "type": "stack",
+   "orbs": [
+    {
+     "kind": "saturn",
+     "r": 40
+    },
+    {
+     "kind": "ketu",
+     "r": 36
+    },
+    {
+     "kind": "mars",
+     "r": 31
+    }
+   ],
+   "orbgap": 26,
+   "label": "Chart sign 3",
+   "title": "Saturn + Ketu + Mars",
+   "titlesize": 76,
+   "linesize": 40,
+   "items": [
+    [
+     "The book",
+     "Draughtsmanship, and electrical or electronic work."
+    ],
+    [
+     "The threads",
+     "Saturn is work. Ketu is wire and wireless. Mars is electricity."
+    ]
+   ],
+   "closing": "Sutram’s reading for 2026: hardware, chips, electric vehicles, robotics, design software",
+   "closingsize": 44,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 19, p. 64 · the threads: his table, p. 15"
+  },
+  {
+   "type": "stack",
+   "orbs": [
+    {
+     "kind": "saturn",
+     "r": 40
+    },
+    {
+     "kind": "mercury",
+     "r": 30
+    },
+    {
+     "kind": "mars",
+     "r": 31
+    }
+   ],
+   "orbgap": 26,
+   "label": "Chart sign 4",
+   "title": "Saturn + Mercury + Mars",
+   "titlesize": 76,
+   "linesize": 40,
+   "items": [
+    [
+     "The book",
+     "Multiplication and calculation, or a mediator in disputes. Elsewhere: accounts and calculations."
+    ],
+    [
+     "The threads",
+     "Saturn is work. Mercury is knowledge and business. Mars is power and speed."
+    ]
+   ],
+   "closing": "Sutram’s reading for 2026: data, analytics, finance, negotiation",
+   "closingsize": 44,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 19, pp. 58 and 71 · the threads: pp. 15 and 30"
+  },
+  {
+   "type": "stack",
+   "orbs": [
+    {
+     "kind": "mercury",
+     "r": 30
+    },
+    {
+     "kind": "rahu",
+     "r": 36
+    }
+   ],
+   "orbgap": 26,
+   "label": "Chart sign 5 · with or without Saturn",
+   "title": "Mercury + Rahu",
+   "titlesize": 76,
+   "linesize": 40,
+   "items": [
+    [
+     "The book",
+     "Together they bring name and fame."
+    ],
+    [
+     "The threads",
+     "Mercury is knowledge and writing. Rahu is bigness and vastness."
+    ]
+   ],
+   "closing": "Sutram’s reading for 2026: an audience online, through posts, videos or a podcast",
+   "closingsize": 44,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 14, p. 32: in one sign, or by an aspect the page does not name · the threads: p. 15; J. Kumar, 100 Nadi Sutras Vol 2, p. 55; Nadi Jyotisha, p. 34"
+  },
+  {
+   "type": "stack",
+   "label": "What it does not mean",
+   "title": "Read it wisely",
+   "titlesize": 84,
+   "linesize": 36,
+   "items": [
+    [
+     "Joined is wide",
+     "Many charts hold two or three of these. A tie in one sign counts most."
+    ],
+    [
+     "It shows a leaning",
+     "Timing, effort and the rest of the chart shape what happens."
+    ],
+    [
+     "Whose words",
+     "The book lines are R. G. Rao’s. Each 2026 reading is Sutram’s."
+    ]
+   ],
+   "note": "One sign: 75 to 100 percent; 5th and 9th: 75 percent (J. Kumar, Nadi Jyotisha, pp. 13 and 19)"
+  },
+  {
+   "type": "rows",
+   "label": "Your turn",
+   "title": "Check your own chart",
+   "titlesize": 80,
+   "items": [
+    [
+     "1",
+     "Find the sign your Saturn sits in: ask your chart at asksutram.com"
+    ],
+    [
+     "2",
+     "Note any grahas in that sign, and in the 5th and 9th signs from it"
+    ],
+    [
+     "3",
+     "Then look at the 2nd and the 7th from Saturn"
+    ],
+    [
+     "4",
+     "Match them to the five signs here"
+    ]
+   ],
+   "closing": "Which one did you find? Tell us in the comments",
+   "closingsize": 38,
+   "note": "Weekly newsletter · sutram.ca/newsletter"
+  }
+ ]
+}
