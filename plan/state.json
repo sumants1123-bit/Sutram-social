@@ -2053,5 +2053,25 @@
   "queue_note": "Read every row in sutras.jsonl before use (status, note, sources); check for rows not listed here; no health, death, crime, accusation or evil-spirit rows.",
   "approved": [],
   "hold": "All three posts made on 1 Dec wait for Sumant's yes. He turned down both combination animations (rules_1dec.more.blend_turned_down, flow_turned_down). The two rule posts (how grahas link, order by degree) have moving drawings of the same reveal-in-order kind that he has not seen as clips: do not post them as they are; rework them in whatever style he approves."
+ },
+ "inquiry": {
+  "said": "Sumant, Tue 1 Dec 2026 5:53 PM Toronto: a post 'in a inquiry discussion question way': how a song gets stuck in your mind with the music, tone, voice and rhythm; the mind stores the impression as it is and replays it, like a cassette player or an iPod; the same mind gives us thoughts we call ours; 'Did we ever wonder what is this mind?' 'make a neat, clear post, not too long but not too short, but deliver the message. If you can add some little bit of visuals explaining the concept, do that. The concept has to land, and then post on Insta.'",
+  "posts": {
+   "inquiry-song-in-your-head": {
+    "question": "A song gets stuck in your head. Where is it playing?",
+    "look": "day",
+    "slides": 8,
+    "script": "tools/post_mind_song.py",
+    "drawings": "tools/look_mind.py (stills)",
+    "commit": "92cc58bdfe66b12c05d455c5805f9967354b00e1",
+    "channel": "Instagram only",
+    "slot": "Wed 2 Dec 6:30 PM (between the 10 AM Sutra, cream, and Thursday's dark Wisdom)",
+    "source": "Patanjali, Yoga Sutras 1.6 and 1.11, Charles Johnston's translation (New York, 1912), Project Gutenberg 2526; quoted word for word",
+    "buffer": "Instagram held 10 of 10 until Rhythm+ went out at 6:30 PM on 1 Dec; a check-in at 6:40 PM schedules it (trig_01VA1weSqCB2y3sY1U1XqveX)."
+   }
+  }
+ },
+ "reminders": {
+  "illusion_video": "Sumant, 1 Dec 5:53 PM: 'remind me again later or tomorrow morning about this illusion video that's left. We'll start working on it again.' Set for Wed 2 Dec 9 AM Toronto (trig_01Tj1Ly9vKGWLNBMEzvG4ytL). His 1:47 PM note on it: 'explain how each ingredients is making final one. like why illusion leads to software? understanding has to [be clearer], elaborate clear every step.'"
  }
 }
