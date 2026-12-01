@@ -17,7 +17,7 @@ What the books in the Nadi bank say (checked rows, claude/nadi-thread/sutras.jso
   The Sun stands for government (NADI-M-115) and the father (NADI-M-036), Saturn for work (NADI-M-014), Rao's table, p. 15.
 - The made-up example: Saturn, Mercury and Rahu in one sign, the combination of NADI-M-1104 (software, S06 p. 60).
 The three names source, medium and result are not written in these books: they are Sutram's reading of the order the books
-use (Sumant's teaching), and every slide that uses them says so. Sumant was asked for the book and page if he knows one.
+use (Sumant's teaching), and every slide that uses them says so. Ask Sumant for a book and page when this post is shown to him (not asked on 1 Dec).
 The degrees in both examples are made up and labelled so; no person's chart and no engine values.
 
     python3 tools/post_signs_degrees.py          # writes specs/, captions/, x-drafts/
