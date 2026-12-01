@@ -1782,7 +1782,11 @@
    "km-fear",
    "iyengar-body",
    "sivananda-six",
-   "kabir-breath"
+   "kabir-breath",
+   "gita-6-35",
+   "dhp-35",
+   "katha-chariot",
+   "ramana-who"
   ],
   "posts": {
    "wisdom-vivekananda-no-fear": {
@@ -1829,7 +1833,8 @@
    }
   },
   "next": "Scheduled through Sat 19 Dec. Next in the queue: ramana-who (Thu 24 Dec, dark) and laozi-33 (Sat 26 Dec, cream), made by the 19 Dec batch.",
-  "said_2": "Sumant, Mon 30 Nov 2026 9:23 PM: \"Post for Krishnamurti, Iyengar and Sivananda as well and others too\". Done the same evening as teacher cards in our own words (their books are under copyright), Sivananda's six-word motto, Kabir (Tagore 1915) and, in the queue, Ramana Maharshi (teaching card) and Lao Tzu (Legge 1891)."
+  "said_2": "Sumant, Mon 30 Nov 2026 9:23 PM: \"Post for Krishnamurti, Iyengar and Sivananda as well and others too\". Done the same evening as teacher cards in our own words (their books are under copyright), Sivananda's six-word motto, Kabir (Tagore 1915) and, in the queue, Ramana Maharshi (teaching card) and Lao Tzu (Legge 1891).",
+  "used_note_1dec": "gita-6-35, dhp-35, katha-chariot and ramana-who went into the mind carousel (inquiry-song-in-your-head, Wed 2 Dec); not again as a Wisdom picture for a few weeks."
  },
  "rules_1dec": {
   "said": "Sumant, Tue 1 Dec 2026 11:05 AM Toronto, with four screenshots of @uiu_astrology's carousel '15 rare Jyotish secrets that predict your life with 99% accuracy' (Saturn and Ketu: walk away from the first career; 11th lord in the 8th or with Rahu: hidden jealousy; Badhakesh in 1st or 10th: delays; Mercury at 0 or 29 degrees; Darakaraka in 6, 8 or 12; Sun in the 10th of D10): 'Honestly, all the [Nadi] posts, I wanna more or less make these kind of things, these combination, these observations, these like results and predictions based on the latest modern realities and practical implications. So make sure that most of the posts are around that as well. And then show me what categories you already have. Maybe we'll take out few categories that doesn't make sense anymore.'",
@@ -2060,14 +2065,18 @@
    "inquiry-song-in-your-head": {
     "question": "A song gets stuck in your head. Where is it playing?",
     "look": "day",
-    "slides": 8,
+    "slides": 15,
     "script": "tools/post_mind_song.py",
-    "drawings": "tools/look_mind.py (stills)",
-    "commit": "92cc58bdfe66b12c05d455c5805f9967354b00e1",
+    "drawings": "tools/look_mind.py: groove (cover), steps (slide 3), layers (slide 13), with MIND_MOTION; render_look.py --motion makes slides 1, 3, 13 into 16 s mp4s (first frame = the still)",
+    "commit": "91b74999cf23853f9368c23824d123494666fbeb",
     "channel": "Instagram only",
     "slot": "Wed 2 Dec 6:30 PM (between the 10 AM Sutra, cream, and Thursday's dark Wisdom)",
     "source": "Patanjali, Yoga Sutras 1.6 and 1.11, Charles Johnston's translation (New York, 1912), Project Gutenberg 2526; quoted word for word",
-    "buffer": "Instagram held 10 of 10 until Rhythm+ went out at 6:30 PM on 1 Dec; a check-in at 6:40 PM schedules it (trig_01VA1weSqCB2y3sY1U1XqveX)."
+    "buffer": "Instagram only, videos 1, 3, 13: python3 tools/buffer_assets.py inquiry-song-in-your-head <sha> --videos 1,3,13. Schedule Wed 2 Dec 6:30 PM only after his yes to this version.",
+    "said_v2": "Sumant, Tue 1 Dec 2026 6:00 PM Toronto, after the 8 stills: 'love every bit of it. Tell me if there's any visual as well. The animated visual, that's my signature. Secondly ... towards the end ... add like a bunch of quotes about the minds, like how you added by Patanjali Yoga Sutras and other ancient scripture books and big authors like Krishnamurti ... Add like 4 or 5 quotes ... And in the end, you can also mention that as per Samkhya layers, there's a universal intelligence, there is universal consciousness, and there's ego and I, ahamkara, which says I. And you are just a witness, observer of all.'",
+    "v2": "Moving: 1 the song flows into the record, a light cuts the groove, then runs it back and the same wave comes back out; 3 one light carries the song: hear, keep, replay; 13 Samkhya: the seer alone, the layers come out of it subtlest first, a song comes in through a gate and each layer does its one job (hear, keep, mine, know), the seer only sees. New slides: 7 gets a bridge line; 8 Gita 6.35 (Swarupananda 1909), 9 Dhammapada 35 (Max Muller 1881), 10 Krishnamurti (teaching in our words, The First and Last Freedom 1954), 11 Ramana (teaching in our words, Who Am I?), 12 Katha Upanishad 1.3.3-4 (Paramananda 1919), 13 Where the song goes (moving), 14 You are the witness (mahat, ahamkara, manas, purusha), 15 Try this.",
+    "flag_told": "The seer is called 'pure consciousness': classical Samkhya counts one seer per being (Karika 18), so not 'universal consciousness'. Told Sumant with the clips; he can ask for 'universal'.",
+    "status": "v2 shown to Sumant on 1 Dec about 6:45 PM (overview + the three moving slides in one clip); waiting for his yes"
    }
   }
  },
