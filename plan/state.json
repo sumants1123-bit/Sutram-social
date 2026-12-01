@@ -1766,6 +1766,35 @@
    "grid": "An extra post: the grid count is one higher from Tue 1 Dec on (Tue 6, Wed 2 Dec 7, Fri 4 Dec 8, Sun 6 Dec 9 dark). Looks for 7 to 13 Dec stay as planned: cream, cream, dark, cream, counted every third from Sun 6 Dec's dark.",
    "truth_checks": "No 'note before each date' (date emails are off on the site). The Month step shows three best days, as the live page does; the month calendar is not built yet. 'Your people: three more charts' is live. Values are the made-up test chart, tagged example. No price.",
    "generator": "kept outside this repo with the redesign boards (make_reel.py, from make_film.py)"
-  }
+  },
+  "wisdom_added_30nov": "Two Wisdom posts added on 30 Nov at Sumant's ask (plan/state.json wisdom): Thu 3 Dec 9 AM Vivekananda on fear (night), Sat 5 Dec 9 AM the Buddha on thoughts (cream). The week now reads dark, cream, cream, dark, cream, cream, dark."
+ },
+ "wisdom": {
+  "said": "Sumant, Mon 30 Nov 2026 6:56 PM Toronto: add posts 'just in terms of spiritual posts ... on spirituality and jnana', a combination of well-known teachers and leaders (he named Swami Vivekananda, Jiddu Krishnamurti, Patanjali's Yoga Sutras, Iyengar ji, Swami Sivananda) 'and whatever ancient oldest teachers and scriptures and books', 'which gives knowledge about emotions, thoughts, mind, breath, spirituality, fear, fearlessness', 'so that it's a real page of self-knowledge and self-growth'; 'don't post all of them, just like one or two, but mix it up in the weekly post ... in a beautiful, nice design'. He pasted 14 Vivekananda sayings as examples.",
+  "format": "One picture, no carousel, no motion: python3 tools/wisdom.py <bank-id> <post-id> day|night (mandala corners, kicker 'Wisdom · On <theme>', the quote in Cormorant Garamond, the Sutram flame between two hairlines, who and where, the verse in Devanagari when the bank has it). Caption: '<Teacher> on <theme>', the quote, where and when it was said or written and whose translation, one or two short paragraphs in plain words, 'Try it today' with one small practice, the comment question, 'Ask your own question at asksutram.com', 'Weekly newsletter: sutram.ca/newsletter', five hashtags; tools/check_caption.py. X: the quote, the credit line, the two links, the same picture. Instagram type post with shouldShareToFeed true. No site feed row.",
+  "slots": "Thursday 9 AM (night look) and Saturday 9 AM (cream) on Instagram, X at 10 AM. With them the week is six posts and Grid X (every third dark) falls the same way each week from 7 Dec: Mon cream, Wed cream, Thu dark, Fri cream, Sat cream, Sun dark.",
+  "bank": "plan/wisdom_bank.json: 61 quotes from books printed before 1929 (Vivekananda's Raja, Karma, Bhakti and Jnana Yoga and Inspired Talks; Patanjali in Vivekananda's 1896 translation; the Gita, tr. Swarupananda 1909; the Upanishads, tr. Paramananda 1919; the Hatha Yoga Pradipika, tr. Pancham Sinh 1914; the Dhammapada, tr. Max Muller 1881; Sri Aurobindo, Arya 1914), each opened before use (see 'checked'). 'order' is the queue: take the next two unused ids each week. Use the text exactly; a shorter cut only at a sentence end. 'to_check' holds sayings Sumant sent that are not yet found in the books: find one in the Complete Works before it is used, then move it into 'quotes'.",
+  "copyright": "Krishnamurti (died 1986), B.K.S. Iyengar (died 2014) and Swami Sivananda's books (from the 1930s on) are under copyright, so their words are not put on posts. Sumant was told on 30 Nov.",
+  "used": [
+   "viv-no-fear",
+   "dhp-1"
+  ],
+  "posts": {
+   "wisdom-vivekananda-no-fear": {
+    "bank": "viv-no-fear",
+    "look": "night",
+    "commit": "d2fee165a052e74d9e57f967b0c3a692f024a8e5",
+    "instagram": "6b0e0fe82a8bcb2540192fcb Thu 3 Dec 9:00 AM",
+    "x": "6b0e0feb72c127ea5602076a Thu 3 Dec 10:00 AM"
+   },
+   "wisdom-buddha-thoughts": {
+    "bank": "dhp-1",
+    "look": "day",
+    "commit": "d2fee165a052e74d9e57f967b0c3a692f024a8e5",
+    "instagram": "6b0e0ff0d7825bcd3c6b31a7 Sat 5 Dec 9:00 AM",
+    "x": "6b0e0ff356eae3eece51db73 Sat 5 Dec 10:00 AM"
+   }
+  },
+  "next": "gita-6-35 (Thu 10 Dec, dark) and hyp-2-2 (Sat 12 Dec, cream), in plan/batch_5dec_prompt.txt"
  }
 }
