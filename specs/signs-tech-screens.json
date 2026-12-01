@@ -49,216 +49,284 @@
   {
    "type": "text",
    "art": {
-    "kind": "sky",
-    "size": 600,
-    "grahas": {
-     "Saturn": 285.0,
-     "Mercury": 45.0,
-     "Rahu": 165.0
-    },
-    "mode": "asks",
-    "marks": [
-     [
-      9,
-      "Saturn’s sign",
-      [
-       "Saturn"
+    "kind": "pair",
+    "gap": 30,
+    "items": [
+     {
+      "kind": "sky",
+      "size": 410,
+      "grahas": {
+       "Saturn": 285.0,
+       "Mercury": 45.0,
+       "Rahu": 165.0
+      },
+      "mode": "asks",
+      "cap": "Western wheel",
+      "marks": [
+       [
+        9,
+        "Saturn",
+        [
+         "Saturn"
+        ]
+       ],
+       [
+        1,
+        "5th",
+        [
+         "Mercury"
+        ]
+       ],
+       [
+        5,
+        "9th",
+        [
+         "Rahu"
+        ]
+       ]
       ]
-     ],
-     [
-      1,
-      "5th",
-      [
-       "Mercury"
+     },
+     {
+      "kind": "diamond",
+      "size": 400,
+      "grahas": {
+       "Saturn": 285.0,
+       "Mercury": 45.0,
+       "Rahu": 165.0
+      },
+      "first": 0,
+      "mode": "asks",
+      "cap": "North Indian chart",
+      "marks": [
+       [
+        9,
+        "Saturn",
+        [
+         "Saturn"
+        ]
+       ],
+       [
+        1,
+        "5th",
+        [
+         "Mercury"
+        ]
+       ],
+       [
+        5,
+        "9th",
+        [
+         "Rahu"
+        ]
+       ]
       ]
-     ],
-     [
-      5,
-      "9th",
-      [
-       "Rahu"
-      ]
-     ]
+     }
     ]
    },
    "motion": "still",
    "label": "Example chart · made up",
    "title": "Step by step",
    "titlesize": 74,
-   "closing": "Saturn sits in Capricorn. Count on: Mercury is 5th, Rahu 9th. All earth signs, so both are joined. This chart has sign 1.",
-   "closingsize": 37,
-   "note": "Sa Saturn · Me Mercury · Ra Rahu · only these three are drawn"
+   "closing": "Saturn sits in Capricorn (10). Count on from it: Mercury in Taurus (2) is 5th, Rahu in Virgo (6) is 9th. All earth signs, so both are joined. This chart has sign 1.",
+   "closingsize": 35,
+   "note": "Sa Saturn · Me Mercury · Ra Rahu · Aries (1) at the top: Nadi counts from the grahas, so the rising sign does not change this"
   },
   {
-   "type": "stack",
-   "orbs": [
+   "type": "flow",
+   "motion": "flow",
+   "cols": [
     {
-     "kind": "saturn",
-     "r": 40
+     "graha": "Saturn",
+     "words": [
+      "slowness",
+      "elder brother",
+      "profession"
+     ]
     },
     {
-     "kind": "mercury",
-     "r": 30
+     "graha": "Mercury",
+     "words": [
+      "business",
+      "education",
+      "knowledge"
+     ]
     },
     {
-     "kind": "rahu",
-     "r": 36
+     "graha": "Rahu",
+     "words": [
+      "bigness",
+      "greed",
+      "illusion"
+     ]
     }
    ],
-   "orbgap": 26,
+   "result": "software",
+   "icon": "laptop",
+   "credit": "R. G. Rao · p. 60",
+   "size": 880,
+   "gap": 20,
    "label": "Chart sign 1",
    "title": "Saturn + Mercury + Rahu",
-   "titlesize": 76,
-   "linesize": 40,
-   "items": [
-    [
-     "The book",
-     "Software, or trade in plastic goods. Knowledge of film, computers and photography."
-    ],
-    [
-     "The threads",
-     "Saturn is work. Mercury is knowledge and business. Rahu is illusion and bigness."
-    ]
-   ],
+   "titlesize": 68,
    "closing": "Sutram’s reading for 2026: coding, apps, AI tools, digital products",
-   "closingsize": 44,
-   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 19, p. 60 and ch. 18, p. 51 · the threads: his table, p. 15"
+   "closingsize": 40,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 19, p. 60 · each graha’s words: his lists, pp. 13 and 15 · which word is picked is Sutram’s reading"
   },
   {
-   "type": "stack",
-   "orbs": [
+   "type": "flow",
+   "motion": "flow",
+   "cols": [
     {
-     "kind": "saturn",
-     "r": 40
+     "graha": "Saturn",
+     "words": [
+      "slowness",
+      "elder brother",
+      "profession"
+     ]
     },
     {
-     "kind": "moon",
-     "r": 34
+     "graha": "Moon",
+     "words": [
+      "the mother",
+      "cold",
+      "changes"
+     ]
     },
     {
-     "kind": "rahu",
-     "r": 36
+     "graha": "Rahu",
+     "words": [
+      "bigness",
+      "greed",
+      "illusion"
+     ]
     }
    ],
-   "orbgap": 26,
+   "result": "films",
+   "icon": "film",
+   "credit": "R. G. Rao · p. 58",
+   "size": 880,
+   "gap": 20,
    "label": "Chart sign 2",
    "title": "Saturn + Moon + Rahu",
-   "titlesize": 76,
-   "linesize": 40,
-   "items": [
-    [
-     "The book",
-     "Arts, films, and computer or travel aids. Elsewhere: films, magic or drama."
-    ],
-    [
-     "The threads",
-     "Saturn is work. The Moon is change and the mind. Rahu is illusion."
-    ]
-   ],
-   "closing": "Sutram’s reading for 2026: video, streaming, animation, games, travel apps",
-   "closingsize": 44,
-   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 19, pp. 58 and 69 · the threads: p. 15; J. Kumar, 100 Nadi Sutras Vol 2, p. 50"
+   "titlesize": 68,
+   "closing": "Sutram’s reading for 2026: video, streaming, animation, games",
+   "closingsize": 40,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 19, pp. 58 and 69 · each graha’s words: his table, p. 15 · which word is picked is Sutram’s reading"
   },
   {
-   "type": "stack",
-   "orbs": [
+   "type": "flow",
+   "motion": "flow",
+   "cols": [
     {
-     "kind": "saturn",
-     "r": 40
+     "graha": "Saturn",
+     "words": [
+      "slowness",
+      "elder brother",
+      "profession"
+     ]
     },
     {
-     "kind": "ketu",
-     "r": 36
+     "graha": "Ketu",
+     "words": [
+      "breaks",
+      "liberation",
+      "wire"
+     ]
     },
     {
-     "kind": "mars",
-     "r": 31
+     "graha": "Mars",
+     "words": [
+      "metal",
+      "ego",
+      "electricity"
+     ]
     }
    ],
-   "orbgap": 26,
+   "result": "electronics",
+   "icon": "chip",
+   "credit": "R. G. Rao · p. 64",
+   "size": 880,
+   "gap": 20,
    "label": "Chart sign 3",
    "title": "Saturn + Ketu + Mars",
-   "titlesize": 76,
-   "linesize": 40,
-   "items": [
-    [
-     "The book",
-     "Draughtsmanship, and electrical or electronic work."
-    ],
-    [
-     "The threads",
-     "Saturn is work. Ketu is wire and wireless. Mars is electricity."
-    ]
-   ],
-   "closing": "Sutram’s reading for 2026: hardware, chips, electric vehicles, robotics, design software",
-   "closingsize": 44,
-   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 19, p. 64 · the threads: his table, p. 15"
+   "titlesize": 68,
+   "closing": "Sutram’s reading for 2026: hardware, chips, electric vehicles, robotics",
+   "closingsize": 40,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 19, p. 64 (electrical or electronic work) · each graha’s words: his table, p. 15 · which word is picked is Sutram’s reading"
   },
   {
-   "type": "stack",
-   "orbs": [
+   "type": "flow",
+   "motion": "flow",
+   "cols": [
     {
-     "kind": "saturn",
-     "r": 40
+     "graha": "Saturn",
+     "words": [
+      "slowness",
+      "elder brother",
+      "profession"
+     ]
     },
     {
-     "kind": "mercury",
-     "r": 30
+     "graha": "Mercury",
+     "words": [
+      "knowledge",
+      "business",
+      "cash flow"
+     ]
     },
     {
-     "kind": "mars",
-     "r": 31
+     "graha": "Mars",
+     "words": [
+      "electricity",
+      "ego",
+      "debt"
+     ]
     }
    ],
-   "orbgap": 26,
+   "result": "accounts",
+   "icon": "ledger",
+   "credit": "R. G. Rao · p. 71",
+   "size": 880,
+   "gap": 20,
    "label": "Chart sign 4",
    "title": "Saturn + Mercury + Mars",
-   "titlesize": 76,
-   "linesize": 40,
-   "items": [
-    [
-     "The book",
-     "Multiplication and calculation, or a mediator in disputes. Elsewhere: accounts and calculations."
-    ],
-    [
-     "The threads",
-     "Saturn is work. Mercury is knowledge and business. Mars is power and speed."
-    ]
-   ],
-   "closing": "Sutram’s reading for 2026: data, analytics, finance, negotiation",
-   "closingsize": 44,
-   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 19, pp. 58 and 71 · the threads: pp. 15 and 30"
+   "titlesize": 68,
+   "closing": "Sutram’s reading for 2026: data, analytics, finance",
+   "closingsize": 40,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 19, pp. 58 and 71 · cash flow and debt: J. Kumar, 100 Nadi Sutras Vol 2, sutra 79, p. 56 · the rest: Rao’s table, p. 15 · the picks are Sutram’s reading"
   },
   {
-   "type": "stack",
-   "orbs": [
+   "type": "flow",
+   "motion": "flow",
+   "cols": [
     {
-     "kind": "mercury",
-     "r": 30
+     "graha": "Mercury",
+     "words": [
+      "knowledge",
+      "business",
+      "writing"
+     ]
     },
     {
-     "kind": "rahu",
-     "r": 36
+     "graha": "Rahu",
+     "words": [
+      "illusion",
+      "greed",
+      "bigness"
+     ]
     }
    ],
-   "orbgap": 26,
+   "result": "fame",
+   "icon": "broadcast",
+   "credit": "R. G. Rao · p. 32",
+   "size": 880,
+   "gap": 20,
    "label": "Chart sign 5 · with or without Saturn",
    "title": "Mercury + Rahu",
-   "titlesize": 76,
-   "linesize": 40,
-   "items": [
-    [
-     "The book",
-     "Together they bring name and fame."
-    ],
-    [
-     "The threads",
-     "Mercury is knowledge and writing. Rahu is bigness and vastness."
-    ]
-   ],
+   "titlesize": 68,
    "closing": "Sutram’s reading for 2026: an audience online, through posts, videos or a podcast",
-   "closingsize": 44,
-   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 14, p. 32: in one sign, or by an aspect the page does not name · the threads: p. 15; J. Kumar, 100 Nadi Sutras Vol 2, p. 55; Nadi Jyotisha, p. 34"
+   "closingsize": 40,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 14, p. 32: in one sign, or by an aspect the page does not name · writing: J. Kumar, 100 Nadi Sutras Vol 2, p. 55 · the rest: Rao’s table, p. 15"
   },
   {
    "type": "stack",

@@ -1,0 +1,251 @@
+{
+ "id": "signs-degree-order",
+ "look": "day",
+ "kicker": "Chart signs · Order by degree",
+ "border": "arcs",
+ "foot": "word",
+ "slides": [
+  {
+   "type": "cover",
+   "art": {
+    "kind": "degbar",
+    "size": 900,
+    "mode": "flow",
+    "label": "One sign · 30 degrees",
+    "grahas": [
+     {
+      "graha": "Mercury",
+      "deg": 4,
+      "role": "source"
+     },
+     {
+      "graha": "Saturn",
+      "deg": 15,
+      "role": "medium"
+     },
+     {
+      "graha": "Rahu",
+      "deg": 26,
+      "role": "result"
+     }
+    ]
+   },
+   "title": "Which graha starts it,\nwhich carries it,\nwhich shows it?",
+   "titlesize": 84,
+   "subtitle": "When grahas share a sign, read them by degree",
+   "subsize": 44
+  },
+  {
+   "type": "stack",
+   "label": "What the books say",
+   "title": "Read them in order",
+   "titlesize": 84,
+   "linesize": 35,
+   "items": [
+    [
+     "R. G. Rao, p. 19",
+     "When two or three grahas share a sign, their degrees must be considered before the combination is judged."
+    ],
+    [
+     "R. G. Rao, p. 26",
+     "Grahas of one direction are taken together, put in order of degree and read as one combination. His example starts from the lowest degree."
+    ],
+    [
+     "J. Kumar, sutra 54",
+     "Grahas in one sign are analysed by their placement in degrees."
+    ]
+   ],
+   "body": [
+    "Each sign is 30 degrees wide. A graha moving forward climbs from 0 to 30, then enters the next sign."
+   ],
+   "bodysize": 33,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 9 and 12 · J. Kumar, 100 Nadi Sutras Vol 2, p. 40"
+  },
+  {
+   "type": "text",
+   "art": {
+    "kind": "degbar",
+    "size": 900,
+    "mode": "flow",
+    "label": "Sutram’s reading",
+    "grahas": [
+     {
+      "graha": "Mercury",
+      "deg": 4,
+      "role": "source",
+      "word": "knowledge"
+     },
+     {
+      "graha": "Saturn",
+      "deg": 15,
+      "role": "medium",
+      "word": "work"
+     },
+     {
+      "graha": "Rahu",
+      "deg": 26,
+      "role": "result",
+      "word": "bigness"
+     }
+    ]
+   },
+   "motion": "flow",
+   "label": "From low to high",
+   "title": "Source, medium, result",
+   "titlesize": 78,
+   "body": [
+    "The lowest degree is the source, where the matter starts.",
+    "The middle one is the medium that carries it.",
+    "The highest is the result: what you can see and touch."
+   ],
+   "bodysize": 36,
+   "note": "The three names are Sutram’s reading of the order the books use"
+  },
+  {
+   "type": "text",
+   "art": {
+    "kind": "column",
+    "gap": 18,
+    "items": [
+     {
+      "kind": "degbar",
+      "size": 820,
+      "mode": "flow",
+      "label": "The Sun behind Saturn",
+      "grahas": [
+       {
+        "graha": "Sun",
+        "deg": 6,
+        "role": "source",
+        "word": "government"
+       },
+       {
+        "graha": "Saturn",
+        "deg": 21,
+        "role": "result",
+        "word": "work"
+       }
+      ],
+      "cap": "The native may work with the government",
+      "capsize": 34
+     },
+     {
+      "kind": "degbar",
+      "size": 820,
+      "mode": "flow",
+      "label": "The Sun ahead of Saturn",
+      "grahas": [
+       {
+        "graha": "Saturn",
+        "deg": 6,
+        "role": "source",
+        "word": "work"
+       },
+       {
+        "graha": "Sun",
+        "deg": 21,
+        "role": "result",
+        "word": "the father"
+       }
+      ],
+      "cap": "The son joins the father’s profession, or works under him",
+      "capsize": 34
+     }
+    ]
+   },
+   "motion": "flow",
+   "label": "The book’s example · degrees made up",
+   "title": "Same two grahas, two stories",
+   "titlesize": 66,
+   "note": "J. Kumar, 100 Nadi Sutras Vol 2, sutra 37, p. 32 · the Sun: government and the father; Saturn: work (Rao’s table, p. 15)"
+  },
+  {
+   "type": "text",
+   "art": {
+    "kind": "degbar",
+    "size": 900,
+    "mode": "flow",
+    "label": "Example sign · degrees made up",
+    "grahas": [
+     {
+      "graha": "Mercury",
+      "deg": 4,
+      "role": "source",
+      "word": "knowledge"
+     },
+     {
+      "graha": "Saturn",
+      "deg": 15,
+      "role": "medium",
+      "word": "work"
+     },
+     {
+      "graha": "Rahu",
+      "deg": 26,
+      "role": "result",
+      "word": "bigness"
+     }
+    ]
+   },
+   "motion": "flow",
+   "label": "Saturn + Mercury + Rahu in one sign",
+   "title": "Read the chain",
+   "titlesize": 78,
+   "body": [
+    "Together they point to software (Rao, p. 60).",
+    "In this order, Sutram reads it as: knowledge, carried by steady work, shows up big. Software that reaches many people."
+   ],
+   "bodysize": 35,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 19, p. 60 · knowledge, work and bigness: his table, p. 15 · the reading of the order is Sutram’s"
+  },
+  {
+   "type": "stack",
+   "label": "What it does not mean",
+   "title": "Read it wisely",
+   "titlesize": 84,
+   "linesize": 36,
+   "items": [
+    [
+     "The combination comes first",
+     "What the grahas make together comes from all of them. The order tells how it unfolds."
+    ],
+    [
+     "Whose words",
+     "Reading by degree is Rao’s and Kumar’s. Source, medium and result are Sutram’s names for the order."
+    ],
+    [
+     "One thread",
+     "Timing and the rest of the chart shape what happens."
+    ]
+   ],
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, p. 19 and p. 26"
+  },
+  {
+   "type": "rows",
+   "label": "Your turn",
+   "title": "Check your own chart",
+   "titlesize": 80,
+   "items": [
+    [
+     "1",
+     "Find a sign with two or three grahas: ask your chart at asksutram.com"
+    ],
+    [
+     "2",
+     "Write down each graha’s degree in that sign"
+    ],
+    [
+     "3",
+     "Put them in order, lowest first: source, medium, result"
+    ],
+    [
+     "4",
+     "Read the chain: what starts, what carries, what shows"
+    ]
+   ],
+   "closing": "What does your chain say? Tell us in the comments",
+   "closingsize": 38,
+   "note": "Weekly newsletter · sutram.ca/newsletter"
+  }
+ ]
+}

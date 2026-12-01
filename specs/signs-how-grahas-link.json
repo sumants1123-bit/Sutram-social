@@ -1,0 +1,295 @@
+{
+ "id": "signs-how-grahas-link",
+ "look": "day",
+ "kicker": "Chart signs · How grahas link",
+ "border": "arcs",
+ "foot": "word",
+ "slides": [
+  {
+   "type": "cover",
+   "art": {
+    "kind": "dirwheel",
+    "mode": "directions",
+    "size": 560,
+    "legend": true
+   },
+   "title": "Why do some grahas\nwork together,\nand others face off?",
+   "titlesize": 84,
+   "subtitle": "The four directions behind every Nadi reading",
+   "subsize": 42
+  },
+  {
+   "type": "grid",
+   "cols": 2,
+   "cellsize": 44,
+   "celllab": 20,
+   "cellpad": 22,
+   "label": "R. G. Rao’s table",
+   "title": "Every sign\nhas a direction",
+   "titlesize": 84,
+   "cells": [
+    [
+     "East · fire",
+     "Aries, Leo, Sagittarius",
+     ""
+    ],
+    [
+     "South · earth",
+     "Taurus, Virgo, Capricorn",
+     ""
+    ],
+    [
+     "West · air",
+     "Gemini, Libra, Aquarius",
+     ""
+    ],
+    [
+     "North · water",
+     "Cancer, Scorpio, Pisces",
+     ""
+    ]
+   ],
+   "body": [
+    "The three signs of one direction are 1st, 5th and 9th from one another, and share one element."
+   ],
+   "bodysize": 36,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, ch. 8, pp. 16 to 18 · J. Kumar, Nadi Jyotisha, ch. 2, pp. 12 to 13"
+  },
+  {
+   "type": "text",
+   "art": {
+    "kind": "dirwheel",
+    "mode": "trine",
+    "focus": 0,
+    "graha": "Saturn",
+    "size": 520,
+    "legend": false
+   },
+   "motion": "trine",
+   "label": "1st, 5th, 9th · same direction",
+   "title": "They walk together",
+   "titlesize": 76,
+   "closing": "Leo and Sagittarius are 5th and 9th from Aries: East, all three fire. Rao counts grahas here as joined. Kumar gives them 75 percent, and one sign 75 to 100.",
+   "closingsize": 34,
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, p. 17 · J. Kumar, Nadi Jyotisha, pp. 13 and 19 · the picture of walking together is Sutram’s"
+  },
+  {
+   "type": "text",
+   "art": {
+    "kind": "dirwheel",
+    "mode": "face",
+    "focus": 0,
+    "graha": "Saturn",
+    "size": 520,
+    "legend": false
+   },
+   "motion": "face",
+   "label": "3rd, 7th, 11th · the direction across",
+   "title": "They face each other",
+   "titlesize": 76,
+   "closing": "Libra is 7th from Aries. Gemini and Aquarius, 3rd and 11th, share Libra’s direction, West, across from East. So all three face Saturn: 50 percent, both ways.",
+   "closingsize": 34,
+   "note": "J. Kumar, Nadi Jyotisha, p. 20 · R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, p. 18 · B. Sakurkar, Saptarishis Astrology · the picture of facing is Sutram’s"
+  },
+  {
+   "type": "text",
+   "art": {
+    "kind": "dirwheel",
+    "mode": "next",
+    "focus": 0,
+    "graha": "Saturn",
+    "size": 520,
+    "legend": false
+   },
+   "motion": "next",
+   "label": "2nd, 12th · next door",
+   "title": "One ahead, one behind",
+   "titlesize": 76,
+   "closing": "Taurus is ahead: the sign Saturn walks into next. Pisces is behind: the sign it has left. Kumar gives neighbours 20 to 90 percent, by speed and which way they move.",
+   "closingsize": 34,
+   "note": "J. Kumar, Nadi Jyotisha, p. 15; 100 Nadi Sutras Vol 2, sutra 54, p. 40 · the ahead and behind picture is Sutram’s"
+  },
+  {
+   "type": "rows",
+   "label": "The order of strength",
+   "title": "Who counts, and how much",
+   "titlesize": 78,
+   "keyw": 300,
+   "items": [
+    [
+     "Same sign",
+     "75 to 100 percent"
+    ],
+    [
+     "5th, 9th",
+     "75 percent: the same direction"
+    ],
+    [
+     "7th, 3rd, 11th",
+     "50 percent: the direction across"
+    ],
+    [
+     "2nd, 12th",
+     "20 to 90 percent: by motion and speed"
+    ],
+    [
+     "4th, 6th, 8th, 10th",
+     "in none of these lists"
+    ]
+   ],
+   "note": "J. Kumar, Nadi Jyotisha, pp. 13, 15, 19, 20 · R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, p. 13 lists the 2nd, 5th, 7th, 9th and 11th"
+  },
+  {
+   "type": "text",
+   "art": {
+    "kind": "pair",
+    "gap": 30,
+    "items": [
+     {
+      "kind": "sky",
+      "size": 410,
+      "grahas": {
+       "Saturn": 15.0,
+       "Sun": 135.0,
+       "Moon": 195.0,
+       "Mercury": 45.0,
+       "Jupiter": 105.0
+      },
+      "mode": "asks",
+      "cap": "Western wheel",
+      "marks": [
+       [
+        0,
+        "Saturn",
+        [
+         "Saturn"
+        ]
+       ],
+       [
+        4,
+        "5th",
+        [
+         "Sun"
+        ]
+       ],
+       [
+        6,
+        "7th",
+        [
+         "Moon"
+        ]
+       ],
+       [
+        1,
+        "2nd",
+        [
+         "Mercury"
+        ]
+       ]
+      ]
+     },
+     {
+      "kind": "diamond",
+      "size": 400,
+      "grahas": {
+       "Saturn": 15.0,
+       "Sun": 135.0,
+       "Moon": 195.0,
+       "Mercury": 45.0,
+       "Jupiter": 105.0
+      },
+      "first": 0,
+      "mode": "asks",
+      "cap": "North Indian chart",
+      "marks": [
+       [
+        0,
+        "Saturn",
+        [
+         "Saturn"
+        ]
+       ],
+       [
+        4,
+        "5th",
+        [
+         "Sun"
+        ]
+       ],
+       [
+        6,
+        "7th",
+        [
+         "Moon"
+        ]
+       ],
+       [
+        1,
+        "2nd",
+        [
+         "Mercury"
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "motion": "still",
+   "label": "Example chart · made up",
+   "title": "Read it from Saturn",
+   "titlesize": 74,
+   "closing": "The Sun in Leo walks with Saturn. The Moon in Libra faces it. Mercury in Taurus is next door. Jupiter in Cancer, 4th, is not linked.",
+   "closingsize": 35,
+   "note": "Sa Saturn · Su Sun · Mo Moon · Me Mercury · Ju Jupiter · Aries (1) at the top"
+  },
+  {
+   "type": "stack",
+   "label": "What it does not mean",
+   "title": "Read it wisely",
+   "titlesize": 84,
+   "linesize": 36,
+   "items": [
+    [
+     "Facing is a link",
+     "Grahas across act on each other at half strength, both ways: they can push, trade or balance."
+    ],
+    [
+     "Motion changes it",
+     "A graha moving backward also looks at the sign behind it, and speed changes the share next door."
+    ],
+    [
+     "Whose words",
+     "Directions and strengths are Rao’s and Kumar’s. Walking, facing and next door are Sutram’s pictures."
+    ]
+   ],
+   "note": "R. G. Rao, Fundamentals of Rao's System of Nadi Astrology, p. 27 · J. Kumar, Nadi Jyotisha, p. 19"
+  },
+  {
+   "type": "rows",
+   "label": "Your turn",
+   "title": "Check your own chart",
+   "titlesize": 80,
+   "items": [
+    [
+     "1",
+     "Pick a graha and find its sign: ask your chart at asksutram.com"
+    ],
+    [
+     "2",
+     "The other two signs of its direction (5th, 9th): who sits there walks with it"
+    ],
+    [
+     "3",
+     "The signs across (3rd, 7th, 11th): who sits there faces it"
+    ],
+    [
+     "4",
+     "Then next door, the 2nd and the 12th"
+    ]
+   ],
+   "closing": "Which graha faces your Saturn? Tell us in the comments",
+   "closingsize": 38,
+   "note": "Weekly newsletter · sutram.ca/newsletter"
+  }
+ ]
+}

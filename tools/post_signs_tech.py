@@ -41,6 +41,23 @@ Sutram's own reading, labelled on every slide that has one: each "Sutram's readi
 counts most" on slide 9 (from the strengths above). The example chart on slide 3 is made up: three grahas set in the middle
 of their signs (Saturn Capricorn 15, Mercury Taurus 15, Rahu Virgo 15), no person's chart and no engine values.
 
+Sumant, Tue 1 Dec 2026 11:30 AM Toronto, after seeing it: "add the chart ... in the North Indian diamond shape as well. So
+that both Western and North Indian can see", and for each combination "show in a nice visual way how significators of
+Saturn, maybe pick one, his profession, but like Mercury, pick one, and Rahu, pick one, how they can come together and create
+a one specific profession ... how they blend and make one". So slide 3 shows the made-up example on the wheel and on the North
+Indian chart side by side (Aries in house 1; Nadi counts from the grahas, so the rising sign does not change the count), and
+each combination slide was first a blend (tools/look_blend.py): one word per graha from the bank, the book's result where they meet.
+He turned the blend clip down at 11:56 AM ("It really doesn't show the process from subtle to gross. It just like increases it."), so the
+combination slides are now flows (tools/look_flow.py): each graha's three words, one picked, the threads join, the result card forms.
+The flow's words are all from Rao's table, p. 15 (Saturn slowness, elder brother, profession; Mercury business, education, knowledge; Rahu
+bigness, greed, illusion; the Moon the mother, cold, changes; education is from his list on p. 13; Ketu breaks, liberation, wire; Mars metal, ego, electricity), except
+Mercury cash flow and Mars debt (J. Kumar, 100 Nadi Sutras Vol 2, sutra 79, p. 56) and Mercury writing (sutra 77, p. 55).
+The words: Saturn work (NADI-M-014, S06 p. 15; NADI-M-419, p. 29); Mercury knowledge (074, p. 15); Rahu illusion (626, p. 15);
+the Moon the mind (NADI-M-629, S08 sutra 69, p. 50); Ketu wire (097, p. 15); Mars electricity (099, p. 15); Mercury cash flow
+(NADI-M-602, S08 sutra 79, p. 56) and Mars debt (NADI-M-517, S08 sutra 79, p. 56) for accounts; Mercury writing (NADI-M-826,
+S08 sutra 77, p. 55) and Rahu bigness (NADI-M-106, S06 p. 15) for fame. The results are the book's own words (software p. 60,
+films p. 58, electronic work p. 64, accounts p. 71, fame p. 32).
+
     python3 tools/post_signs_tech.py          # writes specs/, captions/, x-drafts/
     python3 tools/render_look.py specs/signs-tech-screens.json --motion
 """
@@ -55,11 +72,14 @@ def orbs(*names, r=None):
     return [{'kind': n, 'r': (r or size[n])} | ({'rings': False} if n == 'sun' else {}) for n in names]
 
 
-def sign(n, names, title, book, threads, today, note, label=None):
-    return {'type': 'stack', 'orbs': orbs(*names), 'orbgap': 26, 'label': label or f'Chart sign {n}', 'title': title, 'titlesize': 76,
-            'linesize': 40, 'items': [['The book', book], ['The threads', threads]],
-            'closing': f'Sutram’s reading for 2026: {today}', 'closingsize': 44, 'note': note}
+def sign(n, cols, result, icon, credit, title, today, note, label=None):
+    """one combination as a flow from subtle to gross (tools/look_flow.py): cols [(graha, [its words, the picked one last])]"""
+    return {'type': 'flow', 'motion': 'flow', 'cols': [{'graha': g, 'words': w} for g, w in cols], 'result': result, 'icon': icon, 'credit': credit,
+            'size': 880, 'gap': 20, 'label': label or f'Chart sign {n}', 'title': title, 'titlesize': 68,
+            'closing': f'Sutram’s reading for 2026: {today}', 'closingsize': 40, 'note': note}
 
+
+SAT = ('Saturn', ['slowness', 'elder brother', 'profession'])
 
 SLIDES = [
     {'type': 'cover', 'orbs': [{'kind': 'saturn', 'r': 70}, {'kind': 'mercury', 'r': 50}, {'kind': 'rahu', 'r': 60}],
@@ -70,33 +90,29 @@ SLIDES = [
               'The grahas joined to Saturn tell what kind of work.',
               'Joined means in Saturn’s sign, or in the 5th or 9th sign from it, which share its element. The 2nd and 7th from Saturn count too.'],
      'bodysize': 37, 'note': f'{RAO}, pp. 98 to 99, p. 53 and the direction page · J. Kumar, Nadi Jyotisha, p. 13'},
-    {'type': 'text', 'art': {'kind': 'sky', 'size': 600, 'grahas': {'Saturn': 285.0, 'Mercury': 45.0, 'Rahu': 165.0}, 'mode': 'asks',
-                             'marks': [[9, 'Saturn’s sign', ['Saturn']], [1, '5th', ['Mercury']], [5, '9th', ['Rahu']]]},
+    {'type': 'text', 'art': {'kind': 'pair', 'gap': 30, 'items': [
+        {'kind': 'sky', 'size': 410, 'grahas': {'Saturn': 285.0, 'Mercury': 45.0, 'Rahu': 165.0}, 'mode': 'asks', 'cap': 'Western wheel',
+         'marks': [[9, 'Saturn', ['Saturn']], [1, '5th', ['Mercury']], [5, '9th', ['Rahu']]]},
+        {'kind': 'diamond', 'size': 400, 'grahas': {'Saturn': 285.0, 'Mercury': 45.0, 'Rahu': 165.0}, 'first': 0, 'mode': 'asks', 'cap': 'North Indian chart',
+         'marks': [[9, 'Saturn', ['Saturn']], [1, '5th', ['Mercury']], [5, '9th', ['Rahu']]]}]},
      'motion': 'still', 'label': 'Example chart · made up', 'title': 'Step by step', 'titlesize': 74,
-     'closing': 'Saturn sits in Capricorn. Count on: Mercury is 5th, Rahu 9th. All earth signs, so both are joined. This chart has sign 1.',
-     'closingsize': 37, 'note': 'Sa Saturn · Me Mercury · Ra Rahu · only these three are drawn'},
-    sign(1, ('saturn', 'mercury', 'rahu'), 'Saturn + Mercury + Rahu',
-         'Software, or trade in plastic goods. Knowledge of film, computers and photography.',
-         'Saturn is work. Mercury is knowledge and business. Rahu is illusion and bigness.',
-         'coding, apps, AI tools, digital products', f'{RAO}, ch. 19, p. 60 and ch. 18, p. 51 · the threads: his table, p. 15'),
-    sign(2, ('saturn', 'moon', 'rahu'), 'Saturn + Moon + Rahu',
-         'Arts, films, and computer or travel aids. Elsewhere: films, magic or drama.',
-         'Saturn is work. The Moon is change and the mind. Rahu is illusion.',
-         'video, streaming, animation, games, travel apps',
-         f'{RAO}, ch. 19, pp. 58 and 69 · the threads: p. 15; J. Kumar, 100 Nadi Sutras Vol 2, p. 50'),
-    sign(3, ('saturn', 'ketu', 'mars'), 'Saturn + Ketu + Mars',
-         'Draughtsmanship, and electrical or electronic work.',
-         'Saturn is work. Ketu is wire and wireless. Mars is electricity.',
-         'hardware, chips, electric vehicles, robotics, design software', f'{RAO}, ch. 19, p. 64 · the threads: his table, p. 15'),
-    sign(4, ('saturn', 'mercury', 'mars'), 'Saturn + Mercury + Mars',
-         'Multiplication and calculation, or a mediator in disputes. Elsewhere: accounts and calculations.',
-         'Saturn is work. Mercury is knowledge and business. Mars is power and speed.',
-         'data, analytics, finance, negotiation', f'{RAO}, ch. 19, pp. 58 and 71 · the threads: pp. 15 and 30'),
-    sign(5, ('mercury', 'rahu'), 'Mercury + Rahu',
-         'Together they bring name and fame.',
-         'Mercury is knowledge and writing. Rahu is bigness and vastness.',
-         'an audience online, through posts, videos or a podcast',
-         f'{RAO}, ch. 14, p. 32: in one sign, or by an aspect the page does not name · the threads: p. 15; J. Kumar, 100 Nadi Sutras Vol 2, p. 55; Nadi Jyotisha, p. 34',
+     'closing': 'Saturn sits in Capricorn (10). Count on from it: Mercury in Taurus (2) is 5th, Rahu in Virgo (6) is 9th. All earth signs, so both are joined. This chart has sign 1.',
+     'closingsize': 35, 'note': 'Sa Saturn · Me Mercury · Ra Rahu · Aries (1) at the top: Nadi counts from the grahas, so the rising sign does not change this'},
+    sign(1, [SAT, ('Mercury', ['business', 'education', 'knowledge']), ('Rahu', ['bigness', 'greed', 'illusion'])], 'software', 'laptop', 'R. G. Rao · p. 60',
+         'Saturn + Mercury + Rahu', 'coding, apps, AI tools, digital products',
+         f'{RAO}, ch. 19, p. 60 · each graha’s words: his lists, pp. 13 and 15 · which word is picked is Sutram’s reading'),
+    sign(2, [SAT, ('Moon', ['the mother', 'cold', 'changes']), ('Rahu', ['bigness', 'greed', 'illusion'])], 'films', 'film', 'R. G. Rao · p. 58',
+         'Saturn + Moon + Rahu', 'video, streaming, animation, games',
+         f'{RAO}, ch. 19, pp. 58 and 69 · each graha’s words: his table, p. 15 · which word is picked is Sutram’s reading'),
+    sign(3, [SAT, ('Ketu', ['breaks', 'liberation', 'wire']), ('Mars', ['metal', 'ego', 'electricity'])], 'electronics', 'chip', 'R. G. Rao · p. 64',
+         'Saturn + Ketu + Mars', 'hardware, chips, electric vehicles, robotics',
+         f'{RAO}, ch. 19, p. 64 (electrical or electronic work) · each graha’s words: his table, p. 15 · which word is picked is Sutram’s reading'),
+    sign(4, [SAT, ('Mercury', ['knowledge', 'business', 'cash flow']), ('Mars', ['electricity', 'ego', 'debt'])], 'accounts', 'ledger', 'R. G. Rao · p. 71',
+         'Saturn + Mercury + Mars', 'data, analytics, finance',
+         f'{RAO}, ch. 19, pp. 58 and 71 · cash flow and debt: J. Kumar, 100 Nadi Sutras Vol 2, sutra 79, p. 56 · the rest: Rao’s table, p. 15 · the picks are Sutram’s reading'),
+    sign(5, [('Mercury', ['knowledge', 'business', 'writing']), ('Rahu', ['illusion', 'greed', 'bigness'])], 'fame', 'broadcast', 'R. G. Rao · p. 32',
+         'Mercury + Rahu', 'an audience online, through posts, videos or a podcast',
+         f'{RAO}, ch. 14, p. 32: in one sign, or by an aspect the page does not name · writing: J. Kumar, 100 Nadi Sutras Vol 2, p. 55 · the rest: Rao’s table, p. 15',
          label='Chart sign 5 · with or without Saturn'),
     {'type': 'stack', 'label': 'What it does not mean', 'title': 'Read it wisely', 'titlesize': 84, 'linesize': 36,
      'items': [['Joined is wide', 'Many charts hold two or three of these. A tie in one sign counts most.'],
@@ -119,13 +135,13 @@ In Nadi astrology, your work is read from Saturn. R. G. Rao, in Fundamentals of 
 
 Joined means in Saturn's own sign, or in the 5th or 9th sign from it. Those signs share Saturn's element, and J. Kumar (Nadi Jyotisha, p. 13) gives that tie 75 percent strength. Rao also reads the 2nd and 7th from Saturn for work.
 
-Five combinations from Rao's lists. The threads come from his table of what each graha stands for (p. 15). The reading for today is ours.
+Five combinations from Rao's lists, with what each graha stands for in his table (p. 15). The reading for today is ours.
 
 1. Saturn + Mercury + Rahu: software, or trade in plastic goods; knowledge of film, computers and photography (pp. 60 and 51). Mercury is knowledge, Rahu illusion. Sutram's reading: coding, apps, AI tools, digital products
-2. Saturn + Moon + Rahu: arts, films, and computer or travel aids (p. 58). The Moon is change. Sutram's reading: video, streaming, animation, games, travel apps
+2. Saturn + Moon + Rahu: arts, films, and computer or travel aids (p. 58). The Moon is change, Rahu illusion. Sutram's reading: video, streaming, animation, games, travel apps
 3. Saturn + Ketu + Mars: draughtsmanship, and electrical or electronic work (p. 64). Ketu is wire and wireless, Mars electricity. Sutram's reading: hardware, chips, electric vehicles, robotics
-4. Saturn + Mercury + Mars: calculation, accounts, or a mediator in disputes (pp. 58 and 71). Sutram's reading: data, analytics, finance, negotiation
-5. Mercury + Rahu, with or without Saturn: name and fame (p. 32). Rahu is bigness. Sutram's reading: an audience online
+4. Saturn + Mercury + Mars: calculation, accounts, or a mediator in disputes (pp. 58 and 71). Mercury is cash flow, Mars debt (J. Kumar, 100 Nadi Sutras Vol 2, p. 56). Sutram's reading: data, analytics, finance, negotiation
+5. Mercury + Rahu, with or without Saturn: name and fame (p. 32). Mercury is writing, Rahu bigness. Sutram's reading: an audience online
 
 How to check yours. Find the sign your Saturn sits in. Note the grahas in that sign and in the 5th and 9th from it, then the 2nd and 7th. Match them to the five.
 

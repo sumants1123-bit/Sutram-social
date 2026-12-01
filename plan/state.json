@@ -1750,7 +1750,7 @@
   "thin_versions": "lesson22-its-graha and sutra-10th-house stay paused in Buffer drafts (week48.paused_23nov); not deleted.",
   "site_feed": "plan/week49.json: 3 rows added (62 rows).",
   "left": "Thread part 5 'Your body type' stays paused for later.",
-  "next_batch": "plan/batch_5dec_prompt.txt, Sat 5 Dec 7 PM Toronto, for 7 to 13 Dec, rewritten 1 Dec for rules_1dec: Mon Chart signs, a life abroad (the week's video, cream), Wed Chart signs, tech and screens (made 1 Dec, to schedule), Fri Chart signs, a career that changes (cream), Sun week ahead 14 to 20 Dec (dark); Thu and Sat Wisdom already scheduled.",
+  "next_batch": "plan/batch_5dec_prompt.txt, Sat 5 Dec 7 PM Toronto, rewritten 1 Dec: schedule the three Chart signs posts made 1 Dec (Mon 7 how grahas link, Wed 9 tech and screens, Fri 11 order by degree), make the week ahead for 14 to 20 Dec (Sun 13, dark) and the life-abroad Reel for Mon 14 Dec; Thu and Sat Wisdom already scheduled.",
   "extra_post_1dec": {
    "what": "Rhythm+ in one glance: the explainer film, Instagram cut (29 s). Not one of the four weekly posts.",
    "why": "Sumant, 29 Nov 12:33 PM Toronto: 'Love the rhythm video, and you can post as well on Instagram'",
@@ -1837,7 +1837,29 @@
   "stopped": "Lessons rule 14 (standing still, was 7 Dec), rule 13 (14 Dec) and rule 11 (21 Dec); the 11th house Sutra (was 9 Dec); The Thread: Nachiketa and Death (was 11 Dec), Maps of reality 2 Yoga (was 18 Dec) and the paused part 5 'Your body type'. Paused Buffer drafts stay untouched.",
   "standard": "The honest version of the screenshots' format: every combination is a checked row of the Nadi bank with its book and page; 'The threads' from the same author's table show why; 'Sutram's reading for 2026' is labelled; no accuracy numbers, no 'secrets', 'may' and 'can'; no health, death, crime or accusation rows; rules_23nov depth (how to read it, a made-up example chart drawn step by step, check your own chart, read it wisely). Model: tools/post_signs_tech.py.",
   "video": "One video a week stays (rules_25nov): Monday's Chart signs is the week's video unless the week's sky event is better shown moving.",
-  "week": "Mon 12 PM, Wed 10 AM, Fri 6:30 PM Chart signs; Thu and Sat 9 AM Wisdom; Sun 6:30 PM week ahead; X an hour or 90 minutes later. Looks: Mon cream, Wed cream, Thu dark, Fri cream, Sat cream, Sun dark."
+  "week": "Mon 12 PM, Wed 10 AM, Fri 6:30 PM Chart signs; Thu and Sat 9 AM Wisdom; Sun 6:30 PM week ahead; X an hour or 90 minutes later. Looks: Mon cream, Wed cream, Thu dark, Fri cream, Sat cream, Sun dark.",
+  "more": {
+   "said": "Sumant, Tue 1 Dec 2026 11:30 AM Toronto, after the first sample (signs-tech-screens): 'add the chart. I like it kind of in Western, but it has to be in the North Indian diamond shape as well. So that both Western and North Indian can see.' 'when you combine 3 of them, show it in a nice animated visual way ... how significators of Saturn, maybe pick one, his profession, but like Mercury, pick one, and Rahu, pick one, how they can come together and create a one specific profession ... how they blend and make one.' 'other rules ... how 5, 9 support him, 2, 1[2] are whatever the function they perform, and how 3, 11 are opposition, energetically, visually explain ... That's why it's an opposition.' 'there's a Nadi concept like the lower degree becomes a source, middle degree becomes a medium, and higher degree becomes a result, or visible tangible manifested results. So highlight those rules and make some post on these two ... make some animations ... so that it becomes a prediction hub. Overall, we need to make Sutram as a prediction hub, mastery, prediction through like mostly Brigunandi and whatever else we can think. Obviously Jnana Yoga and extra.'",
+   "standing": [
+    "Every example chart on a post shows the Western wheel and the North Indian chart side by side (art kind 'pair' of 'sky' and 'diamond' in tools/render_look.py; Z.diamond in tools/look_zodiac.py). A made-up example puts Aries in house 1, since Nadi counts from the grahas.",
+    "How a combination of grahas is drawn is OPEN: Sumant turned down the blend of circles (11:56 AM) and the flow of chips and threads (12:06 PM). Use neither as animation. Build what he approves next.",
+    "The reading rules get their own Chart signs posts with moving drawings (tools/look_rules.py: dirwheel for the four directions, degbar for the order of degree).",
+    "Direction: Sutram as a prediction hub, mostly Bhrigu Nandi Nadi, with the Wisdom (jnana) posts beside it."
+   ],
+   "read_as": "'2, 11 are whatever the function they perform' read as the 2nd and 12th (next door); the 3rd and 11th are the opposition he names. Told to him on 1 Dec.",
+   "degree_rule": "The books in the bank say to read grahas of one sign (or one direction) by degree, lowest first (Rao pp. 19 and 26; Kumar sutra 54, p. 40; Kumar sutra 37, p. 32 for the Sun and Saturn). The names source, medium and result are not in them, so the post labels them Sutram's reading; Sumant was asked on 1 Dec for a book and page if he knows one.",
+   "blend_turned_down": {
+    "said": "Sumant, Tue 1 Dec 2026 11:56 AM Toronto, on the blend clip (circles sliding together, tools/look_blend.py): 'This is stupid animation. Video animation is quite stupid. It really doesn't show the process from subtle to gross. It just like increases it. No, I don't like it.'",
+    "lesson": "An animation must show the process itself, step by step, from subtle to gross: what each graha stands for, which meaning is picked, how they join, the tangible result forming. Nothing may move or grow for show. tools/look_blend.py is not to be used.",
+    "next": "One combination (Saturn + Mercury + Rahu) rebuilt as a flow (tools/look_flow.py, slide type 'flow') and shown to him as one clip the same hour. Build the rest only on his yes.",
+    "hold": "No Chart signs post is scheduled until Sumant says yes to its animations: signs.approved lists the post ids he has approved (empty on 1 Dec)."
+   },
+   "flow_turned_down": {
+    "said": "Sumant, Tue 1 Dec 2026 12:06 PM Toronto, on the second try (tools/look_flow.py: each graha's words as chips, one picked, threads join, a result card forms): 'No, again, really bad animation. What's your guys' problem with the animation? Why such a stupid animation? Literally.'",
+    "lesson": "Two tries failed the same way: boxes of words and thin lines revealed in order, small and fast, inside an 8 second slide loop. Do not make a third on a guess. Ask him what was missing and build only what he describes or approves; he was asked at 12:10 PM (order source to medium to result, the real orbs and light, a slow Reel, or his own words).",
+    "hold": "The combination slide has no approved design, still or moving. All three Chart signs posts stay on hold."
+   }
+  }
  },
  "signs": {
   "said": "Chart signs, from 7 Dec (rules_1dec).",
@@ -1851,7 +1873,9 @@
    "NADI-M-925",
    "NADI-M-965",
    "NADI-M-968",
-   "NADI-M-289"
+   "NADI-M-289",
+   "NADI-M-575",
+   "NADI-M-606"
   ],
   "posts": {
    "signs-tech-screens": {
@@ -1863,12 +1887,69 @@
      3
     ],
     "slot": "Wed 9 Dec 10 AM, X 11 AM",
-    "buffer": "Not scheduled on 1 Dec: Instagram held 10 of 10 scheduled (free plan). The 5 Dec batch schedules it."
+    "buffer": "Not scheduled on 1 Dec: Instagram held 10 of 10 scheduled (free plan). The 5 Dec batch schedules it.",
+    "remade_1dec": "11:30 AM ask: slide 3 shows the example on the wheel and the North Indian chart. The combination slides were first blends (turned down 11:56 AM), then flows: each graha's words from Rao's table, one picked, threads join, the result card (software, films, electronics, accounts, fame). Only slide 4's flow was rendered as a clip to show him; the other flows are stills until he says yes."
+   },
+   "signs-how-grahas-link": {
+    "question": "Why do some grahas work together, and others face off?",
+    "look": "day",
+    "script": "tools/post_signs_links.py",
+    "slides": 9,
+    "motion": [
+     1,
+     3,
+     4,
+     5,
+     7
+    ],
+    "slot": "Mon 7 Dec 12 PM, X 1 PM",
+    "rows": [
+     "NADI-T-001",
+     "NADI-T-034",
+     "NADI-T-021",
+     "NADI-T-017",
+     "NADI-T-023",
+     "NADI-T-037",
+     "NADI-T-018",
+     "NADI-T-009",
+     "NADI-T-032",
+     "NADI-T-003",
+     "NADI-T-014",
+     "NADI-T-007"
+    ]
+   },
+   "signs-degree-order": {
+    "question": "Which graha starts it, which carries it, which shows it?",
+    "look": "day",
+    "script": "tools/post_signs_degrees.py",
+    "slides": 7,
+    "motion": [
+     1,
+     3,
+     4,
+     5
+    ],
+    "slot": "Fri 11 Dec 6:30 PM, X 8 PM",
+    "rows": [
+     "NADI-C-002",
+     "NADI-C-008",
+     "NADI-T-029",
+     "NADI-M-125",
+     "NADI-M-575",
+     "NADI-M-606",
+     "NADI-M-115",
+     "NADI-M-036",
+     "NADI-M-1104"
+    ]
    }
   },
   "planned": {
-   "Mon 7 Dec": "Which grahas point to a life abroad? (the week's video; rows in plan/batch_5dec_prompt.txt)",
-   "Fri 11 Dec": "Which grahas point to a career that changes?"
+   "Mon 7 Dec": "signs-how-grahas-link (made 1 Dec)",
+   "Wed 9 Dec": "signs-tech-screens (made 1 Dec)",
+   "Fri 11 Dec": "signs-degree-order (made 1 Dec)",
+   "Mon 14 Dec": "Which grahas point to a life abroad? The Reel, made by the 5 Dec batch",
+   "Wed 16 Dec": "Which grahas point to a career that changes?",
+   "Fri 18 Dec": "next theme of signs.queue"
   },
   "queue": [
    {
@@ -1956,6 +2037,8 @@
     ]
    }
   ],
-  "queue_note": "Read every row in sutras.jsonl before use (status, note, sources); check for rows not listed here; no health, death, crime, accusation or evil-spirit rows."
+  "queue_note": "Read every row in sutras.jsonl before use (status, note, sources); check for rows not listed here; no health, death, crime, accusation or evil-spirit rows.",
+  "approved": [],
+  "hold": "All three posts made on 1 Dec wait for Sumant's yes. He turned down both combination animations (rules_1dec.more.blend_turned_down, flow_turned_down). The two rule posts (how grahas link, order by degree) have moving drawings of the same reveal-in-order kind that he has not seen as clips: do not post them as they are; rework them in whatever style he approves."
  }
 }

@@ -18,6 +18,10 @@ Slide types
   rows   label, title, items [[key, line]]                    a number as key makes a numbered list
   stack  label, title, items [[label, line]]                  plain cards
   quote  label, quote, source, body
+  flow   label, title, cols [{graha, words [.., picked]}] (2 or 3), result, icon, credit: a combination as a process from subtle to
+         gross (tools/look_flow.py, 1 Dec 2026): each graha's meanings, one picked, the threads join, the result forms
+  blend  label, title, blend [{graha, word}] (2 or 3), result, items [[label, line]] as stack cards: the grahas' circles mix into one
+         result (tools/look_blend.py, 1 Dec 2026); art kinds 'diamond' (the North Indian chart) and 'pair' (two drawings side by side)
   any slide may add "sanskrit": a verse's own words in the italic serif under its title or quote
   cta    orbs?, title, subtitle, link (drawn in a ring, for a page to visit), lines, next
 Writes posts/<id>/<id>-<n>.jpg, <id>-overview.jpg and, with --motion, <id>-1.mp4 (8 s loop; the first frame is the still).
@@ -29,6 +33,9 @@ import look as L
 import look_art as A
 import look_zodiac as Z
 import render_thread as R
+import look_blend as B
+import look_rules as RU
+import look_flow as FL
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
@@ -63,6 +70,23 @@ def art_html(a, P, s=1.0):
     if a['kind'] == 'sky':      # 28 Nov 2026: the nine grahas in the twelve signs, a question's graha and the signs around it
         k = {x: a[x] for x in ('grahas', 'asks', 'focus', 'around', 'mode', 'tag_size', 'disc_r', 'name_size', 'marks') if x in a}
         return Z.skywheel(P, a.get('size', 700) * s, **k)
+    if a['kind'] == 'diamond':  # 1 Dec 2026: the North Indian chart, lit in the same steps as the sky wheel
+        k = {x: a[x] for x in ('grahas', 'first', 'marks', 'mode', 'disc_r', 'num_size', 'tag_size') if x in a}
+        return Z.diamond(P, a.get('size', 480) * s, **k)
+    if a['kind'] == 'pair':     # 1 Dec 2026: two drawings side by side, each with a small caption (the wheel and the North Indian chart)
+        cells = ''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:{12 * s:.1f}px">{art_html(x, P, s)}'
+                        f'<div style="font:600 {19 * s:.1f}px/1.2 Inter;letter-spacing:.2em;text-transform:uppercase;color:{P["mute"]}">{esc(x.get("cap", ""))}</div></div>' for x in a['items'])
+        return f'<div style="display:flex;align-items:flex-end;justify-content:center;gap:{a.get("gap", 34) * s:.1f}px">{cells}</div>'
+    if a['kind'] == 'dirwheel':  # 1 Dec 2026: the four Nadi directions (tools/look_rules.py)
+        k = {x: a[x] for x in ('focus', 'mode', 'graha', 'name_size', 'tag_size', 'legend') if x in a}
+        return RU.dirwheel(P, a.get('size', 640) * s, **k)
+    if a['kind'] == 'degbar':    # 1 Dec 2026: one sign laid flat, grahas at their degrees, read from low to high
+        k = {x: a[x] for x in ('grahas', 'mode', 'label') if x in a}
+        return RU.degbar(P, a.get('size', 900) * s, **k)
+    if a['kind'] == 'column':    # 1 Dec 2026: drawings one under another, each with a line of text under it
+        cells = ''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:{6 * s:.1f}px">{art_html(x, P, s)}'
+                        f'<div style="font:500 {x.get("capsize", 30) * s:.1f}px/1.3 \'Cormorant Garamond\';font-style:italic;color:{P["terra"]};max-width:880px">{esc(x.get("cap", ""))}</div></div>' for x in a['items'])
+        return f'<div style="display:flex;flex-direction:column;align-items:center;gap:{a.get("gap", 22) * s:.1f}px">{cells}</div>'
     if a['kind'] == 'loop':     # 28 Nov 2026: a graha's backward loop laid flat in three lanes
         k = {x: a[x] for x in ('graha', 'back', 'turn', 'lanes', 'mode') if x in a}
         return Z.loop(P, a.get('size', 900) * s, **k)
@@ -88,6 +112,10 @@ def slide_html(sp, P, s=1.0):
         n = max(len(x) for x in str(sp['title']).split('\n'))
         size = sp.get('titlesize') or (90 if n <= 18 else 78 if n <= 24 else 68)
         H.append(f'<div class="t" style="font-size:{F(size)};margin-top:{F(18 if sp.get("label") else 0)}">{esc(sp["title"])}</div>')
+    if t == 'flow':    # 1 Dec 2026: a combination as a process from subtle to gross (tools/look_flow.py)
+        H.append(f'<div style="display:flex;justify-content:center;margin-top:{F(sp.get("gap", 26))}">{FL.flow(P, sp.get("size", 900) * s, sp["cols"], sp["result"], sp.get("icon", "laptop"), sp.get("credit", ""))}</div>')
+    if t == 'blend':   # 1 Dec 2026: the grahas' circles slide together and make one result (tools/look_blend.py)
+        H.append(f'<div style="display:flex;justify-content:center;margin-top:{F(sp.get("gap", 22))}">{B.blend(P, sp.get("size", 560) * s, sp["blend"], sp["result"])}</div>')
     if t == 'cta' and sp.get('subtitle'): H.append(f'<div class="sub" style="margin-top:{F(24)};font-size:{F(50)}">{esc(sp["subtitle"])}</div>')
     if t == 'quote':
         H.append(f'<div class="t" style="font-style:italic;font-weight:500;font-size:{F(sp.get("quotesize", 68))};line-height:1.12;margin-top:{F(26)}">“{esc(sp["quote"])}”</div>')
@@ -123,10 +151,10 @@ def slide_html(sp, P, s=1.0):
                 rows += (f'<div style="display:grid;grid-template-columns:{F(sp.get("keyw", 210))} 1fr;gap:{F(22)};align-items:baseline;padding:{F(20)} 4px;border-top:1.5px solid {P["line"]}">'
                          f'<div class="t" style="font-size:{F(46)};color:{P["terra"]}">{esc(a)}</div><div style="font:400 {F(36)}/1.38 Inter;color:{P["ink"]}">{esc(b)}</div></div>')
         H.append(f'<div style="width:900px;text-align:left;margin-top:{F(30)}">{rows}</div>')
-    if t == 'stack':
+    if t in ('stack', 'blend') and sp.get('items'):
         cards = ''.join(f'<div class="card" style="padding:{F(22)} {F(30)};text-align:left"><div style="font:600 {F(20)}/1.2 Inter;letter-spacing:.2em;text-transform:uppercase;color:{P["terra"]}">{esc(a)}</div>'
                         f'<div class="t" style="font-size:{F(sp.get("linesize", 44))};line-height:1.12;margin-top:{F(8)}">{esc(b)}</div></div>' for a, b in sp['items'])
-        H.append(f'<div style="display:flex;flex-direction:column;gap:{F(18)};width:920px;margin-top:{F(30)}">{cards}</div>')
+        H.append(f'<div style="display:flex;flex-direction:column;gap:{F(18)};width:920px;margin-top:{F(sp.get("cardgap", 30))}">{cards}</div>')
     if sp.get('body'):
         H.append(''.join(f'<div class="p" style="font-size:{F(sp.get("bodysize", 40))};margin-top:{F(30 if k == 0 else 18)};max-width:880px">{esc(l)}</div>' for k, l in enumerate(sp['body'])))
     if t == 'cta':
@@ -189,7 +217,7 @@ def render(spec_path, motion=False, border=None, foot=None):
             os.remove(raw)
             if motion and (i == 1 or sp.get('motion')):
                 mode = json.dumps(sp.get('motion', 'breathe'))
-                open(fn, 'w').write(html.replace('</body>', f'<script>{MOTION.replace("%MODE%", mode)}</script><script>{Z.MOTION}</script></body>')); pg.goto('file://' + fn); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(250)
+                open(fn, 'w').write(html.replace('</body>', f'<script>{MOTION.replace("%MODE%", mode)}</script><script>{Z.MOTION}</script><script>{B.BLEND_MOTION}</script><script>{RU.RULES_MOTION}</script><script>{FL.FLOW_MOTION}</script></body>')); pg.goto('file://' + fn); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(250)
                 tmp = os.path.join(out, '_frames') + '/'; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
                 for f in range(240):
                     pg.evaluate('(t)=>window.__fab(t)', f / 30); pg.screenshot(path=tmp + f'f{f:04d}.jpg', type='jpeg', quality=92)

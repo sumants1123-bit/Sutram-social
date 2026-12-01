@@ -259,6 +259,67 @@ def skywheel(P, size=700, grahas=None, asks=(), focus=None, around=(), mode='', 
             f'<defs>{"".join(defs)}</defs>{"".join(o)}</svg></div>')
 
 
+# ------------------------------------------------------------------ the North Indian chart (1 Dec 2026)
+# Sumant, 1 Dec 2026: "add the chart. I like it kind of in Western, but it has to be in the North Indian diamond shape as
+# well. So that both Western and North Indian can see." The houses of the North Indian chart, house 1 at the top, going
+# round to the left (counterclockwise); each house shows its sign number (Aries 1 ... Pisces 12) and the grahas in it.
+# It takes the same grahas and marks as skywheel and lights its houses in the same steps, so the two can stand side by side.
+_NI = {   # house: (polygon, sign-number spot, graha spot) on a 200 x 200 square
+    1: ([(100, 0), (150, 50), (100, 100), (50, 50)], (100, 88), (100, 42)),
+    2: ([(0, 0), (100, 0), (50, 50)], (50, 42), (50, 15)),
+    3: ([(0, 0), (50, 50), (0, 100)], (40, 54), (15, 45)),
+    4: ([(0, 100), (50, 50), (100, 100), (50, 150)], (86, 103), (46, 94)),
+    5: ([(0, 100), (50, 150), (0, 200)], (40, 154), (15, 145)),
+    6: ([(0, 200), (50, 150), (100, 200)], (50, 159), (50, 175)),
+    7: ([(100, 200), (50, 150), (100, 100), (150, 150)], (100, 116), (100, 152)),
+    8: ([(100, 200), (150, 150), (200, 200)], (150, 159), (150, 175)),
+    9: ([(200, 200), (150, 150), (200, 100)], (160, 154), (185, 145)),
+    10: ([(200, 100), (150, 150), (100, 100), (150, 50)], (114, 103), (154, 94)),
+    11: ([(200, 100), (150, 50), (200, 0)], (160, 54), (185, 45)),
+    12: ([(200, 0), (150, 50), (100, 0)], (150, 42), (150, 15)),
+}
+
+
+def diamond(P, size=480, grahas=None, first=0, marks=(), mode='', disc_r=7.6, num_size=8.6, tag_size=8.4):
+    """size: the width in px of the square. grahas: {name: sidereal longitude}. first: the sign index (Aries 0) in house 1.
+    marks: [[sign index, word or '', [grahas to ring]]], as skywheel: each lights its house in turn, writes the word under
+    the grahas and rings them. mode 'asks' moves it with skywheel's motion (the class skyw)."""
+    night = P['name'] == 'night'
+    warm = 'rgba(217,165,122,.2)' if night else '#FFF1D2'; base = 'rgba(255,240,214,.05)' if night else '#FFFFFF'
+    grahas = grahas or {}; o = []
+    house_of = lambda k: (k - first) % 12 + 1
+    lit = {}; words = {}; ringed = {}
+    for i, (k, w, gs) in enumerate(marks):
+        h = house_of(k); lit.setdefault(h, i); words.setdefault(h, (w, i))
+        for g in gs: ringed.setdefault(g, i)
+    for h, (poly, _n, _g) in _NI.items():
+        pts = ' '.join(f'{x},{y}' for x, y in poly)
+        o.append(f'<polygon points="{pts}" fill="{base}" stroke="{P["line"]}" stroke-width="1.1" stroke-linejoin="round"/>')
+        if h in lit: o.append(f'<polygon data-step="{lit[h]}" points="{pts}" fill="{warm}" stroke="{P["brass"]}" stroke-opacity=".8" stroke-width="1.5" stroke-linejoin="round"/>')
+    o.append(f'<rect x="0" y="0" width="200" height="200" fill="none" stroke="{P["ink2"]}" stroke-opacity=".5" stroke-width="1.2"/>')
+    for h, (_p, (nx, ny), _g) in _NI.items():
+        sign = (first + h - 1) % 12
+        o.append(f'<text x="{nx}" y="{ny + num_size * .34:.2f}" text-anchor="middle" font-family="Inter" font-weight="{700 if h in lit else 500}" font-size="{num_size}" '
+                 f'fill="{P["ink"] if h in lit else P["ink2"]}" fill-opacity="{1 if h in lit else .75}">{sign + 1}</text>')
+    by = {}
+    for g, lon in grahas.items(): by.setdefault(house_of(int(lon // 30) % 12), []).append(g)
+    for h, gs in by.items():
+        gx, gy = _NI[h][2]; n = len(gs); step = disc_r * 2.3
+        for j, g in enumerate(gs):
+            ab, day, ngt = GRAHA[g]; col = ngt if night else day; x = gx + (j - (n - 1) / 2) * step
+            st = ringed.get(g, 99)
+            o.append(f'<g class="gd" data-s="{st}" transform="translate({x:.2f} {gy:.2f})"><circle r="{disc_r}" fill="{col}"/>'
+                     f'<text y="{disc_r * .36:.2f}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="{disc_r * 1.04:.2f}" fill="{_ink_on(col)}">{ab}</text></g>')
+            if g in ringed: o.append(f'<circle data-step="{st}" cx="{x:.2f}" cy="{gy:.2f}" r="{disc_r + 3.0:.2f}" fill="none" stroke="{P["brass"]}" stroke-width="1.6"/>')
+    for h, (w, i) in words.items():
+        if not w: continue
+        gx, gy = _NI[h][2]
+        o.append(f'<text data-step="{i}" x="{gx}" y="{gy + disc_r + tag_size + 2.5:.2f}" text-anchor="middle" font-family="Cormorant Garamond" font-style="italic" '
+                 f'font-weight="600" font-size="{tag_size}" fill="{P["terra"]}">{w}</text>')
+    return (f'<div class="skyw" data-mode="{mode}" data-n="{len(marks)}" style="position:relative;flex:0 0 auto;width:{size:.1f}px;height:{size:.1f}px">'
+            f'<svg viewBox="-2 -2 204 204" width="{size:.1f}" height="{size:.1f}" style="display:block;overflow:visible;font-variant-numeric:lining-nums">{"".join(o)}</svg></div>')
+
+
 # ------------------------------------------------------------------ a graha's backward loop, laid flat (28 Nov 2026)
 def loop(P, size=900, graha='Saturn', back='26 July, at 20.5°: it turned back', turn='Thursday 10 December, at 13.7°: it turns forward',
          lanes=('April to July · forward', 'July to December · backward', 'December to March · forward again'), mode=''):
