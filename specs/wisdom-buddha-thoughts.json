@@ -1,0 +1,16 @@
+{
+ "id": "wisdom-buddha-thoughts",
+ "look": "day",
+ "kicker": "Wisdom · On thoughts",
+ "border": "mandala",
+ "foot": "word",
+ "wisdom": "dhp-1",
+ "slides": [
+  {
+   "type": "quote",
+   "label": "Wisdom · On thoughts",
+   "quote": "All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts.",
+   "source": "The Buddha, Dhammapada, verse 1"
+  }
+ ]
+}

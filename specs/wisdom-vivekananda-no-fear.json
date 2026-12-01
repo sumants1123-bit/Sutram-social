@@ -1,0 +1,16 @@
+{
+ "id": "wisdom-vivekananda-no-fear",
+ "look": "night",
+ "kicker": "Wisdom · On fear",
+ "border": "mandala",
+ "foot": "word",
+ "wisdom": "viv-no-fear",
+ "slides": [
+  {
+   "type": "quote",
+   "label": "Wisdom · On fear",
+   "quote": "The whole secret of existence is to have no fear. Never fear what will become of you, depend on no one.",
+   "source": "Swami Vivekananda, Inspired Talks, 13 July 1895"
+  }
+ ]
+}
