@@ -1,0 +1,152 @@
+{
+ "id": "inquiry-song-in-your-head",
+ "look": "day",
+ "kicker": "Self-inquiry · The mind",
+ "border": "arcs",
+ "foot": "word",
+ "slides": [
+  {
+   "type": "cover",
+   "art": {
+    "kind": "mind",
+    "name": "groove",
+    "size": 860
+   },
+   "title": "A song gets stuck\nin your head.\nWhere is it playing?",
+   "titlesize": 86,
+   "subtitle": "A small question about the mind",
+   "subsize": 42
+  },
+  {
+   "type": "grid",
+   "cols": 2,
+   "cellsize": 46,
+   "celllab": 21,
+   "cellpad": 24,
+   "label": "Think about it",
+   "title": "It comes back whole",
+   "titlesize": 84,
+   "cells": [
+    [
+     "The tune",
+     "every note",
+     ""
+    ],
+    [
+     "The words",
+     "every line",
+     ""
+    ],
+    [
+     "The voice",
+     "even someone else’s",
+     ""
+    ],
+    [
+     "The beat",
+     "and the pitch",
+     ""
+    ]
+   ],
+   "body": [
+    "Hours later it plays again, exactly as you heard it. You never pressed record."
+   ],
+   "bodysize": 38
+  },
+  {
+   "type": "text",
+   "art": {
+    "kind": "mind",
+    "name": "steps",
+    "size": 860
+   },
+   "label": "Like a recorder",
+   "title": "Hear. Keep. Replay.",
+   "titlesize": 84,
+   "body": [
+    "A cassette player does this. So does your phone.",
+    "The mind did it long before either was invented: it takes in an impression, keeps it as it is, and plays it back."
+   ],
+   "bodysize": 38
+  },
+  {
+   "type": "quote",
+   "label": "Patanjali saw it too",
+   "quote": "Memory is holding to mind-images of things perceived, without modifying them.",
+   "source": "Patanjali, Yoga Sutras 1.11 · translated by Charles Johnston, 1912",
+   "quotesize": 76,
+   "body": [
+    "Over 1,500 years ago, he counted memory as one of the five activities of the mind (1.6)."
+   ]
+  },
+  {
+   "type": "text",
+   "label": "Nobody pressed play",
+   "title": "It plays on its own",
+   "titlesize": 88,
+   "body": [
+    "It starts by itself: while you cook, drive, or try to sleep.",
+    "A smell, a word, a face, and an old moment plays again.",
+    "You did not choose it. It arrived."
+   ],
+   "bodysize": 40
+  },
+  {
+   "type": "stack",
+   "label": "The same mind",
+   "title": "Thoughts arrive\nthe same way",
+   "titlesize": 84,
+   "linesize": 44,
+   "items": [
+    [
+     "A wish",
+     "“I want this.”"
+    ],
+    [
+     "A dislike",
+     "“I don’t like that.”"
+    ],
+    [
+     "A claim",
+     "“I am doing this.”"
+    ]
+   ],
+   "closing": "They come up the way the song did. And we call them mine.",
+   "closingsize": 40
+  },
+  {
+   "type": "text",
+   "label": "The question",
+   "title": "So what\nis the mind?",
+   "titlesize": 104,
+   "body": [
+    "We think with it, choose with it, like and dislike with it, every moment of the day.",
+    "Do we know what it is? Or where a thought comes from?"
+   ],
+   "bodysize": 40
+  },
+  {
+   "type": "rows",
+   "label": "Try this",
+   "title": "Watch the song",
+   "titlesize": 84,
+   "items": [
+    [
+     "1",
+     "When a song plays in your head, let it play"
+    ],
+    [
+     "2",
+     "Listen closely: the voice, the beat, the words"
+    ],
+    [
+     "3",
+     "Then ask: who is listening?"
+    ]
+   ],
+   "closing": "What song is playing in your head right now? Tell us in the comments",
+   "closingsize": 38,
+   "note": "Weekly newsletter · sutram.ca/newsletter"
+  }
+ ]
+}

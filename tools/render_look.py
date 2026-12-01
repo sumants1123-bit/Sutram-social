@@ -39,6 +39,7 @@ import look_blend as B
 import look_rules as RU
 import look_flow as FL
 import look_chain as CH
+import look_mind as MI
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
@@ -80,6 +81,8 @@ def art_html(a, P, s=1.0):
         cells = ''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:{12 * s:.1f}px">{art_html(x, P, s)}'
                         f'<div style="font:600 {19 * s:.1f}px/1.2 Inter;letter-spacing:.2em;text-transform:uppercase;color:{P["mute"]}">{esc(x.get("cap", ""))}</div></div>' for x in a['items'])
         return f'<div style="display:flex;align-items:flex-end;justify-content:center;gap:{a.get("gap", 34) * s:.1f}px">{cells}</div>'
+    if a['kind'] == 'mind':      # 1 Dec 2026: still drawings for the self-inquiry post on the mind (tools/look_mind.py)
+        return getattr(MI, a['name'])(P, a.get('size', 900) * s)
     if a['kind'] == 'dirwheel':  # 1 Dec 2026: the four Nadi directions (tools/look_rules.py)
         k = {x: a[x] for x in ('focus', 'mode', 'graha', 'name_size', 'tag_size', 'legend') if x in a}
         return RU.dirwheel(P, a.get('size', 640) * s, **k)
@@ -123,7 +126,8 @@ def slide_html(sp, P, s=1.0):
         H.append(f'<div style="display:flex;justify-content:center;margin-top:{F(sp.get("gap", 22))}">{B.blend(P, sp.get("size", 560) * s, sp["blend"], sp["result"])}</div>')
     if t == 'cta' and sp.get('subtitle'): H.append(f'<div class="sub" style="margin-top:{F(24)};font-size:{F(50)}">{esc(sp["subtitle"])}</div>')
     if t == 'quote':
-        H.append(f'<div class="t" style="font-style:italic;font-weight:500;font-size:{F(sp.get("quotesize", 68))};line-height:1.12;margin-top:{F(26)}">“{esc(sp["quote"])}”</div>')
+        qt = re.sub(r"(\w+(?:-\w+)+)", r'<span style="white-space:nowrap">\1</span>', esc(sp["quote"]))   # 1 Dec 2026: a hyphenated word never breaks
+        H.append(f'<div class="t" style="font-style:italic;font-weight:500;font-size:{F(sp.get("quotesize", 68))};line-height:1.12;margin-top:{F(26)}">“{qt}”</div>')
         if sp.get('source'): H.append(f'<div class="src" style="margin-top:{F(24)};font-size:{F(20)}">{esc(sp["source"])}</div>')
     if sp.get('sanskrit'):   # 20 Nov 2026: a verse's own words, in the italic serif under the title or quote
         H.append(f'<div class="sub" style="margin-top:{F(22)};font-size:{F(sp.get("sanskritsize", 40))}">{esc(sp["sanskrit"])}</div>')
