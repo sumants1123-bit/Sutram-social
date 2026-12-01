@@ -12,6 +12,8 @@
     "name": "groove",
     "size": 860
    },
+   "motion": "mind",
+   "secs": 16,
    "title": "A song gets stuck\nin your head.\nWhere is it playing?",
    "titlesize": 86,
    "subtitle": "A small question about the mind",
@@ -60,6 +62,8 @@
     "name": "steps",
     "size": 860
    },
+   "motion": "mind",
+   "secs": 16,
    "label": "Like a recorder",
    "title": "Hear. Keep. Replay.",
    "titlesize": 84,
@@ -123,7 +127,109 @@
     "We think with it, choose with it, like and dislike with it, every moment of the day.",
     "Do we know what it is? Or where a thought comes from?"
    ],
-   "bodysize": 40
+   "bodysize": 40,
+   "closing": "Five teachers looked closely. Here is what they saw.",
+   "closingsize": 42
+  },
+  {
+   "type": "quote",
+   "label": "Krishna, in the Gita",
+   "quotesize": 62,
+   "quote": "Without doubt, O mighty-armed, the mind is restless, and difficult to control; but through practice and renunciation, O son of Kunti, it may be governed.",
+   "source": "Bhagavad Gita 6.35 · translated by Swami Swarupananda, 1909",
+   "body": [
+    "Arjuna had just said the mind is as hard to hold as the wind (6.34)."
+   ],
+   "bodysize": 36
+  },
+  {
+   "type": "quote",
+   "label": "The Buddha",
+   "quotesize": 64,
+   "quote": "It is good to tame the mind, which is difficult to hold in and flighty, rushing wherever it listeth; a tamed mind brings happiness.",
+   "source": "Dhammapada, verse 35 · translated by F. Max Müller, 1881",
+   "body": [
+    "“Listeth” is old English for “likes”: the mind runs wherever it likes."
+   ],
+   "bodysize": 36
+  },
+  {
+   "type": "quote",
+   "teaching": true,
+   "label": "J. Krishnamurti",
+   "quotesize": 74,
+   "quote": "Thought makes the thinker. Then the thinker says: these thoughts are mine.",
+   "source": "His teaching in our words · The First and Last Freedom, 1954",
+   "body": [
+    "The I in “I want this” is one more thought."
+   ],
+   "bodysize": 38
+  },
+  {
+   "type": "quote",
+   "teaching": true,
+   "label": "Ramana Maharshi",
+   "quotesize": 74,
+   "quote": "When a thought comes, ask:\nto whom did it come?\nTo me. Then ask: who am I?",
+   "source": "His teaching in our words · Who Am I?",
+   "body": [
+    "The same question as the song: who is listening?"
+   ],
+   "bodysize": 38
+  },
+  {
+   "type": "quote",
+   "label": "The Katha Upanishad",
+   "quotesize": 54,
+   "quote": "Know the Atman (Self) as the lord of the chariot, and the body as the chariot. Know also the intellect to be the driver and mind the reins. The senses are called the horses; the sense objects are the roads…",
+   "source": "Katha Upanishad 1.3.3 and 1.3.4 · translated by Swami Paramananda, 1919",
+   "body": [
+    "Self, intellect, mind, senses: the same layers Samkhya maps."
+   ],
+   "bodysize": 36
+  },
+  {
+   "type": "text",
+   "artpos": "after",
+   "art": {
+    "kind": "mind",
+    "name": "layers",
+    "size": 900
+   },
+   "motion": "mind",
+   "secs": 16,
+   "label": "Samkhya, layer by layer",
+   "title": "Where the song goes",
+   "titlesize": 74,
+   "note": "Samkhya Karika of Ishvarakrishna · verses 19, 22, 35, 36"
+  },
+  {
+   "type": "rows",
+   "label": "And you?",
+   "title": "You are the witness",
+   "titlesize": 84,
+   "keyw": 236,
+   "items": [
+    [
+     "Mahat",
+     "universal intelligence. It knows."
+    ],
+    [
+     "Ahamkara",
+     "the I. It says “I” and “mine”."
+    ],
+    [
+     "Manas",
+     "the mind. It keeps and replays."
+    ],
+    [
+     "Purusha",
+     "the seer, pure consciousness.\nIt only watches."
+    ]
+   ],
+   "closing": "The song plays in the mind. The one watching it is you.",
+   "closingsize": 42,
+   "note": "Samkhya Karika of Ishvarakrishna · verses 19, 23, 24, 27, 33"
   },
   {
    "type": "rows",

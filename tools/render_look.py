@@ -112,12 +112,14 @@ def slide_html(sp, P, s=1.0):
         H.append(f'<div class="t" style="font-size:{F(sp.get("titlesize", 108))}">{esc(sp["title"])}</div>')
         if sp.get('subtitle'): H.append(f'<div class="sub" style="margin-top:{F(24)};font-size:{F(sp.get("subsize", 50))}">{esc(sp["subtitle"])}</div>')
         return ''.join(H)
-    if art: H.append(f'<div class="art" style="margin-bottom:{F(30)}">{art}</div>')
+    after = sp.get('artpos') == 'after'   # 1 Dec 2026: a big drawing may sit under the title instead of over it
+    if art and not after: H.append(f'<div class="art" style="margin-bottom:{F(30)}">{art}</div>')
     if sp.get('label'): H.append(f'<div class="lab" style="font-size:{F(23)}">{esc(sp["label"])}</div>')
     if sp.get('title'):
         n = max(len(x) for x in str(sp['title']).split('\n'))
         size = sp.get('titlesize') or (90 if n <= 18 else 78 if n <= 24 else 68)
         H.append(f'<div class="t" style="font-size:{F(size)};margin-top:{F(18 if sp.get("label") else 0)}">{esc(sp["title"])}</div>')
+    if art and after: H.append(f'<div class="art" style="margin-top:{F(sp.get("artgap", 26))}">{art}</div>')
     if t == 'chain':   # 1 Dec 2026: one thing passes from graha to graha and lands as the object (tools/look_chain.py)
         H.append(f'<div style="display:flex;justify-content:center;margin-top:{F(sp.get("gap", 26))}">{CH.chain(P, sp.get("size", 880) * s, sp.get("story", "software"), sp.get("credit", ""))}</div>')
     if t == 'flow':    # 1 Dec 2026: a combination as a process from subtle to gross (tools/look_flow.py)
@@ -127,7 +129,8 @@ def slide_html(sp, P, s=1.0):
     if t == 'cta' and sp.get('subtitle'): H.append(f'<div class="sub" style="margin-top:{F(24)};font-size:{F(50)}">{esc(sp["subtitle"])}</div>')
     if t == 'quote':
         qt = re.sub(r"(\w+(?:-\w+)+)", r'<span style="white-space:nowrap">\1</span>', esc(sp["quote"]))   # 1 Dec 2026: a hyphenated word never breaks
-        H.append(f'<div class="t" style="font-style:italic;font-weight:500;font-size:{F(sp.get("quotesize", 68))};line-height:1.12;margin-top:{F(26)}">“{qt}”</div>')
+        qo, qc = ('', '') if sp.get('teaching') else ('“', '”')   # 1 Dec 2026: a teaching put in our own words has no quote marks
+        H.append(f'<div class="t" style="font-style:italic;font-weight:500;font-size:{F(sp.get("quotesize", 68))};line-height:1.12;margin-top:{F(26)}">{qo}{qt}{qc}</div>')
         if sp.get('source'): H.append(f'<div class="src" style="margin-top:{F(24)};font-size:{F(20)}">{esc(sp["source"])}</div>')
     if sp.get('sanskrit'):   # 20 Nov 2026: a verse's own words, in the italic serif under the title or quote
         H.append(f'<div class="sub" style="margin-top:{F(22)};font-size:{F(sp.get("sanskritsize", 40))}">{esc(sp["sanskrit"])}</div>')
@@ -226,7 +229,7 @@ def render(spec_path, motion=False, border=None, foot=None):
             os.remove(raw)
             if motion and (i == 1 or sp.get('motion')):
                 mode = json.dumps(sp.get('motion', 'breathe'))
-                open(fn, 'w').write(html.replace('</body>', f'<script>{MOTION.replace("%MODE%", mode)}</script><script>{Z.MOTION}</script><script>{B.BLEND_MOTION}</script><script>{RU.RULES_MOTION}</script><script>{FL.FLOW_MOTION}</script><script>{CH.CHAIN_MOTION}</script></body>')); pg.goto('file://' + fn); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(250)
+                open(fn, 'w').write(html.replace('</body>', f'<script>{MOTION.replace("%MODE%", mode)}</script><script>{Z.MOTION}</script><script>{B.BLEND_MOTION}</script><script>{RU.RULES_MOTION}</script><script>{FL.FLOW_MOTION}</script><script>{CH.CHAIN_MOTION}</script><script>{MI.MIND_MOTION}</script></body>')); pg.goto('file://' + fn); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(250)
                 tmp = os.path.join(out, '_frames') + '/'; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
                 for f in range(int(sp.get('secs', 8) * 30)):   # 1 Dec 2026: a slide may run longer than 8 s (16 keeps the border's 8 s loop whole)
                     pg.evaluate('(t)=>window.__fab(t)', f / 30); pg.screenshot(path=tmp + f'f{f:04d}.jpg', type='jpeg', quality=92)
