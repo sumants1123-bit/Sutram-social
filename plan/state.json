@@ -2112,9 +2112,17 @@
  },
  "chariot": {
   "said": "Sumant, Tue 1 Dec 2026 6:42 PM: 'create a just one post animation of chariot, break it down like how you would make a 3D and put it together, and tell which one is self, which one is Atman, which one is mind, which one is intellect, and which one is observer, and which one is ego. So that in one picture, through famous Mahabharata, one picture, it becomes whole psychological structure inside becomes clear. And that will become a post in itself.'",
-  "status": "stills of the whole and the exploded view sent 1 Dec about 7:55 PM; plan: vertical Reel about 70 s, tanpura; built from the ground up, the light last; waiting for his OK before animating",
+  "status": "ON HOLD at his word (1 Dec 8:25 PM). He will make it with Fable when his Fable limit resets. Do not work on it unless he asks.",
   "answer": "Krishna = the Atman, the observer who guides; his grip on the reins = the intellect; Arjuna = the I (ego); chariot body, horses senses, reins mind, road objects (picked 1 Dec about 6:58 PM).",
   "build": "3d/chariot.src.js (three.js r160 from tools/node_modules/three, file://, headless Chromium with --use-angle=swiftshader --enable-unsafe-swiftshader); window.__state(S) and window.__labels(L)",
-  "sources": "Katha Upanishad 1.3.3-4, 5-6, 9, 10-11 (Paramananda 1919, gutenberg 3283); Gita 1.24-25 Hrishikesha drives, 2.7, 2.9, 3.27 I am the doer, 13.22 the Looker-on, 18.61 dwells in the hearts (Swarupananda 1909; sacred-texts mirror and gitatalks.ocoy.org PDF); Hrishikesha = lord of the senses (wisdomlib, Shabda-Sagara)"
+  "sources": "Katha Upanishad 1.3.3-4, 5-6, 9, 10-11 (Paramananda 1919, gutenberg 3283); Gita 1.24-25 Hrishikesha drives, 2.7, 2.9, 3.27 I am the doer, 13.22 the Looker-on, 18.61 dwells in the hearts (Swarupananda 1909; sacred-texts mirror and gitatalks.ocoy.org PDF); Hrishikesha = lord of the senses (wisdomlib, Shabda-Sagara)",
+  "feedback_825pm": "Sumant, 1 Dec about 8:25 PM, after the first 50 seconds of the second build: 'very mediocre animation'; 'order and sequence is nice, but the text at the bottom is really small, quick, doesn't make sense'; 'When you take it apart, show one by one maybe'; 'Just leave it for now. Leave it. Whenever my Fable resets, I'm gonna make it with Fable.'",
+  "lessons": [
+   "The sequence (apart, then back together from the ground up, the light last) he called nice.",
+   "Bottom captions were too small and changed too fast: one short line, large, held long enough to read.",
+   "Taking it apart should go one piece at a time, each piece shown on its own, before putting it back.",
+   "The look (procedural three.js shapes rendered in software) read as mediocre to him twice: the first build as low quality, the second as mediocre."
+  ],
+  "files": "3d/chariot2.js, tools/reel/chariot_reel.py (resumable: build <frame>); 1,600 frames of the second build were in /tmp/reel/chariot-inner-world/frames"
  }
 }
