@@ -109,6 +109,18 @@
    "closingsize": 40
   },
   {
+   "type": "quote",
+   "teaching": true,
+   "label": "J. Krishnamurti",
+   "quotesize": 74,
+   "quote": "Thought makes the thinker. Then the thinker says: these thoughts are mine.",
+   "source": "His teaching in our words · The First and Last Freedom, 1954",
+   "body": [
+    "The I in “I want this” is one more thought."
+   ],
+   "bodysize": 38
+  },
+  {
    "type": "text",
    "label": "The question",
    "title": "So what\nis the mind?",
@@ -118,7 +130,7 @@
     "Do we know what it is? Or where a thought comes from?"
    ],
    "bodysize": 40,
-   "closing": "Five teachers answer in part 2.",
+   "closing": "Part 2: what the teachers saw.",
    "closingsize": 44
   },
   {

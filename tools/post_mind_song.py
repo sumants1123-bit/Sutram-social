@@ -63,9 +63,14 @@ SLIDES1 = [
     {'type': 'stack', 'label': 'The same mind', 'title': 'Thoughts arrive\nthe same way', 'titlesize': 84, 'linesize': 44,
      'items': [['A wish', '“I want this.”'], ['A dislike', '“I don’t like that.”'], ['A claim', '“I am doing this.”']],
      'closing': 'They come up the way the song did. And we call them mine.', 'closingsize': 40},
+    # Sumant, 7:11 PM: "in part [1], add krishnamurti thinker as well"
+    {'type': 'quote', 'teaching': True, 'label': 'J. Krishnamurti', 'quotesize': 74,
+     'quote': 'Thought makes the thinker. Then the thinker says: these thoughts are mine.',
+     'source': 'His teaching in our words · The First and Last Freedom, 1954',
+     'body': ['The I in “I want this” is one more thought.'], 'bodysize': 38},
     {'type': 'text', 'label': 'The question', 'title': 'So what\nis the mind?', 'titlesize': 104,
      'body': ['We think with it, choose with it, like and dislike with it, every moment of the day.', 'Do we know what it is? Or where a thought comes from?'],
-     'bodysize': 40, 'closing': 'Five teachers answer in part 2.', 'closingsize': 44},
+     'bodysize': 40, 'closing': 'Part 2: what the teachers saw.', 'closingsize': 44},
     {'type': 'rows', 'label': 'Try this', 'title': 'Watch the song', 'titlesize': 84,
      'items': [['1', 'When a song plays in your head, let it play'], ['2', 'Listen closely: the voice, the beat, the words'], ['3', 'Then ask: who is listening?']],
      'closing': 'What song is playing in your head right now? Tell us in the comments', 'closingsize': 38, 'note': 'Weekly newsletter · sutram.ca/newsletter'},
@@ -120,11 +125,13 @@ It plays on its own. While you cook, drive or try to sleep, a smell, a word or a
 
 And thoughts arrive the same way. I want this. I don't like that. I am doing this. They come up the way the song did, and we call them mine.
 
+Krishnamurti taught that thought makes the thinker, and that the thinker then calls the thoughts his.
+
 We think with this mind, choose with it, like and dislike with it, every moment. Do we know what it is? Or where a thought comes from?
 
 Try this. When a song plays in your head, let it play. Listen closely: the voice, the beat, the words. Then ask: who is listening?
 
-Part 2 comes next, with what five teachers saw when they looked at the mind.
+Part 2 comes next, with what the teachers saw when they looked at the mind.
 
 What song is playing in your head right now? Tell us in the comments.
 
