@@ -220,14 +220,19 @@ def stills(times, outdir=WORK + '/stills'):
         print('errors:', errs[:5]); b.close()
 
 
-def build():
+def build(start=0):
+    """every frame from `start` on (frames before it are kept: a stopped render picks up where it was), then the encode"""
     from playwright.sync_api import sync_playwright
     import tanpura
-    fr = WORK + '/frames'; shutil.rmtree(fr, ignore_errors=True); os.makedirs(fr); os.makedirs(OUT, exist_ok=True)
+    fr = WORK + '/frames'; os.makedirs(OUT, exist_ok=True)
+    if start == 0: shutil.rmtree(fr, ignore_errors=True)
+    os.makedirs(fr, exist_ok=True)
+    for f in os.listdir(fr):
+        if int(f[1:6]) >= start: os.remove(os.path.join(fr, f))
     n = int(DUR * FPS)
     with sync_playwright() as p:
         b, pg, errs = open_page(p, False)
-        for f in range(n):
+        for f in range(start, n):
             frame(pg, f / FPS, f'{fr}/f{f:05d}.jpg')
             if f % 150 == 0: print('frame', f, 'of', n, flush=True)
         print('errors:', errs[:5]); b.close()
@@ -245,5 +250,5 @@ def build():
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a and a[0] == 'stills': stills([float(x) for x in a[1:]])
-    elif a and a[0] == 'build': build()
+    elif a and a[0] == 'build': build(int(a[1]) if len(a) > 1 else 0)
     else: print(__doc__)
