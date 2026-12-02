@@ -2064,36 +2064,48 @@
    "inquiry-song-in-your-head": {
     "question": "A song gets stuck in your head. Where is it playing?",
     "look": "day",
-    "slides": 7,
+    "slides": 8,
     "script": "tools/post_mind_song.py",
     "drawings": "tools/look_mind.py: groove (cover), steps (slide 3), layers (slide 13), with MIND_MOTION; render_look.py --motion makes slides 1, 3, 13 into 16 s mp4s (first frame = the still)",
     "commit": "c8b240446711ae2125dae41459d7599476027563",
     "channel": "Instagram only",
     "slot": "Wed 2 Dec 6:30 PM",
     "source": "Patanjali, Yoga Sutras 1.6 and 1.11, Charles Johnston's translation (New York, 1912), Project Gutenberg 2526; quoted word for word",
-    "buffer": "Instagram only: python3 tools/buffer_assets.py inquiry-song-in-your-head c8b2404 --videos 1,3. Only after his yes.",
+    "buffer": "Instagram only, videos 1, 3. Only after his yes.",
     "said_v2": "Sumant, Tue 1 Dec 2026 6:00 PM Toronto, after the 8 stills: 'love every bit of it. Tell me if there's any visual as well. The animated visual, that's my signature. Secondly ... towards the end ... add like a bunch of quotes about the minds, like how you added by Patanjali Yoga Sutras and other ancient scripture books and big authors like Krishnamurti ... Add like 4 or 5 quotes ... And in the end, you can also mention that as per Samkhya layers, there's a universal intelligence, there is universal consciousness, and there's ego and I, ahamkara, which says I. And you are just a witness, observer of all.'",
     "v2": "Moving: 1 the song flows into the record, a light cuts the groove, then runs it back and the same wave comes back out; 3 one light carries the song: hear, keep, replay; 13 Samkhya: the seer alone, the layers come out of it subtlest first, a song comes in through a gate and each layer does its one job (hear, keep, mine, know), the seer only sees. New slides: 7 gets a bridge line; 8 Gita 6.35 (Swarupananda 1909), 9 Dhammapada 35 (Max Muller 1881), 10 Krishnamurti (teaching in our words, The First and Last Freedom 1954), 11 Ramana (teaching in our words, Who Am I?), 12 Katha Upanishad 1.3.3-4 (Paramananda 1919), 13 Where the song goes (moving), 14 You are the witness (mahat, ahamkara, manas, purusha), 15 Try this.",
     "flag_told": "The seer is called 'pure consciousness': classical Samkhya counts one seer per being (Karika 18), so not 'universal consciousness'. Told Sumant with the clips; he can ask for 'universal'.",
     "status": "shown as two parts 1 Dec about 7:25 PM; waiting for his yes",
     "said_v3": "Sumant, Tue 1 Dec 2026 6:42 PM: 'all the [quotes] come in the end, right? Nothing in between. First, the inquiry ... from about Krishna to Arjuna, about mind is restless ... Delete that one, but keep the chariot one.' Done: inquiry 1 to 6, quotes 7 to 11 (Patanjali, the Buddha, Krishnamurti, Ramana, Katha), Samkhya 12 and 13, Try this 14.",
     "answered_48s": "He asked if the 48 s clip goes out as a standalone video: no, it was only a preview of the three moving slides; the post is one carousel.",
-    "part": "1 of 2",
+    "part": "1 of 3",
     "said_v4": "Sumant, 1 Dec 6:51 PM: 'maybe the mind pictures, because they are like 12 or 14 posts, we can split into two different so that people don't have to scroll all the way. It can also become a sequential form of two different'. Split: Part 1 asks (7 slides, moving 1 and 3), Part 2 answers (inquiry-what-is-the-mind, 9 slides, moving 1 and 7)."
    },
-   "inquiry-what-is-the-mind": {
-    "question": "So what is the mind? (Part 2 of 2)",
+   "inquiry-how-the-mind-works": {
     "look": "day",
-    "slides": 9,
-    "script": "tools/post_mind_song.py (SLIDES2, CAPTION2)",
-    "drawings": "tools/look_mind.py: listen (new moving cover: the record plays, the song reaches the seer's light and turns gold), layers (slide 7, the clip made at place 13, seed 194)",
-    "commit": "c8b240446711ae2125dae41459d7599476027563",
     "channel": "Instagram only",
-    "slot": "Thu 3 Dec 6:30 PM",
-    "buffer": "python3 tools/buffer_assets.py inquiry-what-is-the-mind c8b2404 --videos 1,7. Instagram held 9 of 10 on 1 Dec evening: Part 1 takes the 10th; Part 2 waits until the Wed 10 AM Sutra goes out. Only after his yes.",
-    "status": "shown 1 Dec about 7:25 PM; waiting for his yes"
+    "script": "tools/post_mind_song.py",
+    "question": "How does the mind work? (Part 2 of 3)",
+    "slides": 9,
+    "slot": "Thu 3 Dec 6:30 PM (a slot frees when the Wed 10 AM Sutra goes out)",
+    "said": "Sumant, 1 Dec 7:11 PM: more quote options for part 2; on the options: quotes that explain the functioning and nature of the mind, not 'it is good to control the mind'. He picked fourteen and chose three parts.",
+    "cover": "tools/look_mind.py layers, moving (the song passes through the layers)",
+    "quotes": "Yoga Sutras 1.2, 1.11, 2.6, 2.7-2.8; Vivekananda the lake; Gita 2.14, 3.27, 2.62-63; Krishnamurti thinker and observer (our words); Ramana bundle of thoughts (our words); Dhammapada 35",
+    "buffer": "Instagram only, videos 1. Only after his yes."
+   },
+   "inquiry-who-is-listening": {
+    "look": "day",
+    "channel": "Instagram only",
+    "script": "tools/post_mind_song.py",
+    "question": "Who is listening? (Part 3 of 3)",
+    "slides": 7,
+    "slot": "Sat 5 Dec 6:30 PM (a slot frees when the Thu 9 AM Wisdom goes out)",
+    "cover": "tools/look_mind.py listen, moving (the record plays, the song reaches the seer's light)",
+    "quotes": "Gita 3.42 and Katha 1.3.10 (the ladder); Katha 1.3.3-4 (the chariot); Kena 1.2 and 1.5; Ramana to whom (our words); Samkhya witness rows",
+    "buffer": "Instagram only, videos 1. Only after his yes."
    }
-  }
+  },
+  "status": "Three parts made 1 Dec about 7:45 PM; waiting for his yes to schedule all three"
  },
  "reminders": {
   "illusion_video": "Sumant, 1 Dec 5:53 PM: 'remind me again later or tomorrow morning about this illusion video that's left. We'll start working on it again.' Set for Wed 2 Dec 9 AM Toronto (trig_01Tj1Ly9vKGWLNBMEzvG4ytL). His 1:47 PM note on it: 'explain how each ingredients is making final one. like why illusion leads to software? understanding has to [be clearer], elaborate clear every step.'"

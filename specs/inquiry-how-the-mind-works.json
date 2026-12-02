@@ -1,0 +1,160 @@
+{
+ "id": "inquiry-how-the-mind-works",
+ "look": "day",
+ "kicker": "Self-inquiry · The mind",
+ "border": "arcs",
+ "foot": "word",
+ "slides": [
+  {
+   "type": "cover",
+   "art": {
+    "kind": "mind",
+    "name": "layers",
+    "size": 720
+   },
+   "motion": "mind",
+   "secs": 16,
+   "title": "How does\nthe mind work?",
+   "titlesize": 84,
+   "subtitle": "The teachers answer · Part 2 of 3",
+   "subsize": 38
+  },
+  {
+   "type": "stack",
+   "label": "Patanjali, Yoga Sutras",
+   "title": "What the mind does",
+   "titlesize": 72,
+   "linesize": 36,
+   "cardgap": 24,
+   "items": [
+    [
+     "1.2",
+     "“Yoga is restraining the mind-stuff (Chitta) from taking various forms (Vrittis).”"
+    ],
+    [
+     "1.11",
+     "“Memory is holding to mind-images of things perceived, without modifying them.”"
+    ],
+    [
+     "2.6",
+     "“Egoism is the identification of the seer with the instrument of seeing.”"
+    ],
+    [
+     "2.7 and 2.8",
+     "“Attachment is that which dwells on pleasure.” “Aversion is that which dwells on pain.”"
+    ]
+   ],
+   "note": "1.2, 2.6, 2.7, 2.8 tr. Swami Vivekananda, 1896 · 1.11 tr. Charles Johnston, 1912"
+  },
+  {
+   "type": "quote",
+   "label": "Swami Vivekananda",
+   "quotesize": 46,
+   "quote": "The bottom of a lake we cannot see, because its surface is covered with ripples. It is only possible for us to catch a glimpse of the bottom, when the ripples have subsided, and the water is calm. … The bottom of the lake is our own true Self; the lake is the Chitta and the waves the Vrittis.",
+   "source": "Raja Yoga, 1896 · on Yoga Sutra 1.2",
+   "body": [
+    "Chitta: the mind-stuff. Vrittis: its waves, the thoughts."
+   ],
+   "bodysize": 34
+  },
+  {
+   "type": "stack",
+   "label": "Krishna, in the Gita",
+   "title": "The senses, and the doer",
+   "titlesize": 72,
+   "linesize": 37,
+   "cardgap": 24,
+   "items": [
+    [
+     "2.14",
+     "“Notions of heat and cold, of pain and pleasure, are born, O son of Kunti, only of the contact of the senses with their objects. They have a beginning and an end. They are impermanent in their nature.”"
+    ],
+    [
+     "3.27",
+     "“The gunas of Prakriti perform all action. With the understanding deluded by egoism, man thinks, ‘I am the doer.’”"
+    ]
+   ],
+   "body": [
+    "Prakriti: nature. Gunas: its three qualities, clarity, activity and heaviness."
+   ],
+   "bodysize": 32,
+   "note": "Bhagavad Gita · translated by Swami Swarupananda, 1909"
+  },
+  {
+   "type": "quote",
+   "label": "Krishna, in the Gita",
+   "quotesize": 50,
+   "quote": "Thinking of objects, attachment to them is formed in a man. From attachment longing, and from longing anger grows. From anger comes delusion, and from delusion loss of memory. From loss of memory comes the ruin of discrimination, and from the ruin of discrimination he perishes.",
+   "source": "Bhagavad Gita 2.62 and 2.63 · translated by Swami Swarupananda, 1909",
+   "body": [
+    "Object → attachment → longing → anger → delusion → loss of memory → ruin of discrimination."
+   ],
+   "bodysize": 32
+  },
+  {
+   "type": "stack",
+   "label": "J. Krishnamurti · his teaching in our words",
+   "title": "The thinker\nand the observer",
+   "titlesize": 72,
+   "linesize": 40,
+   "cardgap": 24,
+   "items": [
+    [
+     "The thinker",
+     "Thought makes the thinker. Then the thinker says: these thoughts are mine."
+    ],
+    [
+     "The observer",
+     "The one who watches the anger is made of the same thought as the anger."
+    ]
+   ],
+   "note": "The First and Last Freedom, 1954 · Freedom from the Known, 1969"
+  },
+  {
+   "type": "quote",
+   "teaching": true,
+   "label": "Ramana Maharshi",
+   "quotesize": 74,
+   "quote": "The mind is nothing but thoughts.\nAnd the first of them\nis the thought “I”.",
+   "source": "His teaching in our words · Who Am I?",
+   "body": [
+    "“I want this.” “I don’t like that.” Each one begins with I."
+   ],
+   "bodysize": 38
+  },
+  {
+   "type": "quote",
+   "label": "The Buddha",
+   "quotesize": 64,
+   "quote": "It is good to tame the mind, which is difficult to hold in and flighty, rushing wherever it listeth; a tamed mind brings happiness.",
+   "source": "Dhammapada, verse 35 · translated by F. Max Müller, 1881",
+   "body": [
+    "“Listeth” is old English for “likes”: the mind runs wherever it likes."
+   ],
+   "bodysize": 36
+  },
+  {
+   "type": "rows",
+   "label": "Try this",
+   "title": "Watch the chain",
+   "titlesize": 84,
+   "items": [
+    [
+     "1",
+     "Notice a thought about something you want"
+    ],
+    [
+     "2",
+     "Watch it grow: liking, then longing"
+    ],
+    [
+     "3",
+     "See the first link, and let it pass"
+    ]
+   ],
+   "closing": "Which link of the chain caught you this week? Tell us in the comments",
+   "closingsize": 38,
+   "note": "Part 3 next: who is listening? · sutram.ca/newsletter"
+  }
+ ]
+}

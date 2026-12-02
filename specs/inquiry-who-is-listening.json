@@ -1,0 +1,139 @@
+{
+ "id": "inquiry-who-is-listening",
+ "look": "day",
+ "kicker": "Self-inquiry · The mind",
+ "border": "arcs",
+ "foot": "word",
+ "slides": [
+  {
+   "type": "cover",
+   "art": {
+    "kind": "mind",
+    "name": "listen",
+    "size": 860
+   },
+   "motion": "mind",
+   "secs": 16,
+   "title": "Who is\nlistening?",
+   "titlesize": 104,
+   "subtitle": "Behind the mind · Part 3 of 3",
+   "subsize": 40
+  },
+  {
+   "type": "stack",
+   "label": "One ladder, two books",
+   "title": "Beyond the mind",
+   "titlesize": 76,
+   "linesize": 38,
+   "cardgap": 24,
+   "items": [
+    [
+     "Gita 3.42",
+     "“The senses are said to be superior [to the body]; the mind is superior to the senses; the intellect is superior to the mind; and that which is superior to the intellect is he [the atman].”"
+    ],
+    [
+     "Katha 1.3.10",
+     "“Beyond the senses are the objects, beyond the objects is the mind, beyond the mind is the intellect, beyond the intellect is the great Atman.”"
+    ]
+   ],
+   "note": "Gita tr. Swami Swarupananda, 1909 · Katha tr. Swami Paramananda, 1919"
+  },
+  {
+   "type": "quote",
+   "label": "The Katha Upanishad",
+   "quotesize": 54,
+   "quote": "Know the Atman (Self) as the lord of the chariot, and the body as the chariot. Know also the intellect to be the driver and mind the reins. The senses are called the horses; the sense objects are the roads…",
+   "source": "Katha Upanishad 1.3.3 and 1.3.4 · translated by Swami Paramananda, 1919",
+   "body": [
+    "The mind is the reins. The one who holds them is someone else."
+   ],
+   "bodysize": 36
+  },
+  {
+   "type": "stack",
+   "label": "The Kena Upanishad",
+   "title": "The mind of the mind",
+   "titlesize": 76,
+   "linesize": 38,
+   "cardgap": 24,
+   "items": [
+    [
+     "1.2",
+     "“It is the ear of the ear, the mind of the mind, the speech of the speech, the life of the life, the eye of the eye.”"
+    ],
+    [
+     "1.5",
+     "“That which cannot be thought by mind, but by which, they say, mind is able to think: know that alone to be the Brahman, not this which people worship here.”"
+    ]
+   ],
+   "body": [
+    "Brahman: the one reality behind everything."
+   ],
+   "bodysize": 32,
+   "note": "Kena Upanishad, part 1 · translated by Swami Paramananda, 1919"
+  },
+  {
+   "type": "quote",
+   "teaching": true,
+   "label": "Ramana Maharshi",
+   "quotesize": 74,
+   "quote": "When a thought comes, ask:\nto whom did it come?\nTo me. Then ask: who am I?",
+   "source": "His teaching in our words · Who Am I?",
+   "body": [
+    "The same question as the song: who is listening?"
+   ],
+   "bodysize": 38
+  },
+  {
+   "type": "rows",
+   "label": "And you?",
+   "title": "You are the witness",
+   "titlesize": 84,
+   "keyw": 236,
+   "items": [
+    [
+     "Mahat",
+     "universal intelligence. It knows."
+    ],
+    [
+     "Ahamkara",
+     "the I. It says “I” and “mine”."
+    ],
+    [
+     "Manas",
+     "the mind. It keeps and replays."
+    ],
+    [
+     "Purusha",
+     "the seer, pure consciousness.\nIt only watches."
+    ]
+   ],
+   "closing": "The song plays in the mind. The one watching it is you.",
+   "closingsize": 42,
+   "note": "Samkhya Karika of Ishvarakrishna · verses 19, 23, 24, 27, 33"
+  },
+  {
+   "type": "rows",
+   "label": "Try this",
+   "title": "Watch a thought",
+   "titlesize": 84,
+   "items": [
+    [
+     "1",
+     "Sit still for one minute"
+    ],
+    [
+     "2",
+     "When a thought comes, watch it the way you watched the song"
+    ],
+    [
+     "3",
+     "Then ask: who is watching?"
+    ]
+   ],
+   "closing": "What did you notice? Tell us in the comments",
+   "closingsize": 38,
+   "note": "Weekly newsletter · sutram.ca/newsletter"
+  }
+ ]
+}
