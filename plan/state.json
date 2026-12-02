@@ -2124,5 +2124,14 @@
    "The look (procedural three.js shapes rendered in software) read as mediocre to him twice: the first build as low quality, the second as mediocre."
   ],
   "files": "3d/chariot2.js, tools/reel/chariot_reel.py (resumable: build <frame>); 1,600 frames of the second build were in /tmp/reel/chariot-inner-world/frames"
+ },
+ "bots": {
+  "partner_hunt": {
+   "what": "Weekly partner hunt (Sumant, 1 Dec 2026: \"Just implement partner hunter bot\"). Finds creators, teachers, yoga teachers and brands from public pages; never contacts anyone; every number with source and date.",
+   "task": "Sutram partner hunt (scheduled task trig_013g65uDV45PevS4EM6cDfYA), Mondays 4:42 PM Toronto, fresh session, auto approvals, push notification",
+   "page": "Private artifact \"Partner Hunt\" (link kept in the scheduled task, not in this public repo); data in its db: candidates, runs, marks (his Pitch/Later/Skip), feedback",
+   "first_run": "2026-12-01, done in the chat: 8 finds (3 creators, 2 teachers, 2 yoga, 1 brand)",
+   "rules": "one bot, one job; every number needs a source; bots pitch, Sumant writes; no bot ever posts; if a week is not useful, rewrite its prompt"
+  }
  }
 }
