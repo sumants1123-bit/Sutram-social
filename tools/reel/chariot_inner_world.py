@@ -15,21 +15,29 @@ Sankhya video was made. The chariot video that was pending ... Make it as per th
 So this one is drawn flat, in the Samkhya Reel's look (tools/reel/samkhya_map_of_reality.py): cream, one idea a scene,
 large words held long. The picture is cut paper: flat shapes with a cream edge between them. Each piece wears the colour
 its layer had in that Reel: body tan, senses green, mind blue, the I terracotta, intellect lavender, the seer gold. The
-pieces come one at a time, gross to subtle (Samkhya's order read backwards), then the picture is put together from the
-ground up, the light last.
+pieces come one at a time, then the picture is put together from the ground up, the light last.
 
-Twelve scenes, 90 seconds. Sources, opened before use (the 1 Dec list in plan/state.json chariot.sources):
+Version 2, Sun 6 Dec 2026 1:04 PM, from his notes on the first cut ("excellent job. Everything is perfect. Couple of
+changes though"): the cover says what the picture is, the psychological structure of a human being; the mind and the
+intellect are told apart (the mind gathers, feels and asks, the intellect knows, weighs and decides); the I now comes
+after the intellect, and the scene shows how it comes to own the chariot (it puts I and my on what the others do); the
+Self scene says what it is, how it guides (by its light, through the intellect) and whom (the I that stops and asks);
+the closing line is his: "Understand your psychological pattern."
+
+Twelve scenes, 97 seconds. Sources, opened before use (the 1 Dec list in plan/state.json chariot.sources):
 - Katha Upanishad 1.3.3-4 (the Self the lord of the chariot, the body the chariot, the intellect the driver, the mind
   the reins, the senses the horses, their objects the roads), 1.3.5-6 (unruly and good horses), 1.3.10-11 (the ladder);
   Paramananda 1919.
-- Bhagavad Gita 1.24 (Krishna drives the chariot between the armies), 3.27 ("I am the doer"), 13.22 (the looker-on),
-  18.61 (the Lord dwells in the hearts); Swarupananda 1909.
-- Samkhya Karika 22 to 27 for the names manas, ahamkara and buddhi (as in the Samkhya Reel).
+- Bhagavad Gita 1.21 ("Place my chariot"), 1.24 (Krishna drives the chariot between the armies), 2.7 (Arjuna asks to
+  be taught), 3.27 ("I am the doer"), 10.10 to 11 (He gives the yoga of understanding; the lamp of wisdom in the heart),
+  13.22 (the looker-on), 18.61 (the Lord dwells in the hearts); Swarupananda 1909.
+- Samkhya Karika 22 to 27 for the names manas, ahamkara and buddhi (as in the Samkhya Reel): 22 the I comes from the
+  intellect, 23 the intellect is what determines, 24 the I, 27 the mind.
 - Brihat Jataka 2.1 (the Sun the soul, the Moon the mind). The intellect as Mercury and Jupiter and the body as the
   rising sign are Sutram's teaching map (The Thread plan, 26 Oct) and are labelled so.
 The Katha has the intellect drive and the Self ride. The Mahabharata seats Krishna in the driver's place. This picture
 joins the two, as Sumant picked: the witness sits in front and his hands on the reins are the intellect. The caption
-says so. Five horses, one for each sense; the epic gives Arjuna four. No chart of any person and no engine value.
+says so. Five horses, one for each sense; paintings of the scene usually show four. No chart of any person and no engine value.
 
     python3 tools/reel/chariot_inner_world.py stills 3 9 16 ...   look at every still at full size first
     python3 tools/reel/chariot_inner_world.py build              scenes, concat, drone, mux into posts/<ID>/
@@ -150,16 +158,16 @@ def wrap(s, f, maxw):
 
 
 def block(c, s, x, y, f, hexc, a, lh, maxw=TW, align='left'):
-    ls = wrap(s, f, maxw)
+    ls = list(s) if isinstance(s, (list, tuple)) else wrap(s, f, maxw)      # a list is already broken into lines
     for i, ln in enumerate(ls):
         text(c, ln, x, y + i * lh, f, hexc, a, align)
     return y + (len(ls) - 1) * lh
 
 
 # ---------------- scene timing: one idea a scene, words held long ----------------
-S = [(0, 6), (6, 13), (13, 20), (20, 27), (27, 34), (34, 41), (41, 48), (48, 55.5), (55.5, 66.5), (66.5, 75.5), (75.5, 83.5), (83.5, 90)]
-TOTAL = 90.0
-SOLO = {2: 'car', 3: 'horses', 4: 'reins', 5: 'arjuna', 6: 'grip', 7: 'self'}
+S = [(0, 5), (5, 11.5), (11.5, 17.5), (17.5, 23.5), (23.5, 31.5), (31.5, 42), (42, 52.5), (52.5, 65), (65, 75), (75, 84), (84, 91.5), (91.5, 97)]
+TOTAL = 97.0
+SOLO = {2: 'car', 3: 'horses', 4: 'reins', 5: 'grip', 6: 'arjuna', 7: 'self'}
 NAMES = {'car': ('Body', 'sharira'), 'horses': ('Senses', 'indriya'), 'reins': ('Mind', 'manas'),
          'arjuna': ('The I', 'ahamkara'), 'grip': ('Intellect', 'buddhi'), 'self': ('The Self', 'Atman')}
 
@@ -668,8 +676,8 @@ def eye(c, cx, cy):
     c.drawPath(e, paint(BGH))
 
 
-def arjuna(c, t, ghost=False, at=ARJ, solo=False):
-    """Arjuna with his bow: the I"""
+def arjuna(c, t, ghost=False, at=ARJ, solo=False, ask=False):
+    """Arjuna with his bow: the I. ask: the bow is put down and his hands are joined."""
     mid, dark, pale = tone(L_I['mid'], ghost), tone(L_I['dark'], ghost), tone(L_I['pale'], ghost)
     cloth = mixhex(mid, pale, 0.48)
     gold, brass = tone(GOLD, ghost), tone(BRASS, ghost)
@@ -704,8 +712,10 @@ def arjuna(c, t, ghost=False, at=ARJ, solo=False):
         pf.setStrokeCap(skia.Paint.kButt_Cap)
         c.drawPath(sp, pb)
         c.drawPath(sp, pf)
-    # the arm at his side
-    Cut().cap((-37, -222), (-49, -180), 11, 9).cap((-49, -180), (-35, -148), 9, 7.5).circle(-35, -148, 8.5).draw(c, mixhex(mid, dark, 0.4))
+    if ask:                                            # the far arm, raised to meet the near one
+        Cut().cap((27, -224), (50, -191), 10.5, 8.5).cap((50, -191), (67, -217), 8.5, 6.5).draw(c, mixhex(mid, dark, 0.4))
+    else:                                              # the arm at his side
+        Cut().cap((-37, -222), (-49, -180), 11, 9).cap((-49, -180), (-35, -148), 9, 7.5).circle(-35, -148, 8.5).draw(c, mixhex(mid, dark, 0.4))
     # hair to the shoulders
     hx, hy = 3, -270
     hr = skia.Path()
@@ -771,18 +781,23 @@ def arjuna(c, t, ghost=False, at=ARJ, solo=False):
     cr.quadTo(hx + 1, hy - 50, hx + 15, hy - 42)
     c.drawPath(cr, paint(BGH, 0.85, True, 2))
     c.drawCircle(hx + 1, hy - 33, 2.8, paint(BGH, 0.9))
-    # the bow, and the arm that holds it
-    bw = skia.Path()
-    bw.moveTo(80, -336)
-    bw.quadTo(72, -318, 94, -294)
-    bw.cubicTo(122, -264, 104, -228, 88, -205)
-    bw.cubicTo(104, -182, 122, -146, 94, -116)
-    bw.quadTo(72, -92, 80, -74)
-    c.drawPath(bw, paint(BGH, 1, True, 13))
-    c.drawLine(80, -336, 80, -74, paint(ink, 0.55, True, 1.6))
-    c.drawPath(bw, paint(brass, 1, True, 6))
-    Cut().cap((37, -222), (58, -190), 11, 9).cap((58, -190), (86, -205), 9, 7.5).circle(86, -205, 8.8).draw(c, mid)
-    c.drawLine(40, -204, 55, -214, paint(BGH, 0.9, True, 2.4))
+    if ask:                                            # both hands joined before the chest
+        Cut().cap((36, -222), (47, -185), 11, 9).cap((47, -185), (63, -212), 9, 7).draw(c, mid)
+        Cut().cap((63, -209), (71, -239), 7.5, 3.4).draw(c, mid, 3.0)
+        c.drawLine(64.5, -213, 70, -235, paint(BGH, 0.7, True, 1.6))
+        c.drawLine(40, -205, 52, -199, paint(BGH, 0.9, True, 2.4))
+    else:                                              # the bow, and the arm that holds it
+        bw = skia.Path()
+        bw.moveTo(80, -336)
+        bw.quadTo(72, -318, 94, -294)
+        bw.cubicTo(122, -264, 104, -228, 88, -205)
+        bw.cubicTo(104, -182, 122, -146, 94, -116)
+        bw.quadTo(72, -92, 80, -74)
+        c.drawPath(bw, paint(BGH, 1, True, 13))
+        c.drawLine(80, -336, 80, -74, paint(ink, 0.55, True, 1.6))
+        c.drawPath(bw, paint(brass, 1, True, 6))
+        Cut().cap((37, -222), (58, -190), 11, 9).cap((58, -190), (86, -205), 9, 7.5).circle(86, -205, 8.8).draw(c, mid)
+        c.drawLine(40, -204, 55, -214, paint(BGH, 0.9, True, 2.4))
     c.restore()
 
 
@@ -914,10 +929,10 @@ def heart(at=KRI, s=FS):
 
 
 # ---------------- the whole picture ----------------
-PARTS = ['road', 'car', 'horses', 'reins', 'arjuna', 'krishna', 'light']
+PARTS = ['road', 'car', 'horses', 'reins', 'krishna', 'arjuna', 'light']        # the order they are taught in
 APART = {'road': (0, 52), 'car': (-40, 22), 'horses': (72, 26), 'reins': (34, -78), 'arjuna': (-38, -128), 'krishna': (22, -122), 'light': (22, -122)}
 FROM = {'road': (0, 0), 'car': (-110, 0), 'horses': (130, 0), 'reins': (0, -46), 'arjuna': (0, -80), 'krishna': (0, -80), 'light': (0, 0)}
-T_IN = {p: S[8][0] + 0.5 + 0.75 * i for i, p in enumerate(PARTS)}     # one piece every three quarters of a second
+T_IN = {p: S[8][0] + 0.5 + 0.65 * i for i, p in enumerate(PARTS)}     # one piece about every two thirds of a second
 
 
 def whole_state(t):
@@ -1060,7 +1075,7 @@ def draw_whole(c, t):
     dist, ph = travelled(t)
     s9, tl, tk = S[9][0], T_IN['light'], T_IN['krishna']
     # on the cover the chariot sits smaller and lower under the title, then eases into place
-    u = ramp(t, 5.2, 6.8) if t < S[2][0] else 1.0
+    u = ramp(t, S[0][1] - 0.8, S[0][1] + 0.8) if t < S[2][0] else 1.0
     c.save()
     c.translate(540, 1084 + lerp(110, 0, u))
     c.scale(lerp(0.86, 1.0, u), lerp(0.86, 1.0, u))
@@ -1078,7 +1093,7 @@ def draw_whole(c, t):
     # in your chart
     s10, e10 = S[10]
     for k, (name, sub, pos, to, dc) in enumerate(CHART):
-        a = ramp(t, s10 + 0.9 + 0.9 * k, s10 + 1.7 + 0.9 * k) * (1 - ramp(t, e10 - 0.9, e10 - 0.3))
+        a = ramp(t, s10 + 0.8 + 0.8 * k, s10 + 1.6 + 0.8 * k) * (1 - ramp(t, e10 - 0.9, e10 - 0.3))
         label(c, name, sub, pos[0], pos[1], a, to, dc)
 
 
@@ -1175,8 +1190,20 @@ def sense_ring(c, k, a):
     text(c, SENSES[k], ex + 38, ey + 13, font('in400', 38), SLATE, a)
 
 
+def asking(c, t, a, settled=0.0):
+    """the mind's question, on either side of the reins; when the hand closes, one answer stays"""
+    if a <= 0.003:
+        return
+    f = font('fr500i', 58)
+    w = 0.5 + 0.5 * math.sin(2.6 * t)
+    x = 486 - f.measureText('this?') / 2
+    text(c, 'this?', x, 792, f, L_MIND['dark'], a * lerp(0.2 + 0.8 * w, 1.0, settled) * (1 - settled))
+    text(c, 'this.', x, 792, f, L_INT['dark'], a * settled)
+    text(c, 'that?', 486, 1136, f, L_MIND['dark'], a * (0.2 + 0.8 * (1 - w)) * (1 - settled), 'center')
+
+
 def solo_reins(c, t, s0):
-    """five reins into one hand: the mind gathers what the senses bring"""
+    """five reins into one hand: the mind gathers what the senses bring, and keeps asking"""
     for k in range(5):
         p = rein_path(k, t)
         c.drawPath(p, paint(L_MIND['mid'], 1, True, 6))
@@ -1188,31 +1215,119 @@ def solo_reins(c, t, s0):
             c.drawCircle(pos.x(), pos.y(), 9, paint(GOLD, clamp(1.2 - abs(u - 0.5) * 2.0)))
         sense_ring(c, k, ramp(t, s0 + 1.2 + 0.25 * k, s0 + 1.9 + 0.25 * k))
     fist(c, RH[0], RH[1], 1.04, dashed=True)           # the hand is only an outline here: it belongs to the next scene
+    asking(c, t, ramp(t, s0 + 3.4, s0 + 4.2))
 
 
 def solo_grip(c, t, s0):
-    """the same reins, and now the hand that holds them: the intellect"""
-    sq = ramp(t, s0 + 2.0, s0 + 3.0)
-    out = ramp(t, s0 + 3.4, s0 + 4.0)
+    """the same reins, and now the hand that holds them: the intellect weighs, then closes on one answer"""
+    sq = ramp(t, s0 + 4.4, s0 + 5.4)
+    out = ramp(t, s0 + 5.8, s0 + 6.4)
     for k in range(5):
         p = rein_path(k, t, sq)
         c.drawPath(p, paint(L_MIND['mid'], 1, True, 6))
         if out > 0:                                    # once it holds, its choice travels out along every rein
             pm = skia.PathMeasure(p, False)
-            u = 1.0 - ((t - s0 - 3.4) * 0.42 + 0.06 * k) % 1.0
+            u = 1.0 - ((t - s0 - 5.8) * 0.42 + 0.06 * k) % 1.0
             pos = pm.getPosTan(pm.getLength() * u)[0]
             pa = out * clamp(1.4 - abs(u - 0.5) * 2.4)
             c.drawCircle(pos.x(), pos.y(), 14, paint(BGH, pa))
             c.drawCircle(pos.x(), pos.y(), 10, paint(L_INT['mid'], pa))
         sense_ring(c, k, 0.55)
     fist(c, RH[0], RH[1], 1.04 + 0.06 * sq, sq)
-    rg = bump(t, s0 + 2.2, 0.5, 0.3, 1.2)
+    rg = bump(t, s0 + 4.6, 0.5, 0.3, 1.2)
     if rg > 0.01:
-        c.drawCircle(RH[0], RH[1], 118 + 46 * ramp(t, s0 + 2.2, s0 + 4.2), paint(L_INT['mid'], 0.6 * rg, True, 3))
+        c.drawCircle(RH[0], RH[1], 118 + 46 * ramp(t, s0 + 4.6, s0 + 6.6), paint(L_INT['mid'], 0.6 * rg, True, 3))
+    asking(c, t, 1.0, sq)
 
 
-KS = 1.8                                               # Krishna's size when he sits alone
-KAT = (492, 1108)
+# ---- the I, and what it puts its name on
+CLAIMS = [  # what the I says, whose work it was, that layer's colours
+    ('I decided.', 'the intellect', L_INT),
+    ('I want.', 'the mind', L_MIND),
+    ('I see.', 'the senses', L_SENSE),
+    ('My body.', 'the chariot', L_BODY),
+]
+IAT, IS = (286, 1200), 1.42                            # where Arjuna stands when he is shown alone, and his size
+CX, CY, CDY = 612, 742, 112                            # the column of what he claims
+
+
+def claim_time(k, s0):
+    """the first claim comes with the first words; the other three with the second"""
+    return s0 + 2.4 if k == 0 else s0 + 5.4 + 0.7 * (k - 1)
+
+
+def claim_lines(c, t, s0):
+    """a dotted line from the I to each thing it calls its own"""
+    hx, hy = IAT[0] + IS * FS * 18, IAT[1] - IS * FS * 232
+    for k in range(4):
+        d0 = claim_time(k, s0)
+        u = ramp(t, d0 - 0.55, d0 + 0.05)
+        if u > 0.003:
+            c.drawLine(hx, hy, lerp(hx, CX - 10, u), lerp(hy, CY + CDY * k, u), paint(L_I['mid'], 0.6, True, 2.6, [2, 10]))
+
+
+def claims(c, t, s0, a):
+    for k, (say, whose, L) in enumerate(CLAIMS):
+        d0 = claim_time(k, s0)
+        u = ramp(t, d0, d0 + 0.5)
+        if u <= 0.003:
+            continue
+        y = CY + CDY * k
+        c.drawCircle(CX + 12, y, 20, paint(BGH, a * u))
+        c.drawCircle(CX + 12, y, 15.5, paint(L['mid'], a * u))
+        text(c, say, CX + 50, y + 17 + 9 * (1 - u), font('fr500i', 54), TERRA_DK, a * u)
+        text(c, whose, CX + 52, y + 55 + 9 * (1 - u), font('in400', 30), L['dark'], a * u)
+
+
+# ---- the Self
+KS, KAT = 1.8, (492, 1108)                             # Krishna when he sits alone
+KS2, KAT2 = 1.42, (704, 1104)                          # and when he makes room for the one who asks
+AAT = (428, 1184)                                      # Arjuna stands behind him, as he does in the chariot
+
+
+def self_pose(t, s0):
+    pb = ramp(t, s0 + 8.2, s0 + 9.4)
+    return pb, lerp(KS, KS2, pb), (lerp(KAT[0], KAT2[0], pb), lerp(KAT[1], KAT2[1], pb))
+
+
+def ksolo(p, ks, at):
+    """a point on Krishna when he is drawn at size ks with his seat at at"""
+    x, y = kpt(p, (0, 0), FS)
+    return (at[0] + ks * x, at[1] + ks * y)
+
+
+def beads(c, pts, t0, t, a, period=1.5, n=2, r=8.0, hexc=GOLD, trail=0.0):
+    """small lights travelling along a line of points, over a dotted trail if asked"""
+    if a <= 0.003 or t < t0:
+        return
+    p = skia.Path()
+    p.moveTo(*pts[0])
+    for q in pts[1:]:
+        p.lineTo(*q)
+    if trail > 0:
+        c.drawPath(p, paint(hexc, trail * a, True, 2.6, [2, 10]))
+    pm = skia.PathMeasure(p, False)
+    L = pm.getLength()
+    for j in range(n):
+        v = (t - t0) / period - j / n
+        if v < 0:
+            continue
+        u = v % 1.0
+        pos = pm.getPosTan(L * u)[0]
+        ba = a * clamp(1.7 - abs(u - 0.5) * 3.4)
+        c.drawCircle(pos.x(), pos.y(), r + 3.5, paint(BGH, ba))
+        c.drawCircle(pos.x(), pos.y(), r, paint(hexc, ba))
+        c.drawCircle(pos.x(), pos.y(), r * 0.46, paint('#FFF8E2', ba))
+
+
+def arc(p0, p1, lift, n=18):
+    mx, my = (p0[0] + p1[0]) / 2, min(p0[1], p1[1]) - lift
+    out = []
+    for k in range(n + 1):
+        u = k / n
+        v = 1 - u
+        out.append((v * v * p0[0] + 2 * v * u * mx + u * u * p1[0], v * v * p0[1] + 2 * v * u * my + u * u * p1[1]))
+    return out
 
 
 def draw_solo(c, t):
@@ -1223,14 +1338,15 @@ def draw_solo(c, t):
         a = ramp(t, s0 + 0.2, s0 + 1.1) * (1 - ramp(t, s1 - 0.6, s1))
         z = lerp(0.965, 1.0, ramp(t, s0 + 0.2, s0 + 1.6))
         if part == 'self':                             # slow rays behind him
-            hx, hy = kpt((2, -66), (0, 0), FS)
-            hx, hy = KAT[0] + KS * hx, KAT[1] + KS * hy
+            pb, ks, kat = self_pose(t, s0)
+            kr = ks / KS
+            hx, hy = ksolo((2, -66), ks, kat)
             ra = a * ramp(t, s0 + 1.8, s0 + 3.2)
             c.save()
             c.clipRect(skia.Rect.MakeLTRB(0, 590, W, 1190))
             for j in range(12):
                 ang = math.radians(30 * j + 6 * t)
-                c.drawLine(hx + 150 * math.cos(ang), hy + 150 * math.sin(ang), hx + 300 * math.cos(ang), hy + 300 * math.sin(ang),
+                c.drawLine(hx + 150 * kr * math.cos(ang), hy + 150 * kr * math.sin(ang), hx + 300 * kr * math.cos(ang), hy + 300 * kr * math.sin(ang),
                            paint(GOLD, 0.34 * ra, True, 3))
             c.restore()
 
@@ -1260,37 +1376,53 @@ def draw_solo(c, t):
                 c.restore()
             elif part == 'reins':
                 solo_reins(c, t, s0)
-            elif part == 'arjuna':
-                c.save()
-                c.translate(510, 1200)
-                c.scale(1.52, 1.52)
-                arjuna(c, t, at=(0, 0), solo=True)
-                c.restore()
             elif part == 'grip':
                 solo_grip(c, t, s0)
-            elif part == 'self':
-                x0, y0 = kpt((79, -85), (0, 0), FS)
-                x0, y0 = KAT[0] + KS * x0, KAT[1] + KS * y0
-                for k in range(5):                     # the reins leave his hands and fade: this scene is about him
-                    x1, y1 = x0 + 250, y0 + 34 + (k - 2) * 15
-                    pp = paint(L_MIND['mid'], 1, True, 5)
-                    pp.setShader(skia.GradientShader.MakeLinear([(x0 + 40, y0), (x1, y1)], [col(L_MIND['mid'], 0.9), col(L_MIND['mid'], 0.0)]))
-                    c.drawLine(x0, y0, x1, y1, pp)
+            elif part == 'arjuna':
+                claim_lines(c, t, s0)
                 c.save()
-                c.translate(*KAT)
-                c.scale(KS, KS)
+                c.translate(*IAT)
+                c.scale(IS, IS)
+                arjuna(c, t, at=(0, 0), solo=True)
+                c.restore()
+            elif part == 'self':
+                x0, y0 = ksolo((79, -85), ks, kat)
+                for k in range(5):                     # the reins leave his hands and fade: this scene is about him
+                    x1, y1 = x0 + 250 * kr, y0 + (34 + (k - 2) * 15) * kr
+                    pp = paint(L_MIND['mid'], 1, True, 5)
+                    pp.setShader(skia.GradientShader.MakeLinear([(x0 + 40 * kr, y0), (x1, y1)], [col(L_MIND['mid'], 0.9), col(L_MIND['mid'], 0.0)]))
+                    c.drawLine(x0, y0, x1, y1, pp)
+                if pb > 0.003:                         # the I with joined hands: the one who asks
+
+                    def asker():
+                        c.save()
+                        c.translate(*AAT)
+                        c.scale(KS2, KS2)
+                        arjuna(c, t, at=(0, 0), solo=True, ask=True)
+                        c.restore()
+
+                    with_alpha(c, ramp(t, s0 + 8.8, s0 + 9.8), asker)
+                c.save()
+                c.translate(*kat)
+                c.scale(ks, ks)
                 krishna(c, t, at=(0, 0), solo=True)
-                hands(c, t, at=(0, 0))
+                hands(c, t, at=(0, 0), ring=bump(t, s0 + 5.4, 0.5, 2.0, 0.7))
                 c.restore()
             c.restore()
 
         with_alpha(c, a, stage)
         if part == 'arjuna':
-            for k, (wd, x, y) in enumerate((('me', 800, 760), ('mine', 842, 900), ('I did it', 800, 1040))):
-                d0 = s0 + 2.0 + 0.9 * k
-                text(c, wd, x, y - 14 * ramp(t, d0, d0 + 2.5), font('fr500i', 56), TERRA_DK, a * ramp(t, d0, d0 + 0.8), 'center')
+            claims(c, t, s0, a)
         if part == 'self':
-            light(c, hx, hy, 24, a, t, 1.0 + 0.9 * ramp(t, s0 + 1.6, s0 + 3.6))
+            light(c, hx, hy, 24 * kr, a, t, 1.0 + 0.9 * ramp(t, s0 + 1.6, s0 + 3.6))
+            # its light runs down the arm into the hands: this is how it guides the intellect
+            ga = a * ramp(t, s0 + 4.6, s0 + 5.2) * (1 - ramp(t, s0 + 7.9, s0 + 8.5))
+            beads(c, [ksolo(q, ks, kat) for q in ((2, -66), (30, -95), (55, -64), (78, -84))], s0 + 4.6, t, ga, 1.5, 2, 7.5 * kr)
+            # and it reaches the one who asks
+            gb = a * ramp(t, s0 + 9.7, s0 + 10.3)
+            ax, ay = AAT[0] + 2, AAT[1] - KS2 * FS * 198
+            beads(c, arc((hx, hy), (ax, ay), 64), s0 + 9.7, t, gb, 2.2, 4, 7.0, trail=0.55)
+            light(c, ax, ay, 8, gb * ramp(t, s0 + 10.6, s0 + 11.6), t, 0.75)
         name, skt = NAMES[part]
         tag(c, name, skt, 540, 1268, a * ramp(t, s0 + 1.3, s0 + 2.0))
         minimap(c, t, part, a * ramp(t, s0 + 0.6, s0 + 1.4))
@@ -1298,17 +1430,18 @@ def draw_solo(c, t):
 
 # ---------------- the words ----------------
 def scene_text(c, t):
+    acc = font('fr500i', 46)
     # 1 cover
     i = 0
-    text(c, 'Know yourself · the mind in one picture', MX, 300 + slide(t, i, 0.0), font('in500', 32), TERRA, sa(t, i, 0.0))
+    text(c, "Know yourself · Arjuna's chariot", MX, 300 + slide(t, i, 0.0), font('in500', 32), TERRA, sa(t, i, 0.0))
     for k, ln in enumerate(['Who is', 'driving you?']):
         text(c, ln, MX, 430 + k * 108 + slide(t, i, 0.25), font('fr600', 100), NAVY, sa(t, i, 0.25))
-    text(c, "Arjuna's chariot, taken apart", MX, 660 + slide(t, i, 0.6), font('fr400i', 54), SLATE, sa(t, i, 0.6))
+    block(c, ['The psychological structure', 'of a human being, in one picture'], MX, 652 + slide(t, i, 0.6), font('fr400i', 50), SLATE, sa(t, i, 0.6), 62)
     # 2 the picture
     i = 1
     yh = head(c, t, i, 'One picture of you')
     body(c, t, i, 'Arjuna rides. Krishna drives. The Katha Upanishad reads a chariot as a person.', yh + 100, 0.4)
-    text(c, 'Take it apart, one piece at a time.', MX, yh + 232 + slide(t, i, 3.6), font('fr500i', 46), TERRA_DK, sa(t, i, 3.6))
+    text(c, 'Take it apart, one piece at a time.', MX, yh + 232 + slide(t, i, 3.2), acc, TERRA_DK, sa(t, i, 3.2))
     source(c, t, i, 'Katha Upanishad 1.3.3 to 4 · Bhagavad Gita 1.24')
     # 3 body
     i = 2
@@ -1320,27 +1453,41 @@ def scene_text(c, t):
     yh = head(c, t, i, 'The horses are the senses')
     body(c, t, i, 'Five of them. They pull toward the road, the world of things.', yh + 100, 0.4)
     source(c, t, i, 'Katha Upanishad 1.3.4')
-    # 5 mind
+    # 5 mind: it gathers, feels and asks
     i = 4
     yh = head(c, t, i, 'The reins are the mind')
-    body(c, t, i, 'Manas gathers what the five senses bring into one hand.', yh + 100, 0.4)
+    body(c, t, i, 'Manas gathers what the five senses bring, and feels every pull.', yh + 100, 0.4)
+    text(c, 'It keeps asking: this or that?', MX, yh + 232 + slide(t, i, 3.4), acc, TERRA_DK, sa(t, i, 3.4))
     source(c, t, i, 'Katha Upanishad 1.3.3 · Samkhya Karika 27')
-    # 6 the I
+    # 6 intellect: it knows, weighs and decides
     i = 5
-    yh = head(c, t, i, 'Arjuna is the I')
-    body(c, t, i, 'Ahamkara, the I-maker. It says: I am the doer.', yh + 100, 0.4)
-    source(c, t, i, 'Bhagavad Gita 3.27 · Samkhya Karika 24')
-    # 7 intellect
-    i = 6
+    s0 = S[i][0]
     yh = head(c, t, i, 'The grip is the intellect')
-    body(c, t, i, 'Buddhi knows and decides. It holds the mind and picks the way.', yh + 100, 0.4)
-    source(c, t, i, 'Katha Upanishad 1.3.3 · Samkhya Karika 23')
-    # 8 the Self
+    body(c, t, i, ['Buddhi knows what is what.', 'It weighs, and it decides.'], yh + 100, 0.4, out=s0 + 4.6)
+    for k, (w0, w1, hexc) in enumerate((('mind', ' asks: this or that?', L_MIND), ('intellect', ' answers: this.', L_INT))):
+        d = 4.5 + 0.9 * k                              # the two names wear their layers' colours
+        x, y, al = MX, yh + 100 + 60 * k + slide(t, i, d), sa(t, i, d)
+        for s_, f_, h_ in (('The ', font('in400', 44), SLATE), (w0, font('in500', 44), mixhex(hexc['mid'], NAVY, 0.22)), (w1, font('in400', 44), SLATE)):
+            text(c, s_, x, y, f_, h_, al)
+            x += f_.measureText(s_)
+    text(c, 'A steady grip makes a steady mind.', MX, yh + 232 + slide(t, i, 7.6), acc, TERRA_DK, sa(t, i, 7.6))
+    source(c, t, i, 'Katha Upanishad 1.3.3 and 1.3.6 · Samkhya Karika 23')
+    # 7 the I: it comes in behind the intellect and puts its name on the work
+    i = 6
+    s0 = S[i][0]
+    yh = head(c, t, i, 'Arjuna is the I')
+    body(c, t, i, ['Ahamkara, the I-maker.', 'The intellect decides. The I claims it.'], yh + 100, 0.4, out=s0 + 4.9)
+    body(c, t, i, ['It pulls nothing and steers nothing.', 'It puts I and my on all of it.'], yh + 100, 4.8)
+    text(c, 'So the chariot becomes my chariot.', MX, yh + 232 + slide(t, i, 7.8), acc, TERRA_DK, sa(t, i, 7.8))
+    source(c, t, i, 'Bhagavad Gita 1.21 and 3.27 · Samkhya Karika 22 and 24')
+    # 8 the Self: what it is, how it guides, and whom
     i = 7
+    s0 = S[i][0]
     yh = head(c, t, i, 'Krishna is the Self')
-    yb = body(c, t, i, 'He sees and guides. He never fights.', yh + 100, 0.4)
-    text(c, 'Samkhya calls it the seer.', MX, yb + 72 + slide(t, i, 3.4), font('fr500i', 46), TERRA_DK, sa(t, i, 3.4))
-    source(c, t, i, 'Bhagavad Gita 13.22 and 18.61')
+    body(c, t, i, ['The seer, seated in every heart.', 'It watches all of it, and never fights.'], yh + 100, 0.4, out=s0 + 4.5)
+    body(c, t, i, ['It guides by its light.', 'In that light the intellect sees the way.'], yh + 100, 4.4, out=s0 + 8.6)
+    body(c, t, i, 'And when the I stops and asks, it answers.', yh + 100, 8.5)
+    source(c, t, i, 'Bhagavad Gita 13.22 · 18.61 · 10.10 to 11 · 2.7')
     # 9 together
     i = 8
     yh = head(c, t, i, 'Now put it together')
@@ -1352,30 +1499,33 @@ def scene_text(c, t):
     body(c, t, i, 'Loose reins: the horses run where they like.', yh + 100, 0.4, out=s0 + 4.2)
     a2 = ramp(t, s0 + 4.4, s0 + 5.2) * (1 - ramp(t, s1 - 0.6, s1))
     block(c, 'Held reins: they go where the seer points.', MX, yh + 100, font('in400', 44), SLATE, a2, 60)
-    text(c, 'The seer never left the chariot.', MX, yh + 232, font('fr500i', 46), TERRA_DK, ramp(t, s0 + 5.8, s0 + 6.6) * (1 - ramp(t, s1 - 0.6, s1)))
+    text(c, 'The seer never left the chariot.', MX, yh + 232, acc, TERRA_DK, ramp(t, s0 + 5.8, s0 + 6.6) * (1 - ramp(t, s1 - 0.6, s1)))
     source(c, t, i, 'Katha Upanishad 1.3.5 to 6')
     # 11 in your chart
     i = 10
     yh = head(c, t, i, 'In your chart')
     body(c, t, i, 'Four of these have a place there.', yh + 100, 0.4)
-    source(c, t, i, "Brihat Jataka 2.1 · Sutram's teaching map", 4.5, right=True)
+    source(c, t, i, "Brihat Jataka 2.1 · Sutram's teaching map", 4.0, right=True)
     # 12 end
     i = 11
     a = sa(t, i, 0.5)
     if a > 0:
         dy = slide(t, i, 0.5)
-        for k, ln in enumerate(['Who held your reins', 'today?']):
-            text(c, ln, W / 2, 830 + k * 84 + dy, font('fr500i', 66), NAVY, a, 'center')
+        for k, ln in enumerate(['Understand your', 'psychological pattern.']):
+            text(c, ln, W / 2, 884 + k * 84 + dy, font('fr500i', 66), NAVY, a, 'center')
     a = sa(t, i, 1.4)
     if a > 0:
         dy = slide(t, i, 1.4)
-        text(c, 'Sutram', W / 2, 1160 + dy, font('fr600', 128), NAVY, a, 'center')
-        text(c, 'sutram.ca', W / 2, 1240 + dy, font('in500', 46), ORANGE_DK, a, 'center')
-        text(c, 'Know yourself · Know your time', W / 2, 1308 + dy, font('in400', 36), SLATE, a, 'center')
+        text(c, 'Sutram', W / 2, 1196 + dy, font('fr600', 128), NAVY, a, 'center')
+        text(c, 'sutram.ca', W / 2, 1276 + dy, font('in500', 46), ORANGE_DK, a, 'center')
+        text(c, 'Know yourself · Know your time', W / 2, 1344 + dy, font('in400', 36), SLATE, a, 'center')
+
+
+LEGEND = [('Body', L_BODY), ('Senses', L_SENSE), ('Mind', L_MIND), ('Intellect', L_INT), ('The I', L_I), ('The Self', L_SELF)]
 
 
 def draw_end(c, t):
-    """the closing card keeps the whole picture, small, above the question"""
+    """the closing card keeps the whole picture, small, with the six names in their colours under it"""
     s0 = S[11][0]
     a = ramp(t, s0 + 0.3, s0 + 1.2)
     if a <= 0.003:
@@ -1384,13 +1534,22 @@ def draw_end(c, t):
 
     def fn():
         c.save()
-        c.translate(540, 520)
+        c.translate(540, 500)
         c.scale(0.52, 0.52)
         c.translate(-540, -1105)
         whole(c, t, st, gait=0.3, dist=96 * 0.3 * (t - s0), ph=5.6 * t)
         c.restore()
 
     with_alpha(c, a, fn)
+    f = font('in500', 29)
+    dot, gap = 27, 26
+    ws = [dot + f.measureText(n) for n, _ in LEGEND]
+    x = (W - sum(ws) - gap * (len(ws) - 1)) / 2
+    la = a * ramp(t, s0 + 0.7, s0 + 1.5)
+    for (n, L), w in zip(LEGEND, ws):
+        c.drawCircle(x + 9, 735, 9, paint(L['mid'], la))
+        text(c, n, x + dot, 745, f, SLATE, la)
+        x += w + gap
 
 
 SURF = skia.Surface(W, H)

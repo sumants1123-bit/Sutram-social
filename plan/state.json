@@ -2112,7 +2112,7 @@
  },
  "chariot": {
   "said": "Sumant, Tue 1 Dec 2026 6:42 PM: 'create a just one post animation of chariot, break it down like how you would make a 3D and put it together, and tell which one is self, which one is Atman, which one is mind, which one is intellect, and which one is observer, and which one is ego. So that in one picture, through famous Mahabharata, one picture, it becomes whole psychological structure inside becomes clear. And that will become a post in itself.'",
-  "status": "MADE AGAIN on Sun 6 Dec 2026 at his ask (11:18 AM: 'The chariot video that was pending ... Make it as per the latest instructions in the latest model'), drawn flat in the Samkhya Reel's look. Sent to him that afternoon. NOT scheduled: it goes out only with his yes.",
+  "status": "VERSION 2 made on Sun 6 Dec 2026 from his 1:04 PM notes on the first cut ('excellent job. Everything is perfect. Couple of changes though'). Sent to him that afternoon. NOT scheduled: it goes out only with his yes.",
   "answer": "Krishna = the Atman, the observer who guides; his grip on the reins = the intellect; Arjuna = the I (ego); chariot body, horses senses, reins mind, road objects (picked 1 Dec about 6:58 PM).",
   "build": "3d/chariot.src.js (three.js r160 from tools/node_modules/three, file://, headless Chromium with --use-angle=swiftshader --enable-unsafe-swiftshader); window.__state(S) and window.__labels(L)",
   "sources": "Katha Upanishad 1.3.3-4, 5-6, 9, 10-11 (Paramananda 1919, gutenberg 3283); Gita 1.24-25 Hrishikesha drives, 2.7, 2.9, 3.27 I am the doer, 13.22 the Looker-on, 18.61 dwells in the hearts (Swarupananda 1909; sacred-texts mirror and gitatalks.ocoy.org PDF); Hrishikesha = lord of the senses (wisdomlib, Shabda-Sagara)",
@@ -2131,6 +2131,24 @@
    "look": "Cut paper on cream: flat shapes with a cream edge between them, each piece in the colour its layer had in the Samkhya Reel (body tan, senses green, mind blue, the I terracotta, intellect lavender, the seer gold). Drawn with skia in Python; no 3D.",
    "kept_from_1dec": "The order he liked (apart, then together from the ground up, the light last); words large at the top and held 7 s or more; one piece shown alone at a time.",
    "old_files": "3d/chariot2.js and tools/reel/chariot_reel.py (the 3D builds he stopped) are left as they were and are not used.",
+   "to_schedule": "After his yes: Instagram Reel with shouldShareToFeed true and thumbnailOffset 3000; X with the -x.mp4 and the X draft; add the post to the site feed like plan/week49t.json did for the Samkhya Reel."
+  },
+  "v4": {
+   "said_6dec_104pm": "Intellect: more on its properties and how it works versus the mind, 'so that there's a clear difference between intellect and mind'. The I: 'at what stage it comes in the picture ... maybe once the intellect decides this is the way, then the I layer comes in'; 'How does ego or I gets the ownership?'. The Self: 'what's really the role here of the self, properties of self, how it guides, to whom it guides'. End: 'who hold your reins, that line I don't like it ... Understand your psychological pattern.' Beginning: say it is the 'psychological structure of the human'. 'everything else is beautiful, simple.'",
+   "changed": [
+    "Cover: kicker 'Know yourself · Arjuna's chariot'; under the title 'The psychological structure of a human being, in one picture'.",
+    "Order of the pieces is now body, senses, mind, intellect, the I, the Self (the I comes after the intellect, as he asked; Samkhya Karika 22 has the I come from the intellect).",
+    "Mind: 'Manas gathers what the five senses bring, and feels every pull.' then 'It keeps asking: this or that?'; the two words flicker beside the reins.",
+    "Intellect (10.5 s): 'Buddhi knows what is what. It weighs, and it decides.' then 'The mind asks: this or that? The intellect answers: this.' then 'A steady grip makes a steady mind.' The hand closes as the answer comes; one word stays.",
+    "The I (10.5 s): 'Ahamkara, the I-maker. The intellect decides. The I claims it.' then 'It pulls nothing and steers nothing. It puts I and my on all of it.' then 'So the chariot becomes my chariot.' Four claims appear beside Arjuna, each with whose work it was: I decided (the intellect), I want (the mind), I see (the senses), My body (the chariot).",
+    "The Self (12.5 s): 'The seer, seated in every heart. It watches all of it, and never fights.' then 'It guides by its light. In that light the intellect sees the way.' (a light runs from the heart down the arm into the hands) then 'And when the I stops and asks, it answers.' (Arjuna with joined hands; the light reaches him).",
+    "Closing card: the picture, the six names in their colours, 'Understand your psychological pattern.', Sutram.",
+    "Caption and X text rewritten to match; the comment question is now 'Which one runs most of your day: the horses, the reins, the I or the grip?'."
+   ],
+   "kept": "Everything else as in the first cut: the look, the cover question 'Who is driving you?', the picture taken apart and put together with the light last, loose and held reins ('Who holds the reins?'), in your chart.",
+   "sources_added": "Bhagavad Gita 1.21 ('Place my chariot'), 2.7 (Arjuna asks to be taught), 10.10 to 11 (He gives the yoga of understanding; the lamp of wisdom in the heart), Swarupananda; Katha Upanishad 1.3.6; Samkhya Karika 22 and 23. All opened before use.",
+   "files": "posts/chariot-inner-world/chariot-inner-world-1.mp4 (1080 x 1920, 97 s, 30 fps, tanpura drone), -x.mp4 (720 x 1280), -1.jpg (cover, frame at 3 s); captions/chariot-inner-world.txt; x-drafts/chariot-inner-world-x.txt. The first cut (90 s) is in git at commit 155800c.",
+   "length_note": "97 s. Instagram recommends Reels up to 3 minutes to new audiences (its Help Center, as quoted by creatorflow.so on 30 Oct 2026); X allows 140 s on a free account.",
    "to_schedule": "After his yes: Instagram Reel with shouldShareToFeed true and thumbnailOffset 3000; X with the -x.mp4 and the X draft; add the post to the site feed like plan/week49t.json did for the Samkhya Reel."
   }
  },
