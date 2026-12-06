@@ -1,0 +1,27 @@
+{
+ "said": "Sumant, Sun 6 Dec 2026 1:47 PM Toronto, after watching version 2 of the chariot Reel: 'Yes post it'. The offer he answered: Mon 7 Dec, 6:30 PM Instagram and 8 PM X.",
+ "posts": [
+  {
+   "id": "chariot-inner-world",
+   "look": "day",
+   "kind": "reel",
+   "ig": "2026-12-07T18:30:00-05:00",
+   "x": "2026-12-07T20:00:00-05:00",
+   "family": "thread",
+   "video": "posts/chariot-inner-world/chariot-inner-world-1.mp4",
+   "x_video": "posts/chariot-inner-world/chariot-inner-world-x.mp4",
+   "tool": "tools/reel/chariot_inner_world.py",
+   "site": {
+    "slug": "who-is-driving-you-arjunas-chariot",
+    "title": "Who is driving you? Arjuna's chariot as the psychological structure of a human being",
+    "ask": "What do my Moon and rising sign say about me?",
+    "family": "thread"
+   },
+   "buffer": {
+    "ig": "6b15ae98d2f760b733963794",
+    "x": "6b15ae9a584d9bf481ebe3c2"
+   },
+   "assets": "9a03a1c12a436012d41fa26272dd59e55a4c8c98"
+  }
+ ]
+}
