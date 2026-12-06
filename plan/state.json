@@ -2112,7 +2112,7 @@
  },
  "chariot": {
   "said": "Sumant, Tue 1 Dec 2026 6:42 PM: 'create a just one post animation of chariot, break it down like how you would make a 3D and put it together, and tell which one is self, which one is Atman, which one is mind, which one is intellect, and which one is observer, and which one is ego. So that in one picture, through famous Mahabharata, one picture, it becomes whole psychological structure inside becomes clear. And that will become a post in itself.'",
-  "status": "ON HOLD at his word (1 Dec 8:25 PM). He will make it with Fable when his Fable limit resets. Do not work on it unless he asks.",
+  "status": "MADE AGAIN on Sun 6 Dec 2026 at his ask (11:18 AM: 'The chariot video that was pending ... Make it as per the latest instructions in the latest model'), drawn flat in the Samkhya Reel's look. Sent to him that afternoon. NOT scheduled: it goes out only with his yes.",
   "answer": "Krishna = the Atman, the observer who guides; his grip on the reins = the intellect; Arjuna = the I (ego); chariot body, horses senses, reins mind, road objects (picked 1 Dec about 6:58 PM).",
   "build": "3d/chariot.src.js (three.js r160 from tools/node_modules/three, file://, headless Chromium with --use-angle=swiftshader --enable-unsafe-swiftshader); window.__state(S) and window.__labels(L)",
   "sources": "Katha Upanishad 1.3.3-4, 5-6, 9, 10-11 (Paramananda 1919, gutenberg 3283); Gita 1.24-25 Hrishikesha drives, 2.7, 2.9, 3.27 I am the doer, 13.22 the Looker-on, 18.61 dwells in the hearts (Swarupananda 1909; sacred-texts mirror and gitatalks.ocoy.org PDF); Hrishikesha = lord of the senses (wisdomlib, Shabda-Sagara)",
@@ -2123,7 +2123,16 @@
    "Taking it apart should go one piece at a time, each piece shown on its own, before putting it back.",
    "The look (procedural three.js shapes rendered in software) read as mediocre to him twice: the first build as low quality, the second as mediocre."
   ],
-  "files": "3d/chariot2.js, tools/reel/chariot_reel.py (resumable: build <frame>); 1,600 frames of the second build were in /tmp/reel/chariot-inner-world/frames"
+  "files": "3d/chariot2.js, tools/reel/chariot_reel.py (resumable: build <frame>); 1,600 frames of the second build were in /tmp/reel/chariot-inner-world/frames",
+  "status_1dec": "ON HOLD at his word (1 Dec 8:25 PM). He will make it with Fable when his Fable limit resets. Do not work on it unless he asks.",
+  "v3": {
+   "files": "tools/reel/chariot_inner_world.py (sources and the reading in its docstring); posts/chariot-inner-world/chariot-inner-world-1.mp4 (1080 x 1920, 90 s, 30 fps, tanpura drone), -x.mp4 (720 x 1280), -1.jpg (cover, frame at 3 s); captions/chariot-inner-world.txt; x-drafts/chariot-inner-world-x.txt",
+   "shape": "12 scenes: cover 'Who is driving you?'; the whole picture, then taken apart and held; one piece a scene, gross to subtle: the chariot the body, the horses the senses, the reins the mind, Arjuna the I, the grip the intellect, Krishna the Self; put together from the ground up with every piece named, the light last, and held 4 s; loose reins and held reins; in your chart (rising sign body, Moon mind, Mercury and Jupiter intellect, Sun Self); the closing card with the picture and 'Who held your reins today?'",
+   "look": "Cut paper on cream: flat shapes with a cream edge between them, each piece in the colour its layer had in the Samkhya Reel (body tan, senses green, mind blue, the I terracotta, intellect lavender, the seer gold). Drawn with skia in Python; no 3D.",
+   "kept_from_1dec": "The order he liked (apart, then together from the ground up, the light last); words large at the top and held 7 s or more; one piece shown alone at a time.",
+   "old_files": "3d/chariot2.js and tools/reel/chariot_reel.py (the 3D builds he stopped) are left as they were and are not used.",
+   "to_schedule": "After his yes: Instagram Reel with shouldShareToFeed true and thumbnailOffset 3000; X with the -x.mp4 and the X draft; add the post to the site feed like plan/week49t.json did for the Samkhya Reel."
+  }
  },
  "bots": {
   "partner_hunt": {
@@ -2133,5 +2142,12 @@
    "first_run": "2026-12-01, done in the chat: 8 finds (3 creators, 2 teachers, 2 yoga, 1 brand)",
    "rules": "one bot, one job; every number needs a source; bots pitch, Sumant writes; no bot ever posts; if a week is not useful, rewrite its prompt"
   }
+ },
+ "rules_6dec": {
+  "said": "Sumant, Sun 6 Dec 2026 11:18 AM Toronto: 'Sankhya video got really good response, and I think connecting Sankhya and philosophy and yoga with astrology in the content really works a lot. So take out the quotes from Swami Vivekananda, etc. Just keep around mind, self-knowledge, who am I, and also focus more on Sankhya, and then explain yoga through visuals and all of that. So make sure that, like how Sankhya video was made. The chariot video that was pending, that was the very first one. Make it as per the latest instructions in the latest model.'",
+  "means": "No new quote cards: the Wisdom series of 30 Nov (plan/state.json wisdom, tools/wisdom.py) stops. The self-knowledge posts become pictures that explain, made the way the Samkhya Reel was (tools/reel/samkhya_map_of_reality.py; tools/reel/chariot_inner_world.py for pictures of people and things): the mind, self-knowledge, who am I; more Samkhya; yoga explained in pictures; each tied to the chart where a book supports it, and labelled Sutram's reading where it is ours.",
+  "quote_cards_still_scheduled": "In Buffer on 6 Dec, untouched until he says: Thu 10 Dec 9 AM Krishnamurti on fear (IG 6b0e30d49c075e0c0e30a4b7, X 6b0e30d780dc8b4d7f3ce03c); Sat 12 Dec Iyengar on the body (IG 6b0e30dccc53e2ea4f3d8d2d, X 6b0e30df96b3c445a8b2535b); Thu 17 Dec Sivananda's six steps (IG 6b0e30e59c075e0c0e30aa76, X 6b0e30e89c075e0c0e30abfe); Sat 19 Dec Kabir on the breath (IG 6b0e30ed80dc8b4d7f3ce6a9, X 6b0e30ef7378ab8d190d9f74). He was asked on 6 Dec whether to take them out of the queue (moved to drafts, nothing deleted).",
+  "queue_6dec": "Besides those four, Buffer held only the week ahead of Sun 6 Dec (Saturn turns forward). The three Chart signs posts of 7, 9 and 11 Dec are on hold since 1 Dec and are not scheduled. No scheduled task for a weekly batch exists on his account on 6 Dec (checked).",
+  "ideas_not_yet_picked": "Claude's suggestions for the next pictures, none chosen by him: Yoga's lake of the mind (chitta and its waves, Yoga Sutras 1.2 to 4); the three gunas as three strands; the five sheaths (Taittiriya Upanishad 2); the four states of waking, dream, deep sleep and the fourth (Mandukya Upanishad); the eight limbs as a ladder (Yoga Sutras 2.29). Open each book before use."
  }
 }
