@@ -2200,7 +2200,7 @@
   "checked": "Engine (Swiss Ephemeris, Lahiri) plus the IAU star borders (astropy): on Jan 24 Jupiter enters Vedic Cancer but sits among Leo's stars; among Cancer's stars Mar 17 to May 10 2027 (Western Leo). Mars: Western Virgo, Vedic Leo, among Leo's stars to 21 Feb; 4.0 deg above Regulus on Sat 20 Feb. Regulus: Western Virgo since 2012, Vedic Leo. Sun late March: Western Aries, Vedic Pisces, among Pisces' stars; Vedic Aries Wed 14 Apr 5:58 AM. Zodiacs agreed 285 AD. Moon 2.28 days a sign.",
   "his_pick": "9:51 AM: 'Mars now, Jupiter in spring'. Also fixed and told: no 'just your eyes' for the Sun, about 1,700 years (not 2,000), New Year's Eve Dec 31, Moon about every 2 1/4 days, graha glossed once.",
   "files": "tools/reel/two_wheels_one_sky.py, tools/reel/two_wheels_sky.json; posts/two-wheels-one-sky/ (-1.mp4 1080x1920 106 s, -x.mp4 720x1280, -1.jpg); captions/two-wheels-one-sky.txt; x-drafts/two-wheels-one-sky-x.txt",
-  "status": "Built 7 Dec ~10:10 AM, sent for review. Not scheduled. After his yes: Instagram Reel, shouldShareToFeed, thumbnailOffset 3000; X with -x.mp4 an hour later."
+  "status": "Built 7 Dec ~10:10 AM. 10:37 AM he found the graphics mediocre and asked for it shorter, without the repeated check-it-yourself lines, rethought, with NASA saying where each graha is. Replaced by where_is_mars."
  },
  "sunday_letter_film": {
   "said": "Sumant, Mon 7 Dec 2026 9:53 AM: 'After this mke video. To promote newsletter again'.",
@@ -2208,5 +2208,12 @@
   "end_card": "sutram.ca/newsletter leads the end card (the film's point); the caption keeps asksutram.com first, then the newsletter.",
   "files": "tools/reel/sunday_letter.py; posts/sunday-letter/ (-1.mp4 1080x1920 56 s, -x.mp4, -1.jpg); captions/sunday-letter.txt; x-drafts/sunday-letter-x.txt",
   "status": "Built 7 Dec ~10:20 AM, sent for review. Not scheduled."
+ },
+ "where_is_mars": {
+  "said": "Sumant, Mon 7 Dec 2026 10:37 AM: 'Graphics of videos are quite mediocre weatern one. Reduce the length. U do need to keep mentioning about checking all planets yourself. Retuink yourself, make a nice video. Add nasa angle and tell where nasa say a planet is. Thats even more accurate'. Read as: don't keep repeating 'check it yourself' for each graha.",
+  "nasa": "NASA JPL Horizons could not be reached from here (network and browser), so the positions come from NASA JPL's DE421 ephemeris (Skyfield, bundled with skyfield-data), with the IAU borders; it agrees with Sutram's engine to 0.1 arcsecond. Mars: Leo 1 Nov 2026 to 3 Jul 2027. Jupiter: Cancer 17 Mar to 9 May 2027 (Leo on 24 Jan). Sun: Pisces 13 Mar to 18 Apr 2027.",
+  "look": "Night palette; a sky wheel seen from inside: the real zodiac stars (12 constellations, every star checked against the IAU borders), the IAU borders dotted, two engraved rings (Vedic terracotta, fixed to the stars; Western steel blue, fixed to the seasons), lit grahas, a 'NASA JPL' tag; the slip of the seasons rewound to 285 AD and replayed; the whole wheel with the Moon for the rule. No NASA logo.",
+  "files": "tools/reel/where_is_mars.py, tools/reel/sky_wheel.json; posts/where-is-mars/ (-1.mp4 1080x1920 57 s, -x.mp4, -1.jpg); captions/where-is-mars.txt; x-drafts/where-is-mars-x.txt",
+  "status": "Built 7 Dec ~11 AM, sent for review. Not scheduled."
  }
 }
