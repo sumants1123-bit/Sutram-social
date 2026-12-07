@@ -31,12 +31,62 @@ FIX = {
 
 GRAHAS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu']
 
-# How each post is dressed: id, look, kicker (from the file's own words), the cover's drawing, the small mark on short slides
-DESIGN = {
-    2: dict(id='muse-saturn-forward', look='day', kicker='Saturn · Dec 10', art=[{'kind': 'saturn', 'r': 118}], mark=[{'kind': 'saturn', 'r': 30}]),
-    3: dict(id='muse-graha-1-sun', look='day', kicker='The 9 Grahas in Plain Words', art=[{'kind': 'sun', 'r': 84, 'rings': True}], mark=[{'kind': 'sun', 'r': 30, 'rings': True}], cta_from_caption=True),
-    33: dict(id='muse-sky-jupiter-backward', look='night', kicker='Big Sky Day · Dec 12', art=[{'kind': 'jupiter', 'r': 120}], mark=[{'kind': 'jupiter', 'r': 34}]),
-}
+# How each post is dressed: id, look, kicker (from the file's own words), the cover's drawing, the small mark on short slides,
+# and the chart on the 'Check your own chart' slide. Cream for the series, the dark twin for big sky days and the two sky extras.
+G_KIND = {'Sun': 'sun', 'Moon': 'moon', 'Mars': 'mars', 'Mercury': 'mercury', 'Jupiter': 'jupiter', 'Venus': 'venus', 'Saturn': 'saturn', 'Rahu': 'rahu', 'Ketu': 'ketu'}
+BIG_R = {'sun': 84, 'moon': 128, 'mars': 92, 'mercury': 84, 'jupiter': 110, 'venus': 92, 'saturn': 100, 'rahu': 96, 'ketu': 96}
+SMALL_R = {'sun': 32, 'moon': 42, 'mars': 32, 'mercury': 30, 'jupiter': 34, 'venus': 32, 'saturn': 30, 'rahu': 32, 'ketu': 32}
+ORDINAL = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th', '11th', '12th']
+SIGN_RULER = {'Aries': 'Mars', 'Taurus': 'Venus', 'Gemini': 'Mercury', 'Cancer': 'Moon', 'Leo': 'Sun'}
+
+
+def orb(kind, r):
+    return {'kind': kind, 'r': r, **({'rings': True} if kind == 'sun' and r > 40 else {'rings': False} if kind == 'sun' else {})}
+
+
+def design(n, p):
+    """the look of post n, from its section and header in Muse's file"""
+    if n == 2:
+        return dict(id='muse-saturn-forward', look='day', kicker='Saturn · Dec 10', art=[orb('saturn', 118)], mark=[orb('saturn', 30)])
+    sec, head = p['section'], p['header']; moon_chart = {'orb': orb('moon', 26), 'house': 1, 'lit': 1}
+    if sec.startswith('The 9 Grahas'):
+        g = next(x for x in G_KIND if f': {x} in' in head or f'The {x} in' in head); k = G_KIND[g]; i = list(G_KIND).index(g) + 1
+        return dict(id=f'muse-graha-{i}-{k}', look='day', kicker='The 9 Grahas in Plain Words', art=[orb(k, BIG_R[k])], mark=[orb(k, SMALL_R[k])],
+                    cta_from_caption=True, chart={'orb': orb(k, 22 if k != 'saturn' else 18), 'house': 1, 'lit': 1})
+    if sec.startswith('The 12 Houses'):
+        h = int(re.search(r'The (\d+)(st|nd|rd|th) house', head).group(1))
+        return dict(id=f'muse-house-{h}', look='day', kicker='The 12 Houses in Plain Words', art_chart=h, mark_chart=h, cta_from_caption=True, chart={'lit': h})
+    if sec.startswith('The 5 Signs'):
+        m = re.search(r': (\w+) in plain words', head)
+        if m and m.group(1) in SIGN_RULER:
+            sign = m.group(1); k = G_KIND[SIGN_RULER[sign]]
+            return dict(id=f'muse-sign-{sign.lower()}', look='day', kicker='The 5 Signs in Plain Words', art=[orb(k, BIG_R[k])], mark=[orb(k, SMALL_R[k])],
+                        cta_from_caption=True, chart=moon_chart)
+        if 'Sade Sati' in head:
+            return dict(id='muse-extra-sade-sati', look='day', kicker='In Plain Words', art=[orb('saturn', 92), orb('moon', 70)], mark=[orb('saturn', 30)], cta_from_caption=True, chart=moon_chart)
+        if 'Atmakaraka' in head:
+            return dict(id='muse-extra-atmakaraka', look='day', kicker='In Plain Words', art=[orb(G_KIND[g], 30) for g in GRAHAS[:7]], orbgap=14, mark=None, cta_from_caption=True, chart={'lit': 1})
+        if 'Kaal Sarp' in head:
+            return dict(id='muse-extra-kaal-sarp', look='day', kicker='Myth vs Classics', art=[orb('rahu', 84), orb('ketu', 84)], mark=None, cta_from_caption=True, chart={'lit': 1})
+        if 'How to read 2027' in head:
+            return dict(id='muse-extra-read-2027', look='day', kicker='How to Read 2027', art=[orb('saturn', 70), orb('jupiter', 84), orb('moon', 62)], mark=None, cta_from_caption=True, chart=moon_chart)
+    if sec.startswith('Big Sky Days'):
+        if 'Mars Turns Backward' in head:
+            return dict(id='muse-sky-mars-backward', look='night', kicker='Big Sky Day · Jan 10', art=[orb('mars', 110)], mark=[orb('mars', 32)], chart=moon_chart)
+        if 'Jupiter Moves Back Into Cancer' in head:
+            return dict(id='muse-sky-jupiter-cancer', look='night', kicker='Big Sky Day · Jan 24', art=[orb('jupiter', 120)], mark=[orb('jupiter', 34)], chart=moon_chart)
+        if 'Eclipse' in head:
+            return dict(id='muse-sky-eclipse', look='night', kicker='Big Sky Day · Feb 6', art_html='eclipse', mark=None, chart=moon_chart)
+        return dict(id='muse-sky-jupiter-backward', look='night', kicker='Big Sky Day · Dec 12', art=[orb('jupiter', 120)], mark=[orb('jupiter', 34)], chart=moon_chart)
+    if sec.startswith('Deep Extras'):
+        if 'Retrograde' in head:
+            return dict(id='muse-extra-retrograde', look='night', kicker='What Retrograde Really Means', art=[orb('saturn', 70), orb('jupiter', 92), orb('mars', 70)], mark=None, chart={'lit': 1})
+        if 'Ketu' in head:
+            return dict(id='muse-extra-jupiter-ketu', look='night', kicker='Mar 1, 2027', art=[orb('jupiter', 104), orb('ketu', 84)], mark=None, chart=moon_chart)
+        if 'Dasha' in head:
+            return dict(id='muse-extra-dasha', look='day', kicker='How a Dasha Works', art=[orb(G_KIND[g], 24) for g in ('Ketu', 'Venus', 'Sun', 'Moon', 'Mars', 'Rahu', 'Jupiter', 'Saturn', 'Mercury')], orbgap=10, mark=None, chart=moon_chart)
+    raise ValueError(f'no design for post {n}: {head}')
+
 
 EXTRA_CSS = """
 .cv-q{font:600 23px/1.3 Inter;letter-spacing:.24em;text-transform:uppercase;color:%(terra)s;margin-bottom:26px}
@@ -60,7 +110,8 @@ EXTRA_CSS = """
 def esc(t):
     t = H.escape(str(t), quote=False).replace("'", '’')
     t = re.sub(r'\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})(, (\d{4}))?', lambda m: m.group(1) + '&nbsp;' + m.group(2) + (',&nbsp;' + m.group(4) if m.group(3) else ''), t)
-    return re.sub(r'(\d{1,2}:\d{2}) (AM|PM)', r'\1&nbsp;\2', t)   # a date or a time never breaks across lines
+    t = re.sub(r'(\d{1,2}:\d{2}) (AM|PM)', r'\1&nbsp;\2', t)   # a date or a time never breaks across lines
+    return re.sub(r'\b([A-Za-z]+(?:-[A-Za-z]+)+)\b', r'<span style="white-space:nowrap">\1</span>', t)   # nor does a hyphenated word
 
 
 def cap(t):
@@ -92,8 +143,12 @@ def split_label(t):
 MOON_RX = re.compile(r'(Aries|Taurus|Gemini|Cancer|Leo|Virgo|Libra|Scorpio|Sagittarius|Capricorn|Aquarius|Pisces) Moon, (\d+(?:st|nd|rd|th)) house: ')
 
 
+PAIR_RX = re.compile(r'(Sun|Moon|Mars|Mercury|Jupiter|Venus|Saturn|Rahu|Ketu): ([^.]+)\.')
+
+
 def kind_of(t):
     if t.startswith('Check your own chart:'): return 'cta'
+    if len(PAIR_RX.findall(t)) >= 4 and not PAIR_RX.sub('', t).strip(): return 'pairs'
     if len(MOON_RX.findall(t)) >= 2: return 'moons'
     if len(sentences(t)) >= 2 or len(t) > 110: return 'prose'
     return 'statement'
@@ -107,23 +162,71 @@ def fixed(n, t, log):
 
 
 # ------------------------------------------------------------------ slides
+def rule(P, s=1.0, mt=40):
+    """two hairlines and the flame between them (the wisdom cards' rule)"""
+    f = L.flame(0, 0, 30, P["flame"]).replace("<g", "<svg width=\"24\" height=\"30\" viewBox=\"-12 -30 24 30\"><g", 1) + '</svg>'
+    return f'<div class="rule" style="margin-top:{mt * s:.0f}px"><i></i>{f}<i></i></div>'
+
+
+def houses(sz):
+    T, R, B, Lf, C = (sz / 2, 0), (sz, sz / 2), (sz / 2, sz), (0, sz / 2), (sz / 2, sz / 2)
+    TL, TR, BR, BL = (0, 0), (sz, 0), (sz, sz), (0, sz)
+    a, b, c, d = (sz / 4, sz / 4), (3 * sz / 4, sz / 4), (3 * sz / 4, 3 * sz / 4), (sz / 4, 3 * sz / 4)
+    return {1: [T, b, C, a], 2: [TL, T, a], 3: [TL, a, Lf], 4: [Lf, a, C, d], 5: [Lf, d, BL], 6: [BL, d, B], 7: [B, d, C, c],
+            8: [B, c, BR], 9: [BR, c, R], 10: [R, c, C, b], 11: [R, b, TR], 12: [TR, b, T]}
+
+
+def chart_html(P, size, lit=None, orb=None, orb_house=1, s=1.0):
+    """the North Indian chart in fine brass lines; lit: one house warmed; orb: a graha drawn in a house"""
+    day = P['name'] == 'day'; line = P['brass'] if day else 'rgba(217,165,122,.75)'
+    base = 'rgba(255,255,255,.72)' if day else 'rgba(255,240,214,.05)'; warm = '#FFEFCB' if day else 'rgba(217,165,122,.24)'
+    Hs = houses(size); o = [f'<rect x="0" y="0" width="{size:.1f}" height="{size:.1f}" fill="{base}"/>']
+    if lit: o.append(f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in Hs[lit])}" fill="{warm}"/>')
+    o.append(f'<g fill="none" stroke="{line}" stroke-width="2" stroke-linejoin="round"><rect x="0" y="0" width="{size:.1f}" height="{size:.1f}"/>'
+             f'<line x1="0" y1="0" x2="{size:.1f}" y2="{size:.1f}"/><line x1="{size:.1f}" y1="0" x2="0" y2="{size:.1f}"/>'
+             f'<polygon points="{size / 2:.1f},0 {size:.1f},{size / 2:.1f} {size / 2:.1f},{size:.1f} 0,{size / 2:.1f}"/></g>')
+    ob = ''
+    if orb:
+        pts = Hs[orb_house]; cx = sum(x for x, _ in pts) / len(pts); cy = sum(y for _, y in pts) / len(pts)
+        ob = f'<div style="position:absolute;left:{cx:.1f}px;top:{cy:.1f}px;transform:translate(-50%,-50%)">{RL.orb_box(orb, P, s)}</div>'
+    return (f'<div style="position:relative;width:{size:.1f}px;height:{size:.1f}px;margin-bottom:{30 * s:.0f}px">'
+            f'<svg width="{size:.1f}" height="{size:.1f}" style="display:block;overflow:visible">{"".join(o)}</svg>{ob}</div>')
+
+
+def eclipse(P, size):
+    """an annular eclipse: the Moon's dark disc inside the Sun, a ring of fire left round it"""
+    r = size / 2; R = r * .62
+    return (f'<svg width="{size:.0f}" height="{size:.0f}" viewBox="{-r:.1f} {-r:.1f} {size:.1f} {size:.1f}" style="display:block;overflow:visible">'
+            f'<defs><radialGradient id="ecg"><stop offset=".55" stop-color="#FFB45A" stop-opacity=".55"/><stop offset="1" stop-color="#FFB45A" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="ecs" cx="45%" cy="40%"><stop offset="0" stop-color="#FFF4D6"/><stop offset=".6" stop-color="#FFC15A"/><stop offset="1" stop-color="#E8822E"/></radialGradient>'
+            f'<radialGradient id="ecm" cx="40%" cy="35%"><stop offset="0" stop-color="#2A221C"/><stop offset="1" stop-color="#0B0806"/></radialGradient></defs>'
+            f'<circle r="{r:.1f}" fill="url(#ecg)"/><circle r="{R:.1f}" fill="url(#ecs)"/><circle r="{R * .86:.1f}" fill="url(#ecm)"/></svg>')
+
+
 def cover(p, D, P, s):
     o = []
-    if D.get('art'): o.append(f'<div style="margin-bottom:{44 * s:.0f}px">{RL.orbs_row(D["art"], P, s, 30)}</div>')
+    if D.get('art'): o.append(f'<div style="margin-bottom:{44 * s:.0f}px">{RL.orbs_row(D["art"], P, s, D.get("orbgap", 30))}</div>')
+    if D.get('art_chart'): o.append(chart_html(P, 380 * s, D['art_chart'], None, 1, s))
+    if D.get('art_html') == 'eclipse': o.append(f'<div style="margin-bottom:{36 * s:.0f}px">{eclipse(P, 340 * s)}</div>')
     if p.get('question'): o.append(f'<div class="cv-q" style="font-size:{23 * s:.1f}px">{esc(p["question"])}</div>')
     tt = p['title']; size = 112 if len(tt) <= 18 else 100 if len(tt) <= 26 else 88
     o.append(f'<div class="t" style="font-size:{size * s:.1f}px">{esc(tt)}</div>')
-    if p.get('subtitle'): o.append(f'<div class="sub" style="margin-top:{26 * s:.0f}px;font-size:{46 * s:.1f}px;max-width:860px">{esc(p["subtitle"])}</div>')
+    if p.get('subtitle'): o.append(rule(P, s, 30) + f'<div class="sub" style="margin-top:{22 * s:.0f}px;font-size:{46 * s:.1f}px;max-width:860px">{esc(p["subtitle"])}</div>')
     return ''.join(o)
 
 
+def mark_html(D, P, s):
+    if D.get('mark'): return f'<div style="margin-bottom:{30 * s:.0f}px">{RL.orbs_row(D["mark"], P, s, 10)}</div>'
+    if D.get('mark_chart'): return chart_html(P, 120 * s, D['mark_chart'], None, 1, s)
+    return ''
+
+
 def statement(t, D, P, s):
-    lab, rest = split_label(t); o = []
-    if D.get('mark'): o.append(f'<div style="margin-bottom:{30 * s:.0f}px">{RL.orbs_row(D["mark"], P, s, 10)}</div>')
+    lab, rest = split_label(t); o = [mark_html(D, P, s)]
     if lab: o.append(f'<div class="lab" style="font-size:{23 * s:.1f}px;margin-bottom:{24 * s:.0f}px">{esc(lab)}</div>')
-    n = len(rest); size = 112 if n <= 24 else 100 if n <= 40 else 88 if n <= 62 else 78 if n <= 90 else 68
+    n = len(rest); size = 118 if n <= 24 else 106 if n <= 40 else 94 if n <= 62 else 82 if n <= 90 else 72
     o.append(f'<div class="st" style="font-size:{size * s:.1f}px">{gloss(rest)}</div>')
-    o.append(f'<div class="rule"><i></i>{L.flame(0, 0, 30, P["flame"]).replace("<g", "<svg width=\"24\" height=\"30\" viewBox=\"-12 -30 24 30\"><g", 1)}</svg><i></i></div>')
+    o.append(rule(P, s, 40))
     return ''.join(o)
 
 
@@ -135,7 +238,7 @@ def prose(t, D, P, s, label=None):
     more = ss[k:]; closing = None
     if more and words(more[-1]) <= 12 and (len(more) >= 2 or words(more[-1]) <= 9): closing = more.pop()
     o = []
-    if D.get('mark') and not label: o.append(f'<div style="margin-bottom:{26 * s:.0f}px">{RL.orbs_row(D["mark"], P, s, 10)}</div>')
+    if not label: o.append(mark_html(D, P, s))
     if lab: o.append(f'<div class="lab" style="font-size:{23 * s:.1f}px;margin-bottom:{24 * s:.0f}px">{esc(lab)}</div>')
     n = len(lead); size = 80 if n <= 60 else 72 if n <= 100 else 64 if n <= 140 else 58
     o.append(f'<div class="lead" style="font-size:{size * s:.1f}px">{gloss(lead)}</div>')
@@ -145,8 +248,9 @@ def prose(t, D, P, s, label=None):
 
 
 def cta(t, D, P, s):
-    body = t[len('Check your own chart:'):].strip()
-    o = [prose(cap(body), D, P, s, label='Check your own chart')]
+    body = t[len('Check your own chart:'):].strip(); o = []
+    if D.get('chart'): o.append(chart_html(P, 300 * s, D['chart'].get('lit'), D['chart'].get('orb'), D['chart'].get('house', 1), s))
+    o.append(prose(cap(body), D, P, s, label='Check your own chart'))
     if 'sutram.ca' in body: o.append(f'<div class="pill" style="font-size:{44 * s:.1f}px">sutram.ca</div>')
     return ''.join(o)
 
@@ -157,13 +261,24 @@ def moons(t, D, P, s):
         sign, house, line = parts[i], parts[i + 1], parts[i + 2].strip()
         rows += (f'<div class="mrow" style="grid-template-columns:{320 * s:.0f}px 1fr;padding:{24 * s:.0f}px 2px"><div><div class="sg" style="font-size:{41 * s:.1f}px">{esc(sign)} Moon</div>'
                  f'<div class="hs" style="font-size:{18 * s:.1f}px">{esc(house)} house</div></div><div class="ad" style="font-size:{33 * s:.1f}px">{esc(cap(line))}</div></div>')
-    return (f'<div class="lab" style="font-size:{23 * s:.1f}px;margin-bottom:{28 * s:.0f}px;max-width:900px">{esc(head)}</div>'
+    return (f'<div style="margin-bottom:{18 * s:.0f}px">{RL.orbs_row([{"kind": "moon", "r": 30}], P, s, 0)}</div>'
+            f'<div class="lab" style="font-size:{23 * s:.1f}px;margin-bottom:{28 * s:.0f}px;max-width:900px">{esc(head)}</div>'
             f'<div style="width:930px">{rows}</div>')
+
+
+def pairs(t, D, P, s):
+    """'Sun: identity. Moon: feelings. ...': one row a graha, drawn, with its word"""
+    rows = ''
+    for g, w in PAIR_RX.findall(t):
+        rows += (f'<div style="display:grid;grid-template-columns:{120 * s:.0f}px {270 * s:.0f}px 1fr;align-items:center;gap:{20 * s:.0f}px;padding:{12 * s:.0f}px 0;border-top:1.5px solid {P["line"]};text-align:left">'
+                 f'<div style="display:flex;justify-content:center">{RL.orb_box(orb(G_KIND[g], 34), P, s)}</div>'
+                 f'<div class="st" style="font-size:{62 * s:.1f}px">{esc(g)}</div><div class="bd" style="font-size:{46 * s:.1f}px;text-wrap:nowrap">{esc(w)}</div></div>')
+    return f'<div style="width:{860 * s:.0f}px;border-bottom:1.5px solid {P["line"]}">{rows}</div>'
 
 
 def slide_html(kind, t, p, D, P, s):
     if kind == 'cover': return cover(p, D, P, s)
-    return {'statement': statement, 'prose': prose, 'cta': cta, 'moons': moons}[kind](t, D, P, s)
+    return {'statement': statement, 'prose': prose, 'cta': cta, 'moons': moons, 'pairs': pairs}[kind](t, D, P, s)
 
 
 def page(P, kicker, inner, seed, swipe=False):
@@ -177,7 +292,9 @@ def page(P, kicker, inner, seed, swipe=False):
 def plan(n, p, D, log):
     """the slides of one post: (kind, text)"""
     out = [('cover', None)]
-    for t in p['slides']:
+    norm = lambda x: re.sub(r'[^a-z0-9]+', ' ', x.lower()).strip()
+    for k, t in enumerate(p['slides']):
+        if k == 0 and norm(t) == norm(p['title']): continue   # Muse's first slide is the title itself: it is the cover, not a second slide
         t = fixed(n, t, log); out.append((kind_of(t), t))
     if D.get('cta_from_caption') and not any(k == 'cta' for k, _ in out):
         c = [x for x in p['caption'] if x.startswith('Check your own chart:')]
@@ -206,14 +323,15 @@ def film(pg, html, fn, out, pid, i):
 
 
 def render(n, motion=False):
-    posts = json.load(open(POSTS)); p = posts[n]; D = DESIGN[n]; pid = D['id']; P = L.PAL[D['look']]
+    posts = json.load(open(POSTS)); p = posts[n]; D = design(n, p); pid = D['id']; P = L.PAL[D['look']]
     log = []; sl = plan(n, p, D, log); cap_txt = caption(n, p, log)
     out = os.path.join(REPO, 'posts', pid); os.makedirs(out, exist_ok=True); outs = []
     with sync_playwright() as pw:
         b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 1080, 'height': 1350}, device_scale_factor=2)
         for i, (kind, t) in enumerate(sl, 1):
             for s in (1, .96, .92, .88, .84, .8):
-                html = page(P, D['kicker'], slide_html(kind, t, p, D, P, s), i * 13 + n, swipe=(i == 1))
+                kick = '' if i == 1 and D['kicker'].lower() in p['title'].lower() else D['kicker']   # the cover does not say its title twice
+                html = page(P, kick, slide_html(kind, t, p, D, P, s), i * 13 + n, swipe=(i == 1))
                 fn = os.path.join(out, f'_s{i}.html'); open(fn, 'w').write(html); pg.goto('file://' + fn); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(200)
                 ov = pg.evaluate("()=>{const b=document.querySelector('.body');return b.scrollHeight-b.clientHeight}")
                 if ov <= 0: break
