@@ -1,25 +1,27 @@
-"""Sutram Reel: "Where is Mars, really?" Western and Vedic zodiacs held up against NASA's own planet data.
+"""Sutram Reel: "Where is Mars, really?" The Western and Vedic zodiacs held up against the night sky.
 
 Sumant, Mon 7 Dec 2026 10:37 AM, on the first cut (Two Wheels, One Sky): "Graphics of videos are quite mediocre western
 one. Reduce the length. U do[n't] need to keep mentioning about checking all planets yourself. Rethink yourself, make
 a nice video. Add nasa angle and tell where nasa say a planet is. Thats even more accurate."
+Then 11:21 AM, after seeing where NASA's constellations and the Vedic signs part ways: "Remove NASA mention completely."
+So the film names no NASA. The night sky is the judge, and the tag over each graha reads "In the sky".
 
-So: about 57 seconds, one sky drawn large, and NASA as the judge of where a graha is. The picture is a sky wheel seen
+About 57 seconds, one sky drawn large. The picture is a sky wheel seen
 from inside: a band of the real zodiac stars (twelve constellations, checked against the IAU borders with astropy) with
 two engraved rings under it, the Vedic signs (fixed to the stars) and the Western signs (fixed to the seasons). The
-grahas come from NASA JPL's DE421 ephemeris (Skyfield), which agrees with Sutram's engine to 0.1 arcsecond; the
-constellation a graha is in is read with the IAU borders, as JPL Horizons does. Data: tools/reel/sky_wheel.json
+positions were checked with JPL's DE421 ephemeris (Skyfield), which agrees with Sutram's engine to 0.1 arcsecond; the
+constellation a graha is in is read with the IAU borders, as sky apps draw them. Data: tools/reel/sky_wheel.json
 (scratchpad wheel_data.py and nasa_check.py).
 
-What NASA JPL's data says (and the two charts):
-- Mars, this winter: among the stars of Leo from 1 Nov 2026 to 3 Jul 2027; Vedic Leo; Western Virgo until 21 Feb.
+Where each graha sits among the stars (and the two charts):
+- Mars, this winter: among the stars of Leo from 1 Nov 2026 to 3 Jul 2027; Vedic Leo until 9 Mar; Western Virgo until 21 Feb.
   Closest to Regulus on Sat 20 Feb 2027, 4.0 degrees.
 - Jupiter: among the stars of Cancer from Wed 17 Mar to Sun 9 May 2027; Vedic Cancer; Western Leo. (On 24 Jan it is
   among Leo's stars while Vedic says Cancer, so the film does not use that day.)
 - The Sun, late March: among the stars of Pisces from 13 Mar to 18 Apr; Vedic Pisces until 14 Apr; Western Aries
   from 20 Mar.
 - The two zodiacs matched in 285 AD (Lahiri ayanamsa zero). The Moon takes 2.28 days a sign.
-The film says "graha" and glosses it once; it shows no NASA logo and claims nothing for NASA beyond where a graha is.
+The film says "graha" and glosses it once.
 
     python3 tools/reel/where_is_mars.py stills 3 9 ...
     python3 tools/reel/where_is_mars.py build
@@ -47,7 +49,7 @@ TERRA, TERRA_LT = '#C9663F', '#F0B58F'
 STEEL, STEEL_LT, STEEL_DK = '#7D9CC0', '#C9D8EA', '#22324F'
 VED_FILL, WES_FILL = '#2A1C1A', '#141F36'
 STAR = '#FFF6E6'
-NASA_C = '#EEF3FF'
+SKY_C = '#EEF3FF'
 
 TF = {
     'fr600': skia.Typeface.MakeFromFile(FD + 'fraunces-latin-600-normal.ttf'),
@@ -401,17 +403,18 @@ def planet(c, kind, x, y, r, a, t):
             c.drawCircle(x + dx * r, y + dy * r, rr * r, paint('#B8B3A6', a * 0.5))
 
 
-def nasa_tag(c, x, y, con, a, side='up'):
-    """'NASA JPL · Leo': where NASA's data puts the graha"""
+def sky_tag(c, x, y, con, a, side='up'):
+    """'IN THE SKY · Leo': the stars the graha sits among"""
     if a <= 0.003:
         return
+    lab = 'In the sky'
     f1, f2 = font('in500', 22), font('in500', 30)
-    w = f1.measureText('NASA JPL') + 0.18 * 22 * 7 + 22 + f2.measureText(con)
+    w = sum(f1.measureText(ch) for ch in lab.upper()) + 0.18 * 22 * (len(lab) - 1) + 22 + f2.measureText(con)
     l, r_ = x - w / 2 - 22, x + w / 2 + 22
     top = y - 30
     c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(l, top, r_, top + 58), 29, 29), paint('#0A1022', a * 0.92))
-    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(l, top, r_, top + 58), 29, 29), paint(NASA_C, a * 0.85, True, 2))
-    caps(c, 'NASA JPL', l + 22, top + 37, 22, NASA_C, a * 0.8, 'left', 0.18)
+    c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(l, top, r_, top + 58), 29, 29), paint(SKY_C, a * 0.85, True, 2))
+    caps(c, lab, l + 22, top + 37, 22, SKY_C, a * 0.8, 'left', 0.18)
     text(c, con, r_ - 22, top + 40, f2, '#FFFFFF', a, 'right')
 
 
@@ -483,7 +486,7 @@ def arc_scene(c, t):
             hv, hw = 4, 5                                    # Vedic Leo, Western Virgo
             gv, gw = ramp(t, s1 + 1.4, s1 + 2.0), ramp(t, s1 + 2.2, s1 + 2.8)
             drop(c, x, y + 20, lon, view, ma * ramp(t, s1 + 1.0, s1 + 1.6), t)
-            nasa_tag(c, x, y - 64, 'Leo', ma * ramp(t, s1 + 4.2, s1 + 4.9))
+            sky_tag(c, x, y - 64, 'Leo', ma * ramp(t, s1 + 4.2, s1 + 4.9))
             rx, ry = apos(SKY['stars']['Regulus'][0], rlat(SKY['stars']['Regulus'][1]), view)
             ra = ma * ramp(t, s1 + 6.0, s1 + 6.8)
             if ra > 0:
@@ -502,7 +505,7 @@ def arc_scene(c, t):
         hv, hw = 3, 4                                        # Vedic Cancer, Western Leo
         gv, gw = ramp(t, s2 + 2.8, s2 + 3.4), ramp(t, s2 + 3.4, s2 + 4.0)
         drop(c, x, y + 22, lon, view, ja * ramp(t, s2 + 2.4, s2 + 3.0), t)
-        nasa_tag(c, x, y - 64, 'Cancer', ja * ramp(t, s2 + 2.2, s2 + 2.9))
+        sky_tag(c, x, y - 64, 'Cancer', ja * ramp(t, s2 + 2.2, s2 + 2.9))
     # the drift, scene 3: the start of spring against the stars
     s3 = S[3][0]
     da = a * va(t, s3 + 2.8, S[4][0] + 0.4)
@@ -538,7 +541,7 @@ def arc_scene(c, t):
         hv, hw = 11, 0                                       # Vedic Pisces, Western Aries
         gv, gw = ramp(t, s4 + 2.4, s4 + 3.0), ramp(t, s4 + 3.0, s4 + 3.6)
         drop(c, x, y + 26, lon, view, sa_ * ramp(t, s4 + 2.0, s4 + 2.6), t)
-        nasa_tag(c, x, y - 72, 'Pisces', sa_ * ramp(t, s4 + 1.8, s4 + 2.5))
+        sky_tag(c, x, y - 72, 'Pisces', sa_ * ramp(t, s4 + 1.8, s4 + 2.5))
     rings(c, view, a, off, hv, hw, gv, gw)
     ring_titles(c, a * ramp(t, S[1][0] + 0.6, S[1][0] + 1.4))
     c.restore()
@@ -647,23 +650,20 @@ def scene_text(c, t):
     a = sa(t, i, 0.25)
     for k, ln in enumerate(['Where is Mars,', 'really?']):
         text(c, ln, MX, 386 + k * 104 + slide(t, i, 0.25), font('fr600', 100), INK, a)
-    block(c, 'Two zodiacs, two answers. NASA’s data shows which one matches the sky.', MX, 640 + slide(t, i, 0.6), font('fr400i', 46), INK2, sa(t, i, 0.6), 58)
+    block(c, 'Two zodiacs, two answers. The night sky settles it.', MX, 640 + slide(t, i, 0.6), font('fr400i', 46), INK2, sa(t, i, 0.6), 58)
     i = 1
     yh = head(c, t, i, 'This winter the Western chart says Virgo. The Vedic chart says Leo.')
-    yb = body(c, t, i, 'NASA’s Jet Propulsion Laboratory maps where Mars is, night by night. Its data puts Mars among the stars of Leo, by Regulus.', yh + 92, 0.5)
-    source(c, t, i, 'Positions: NASA JPL (DE421). Star borders: IAU, as sky apps draw them.', yb + 52)
+    yb = body(c, t, i, 'In the night sky, Mars sits among the stars of Leo, by Regulus.', yh + 92, 0.5)
     i = 2
     yh = head(c, t, i, 'Jupiter, this spring.')
-    yb = body(c, t, i, 'From March 17, NASA’s data has it among the stars of Cancer. The Vedic chart says Cancer. The Western chart still says Leo.', yh + 92, 0.5)
-    source(c, t, i, 'Positions: NASA JPL (DE421). Star borders: IAU, as sky apps draw them.', yb + 52)
+    yb = body(c, t, i, 'From March 17 it sits among the stars of Cancer. The Vedic chart says Cancer. The Western chart still says Leo.', yh + 92, 0.5)
     i = 3
     yh = head(c, t, i, 'Why do they differ?')
     yb = body(c, t, i, 'The Western zodiac starts on the first day of spring, around March 20, every year. The Vedic zodiac starts at the stars.', yh + 92, 0.5)
     accent(c, t, i, 'They matched about 1,700 years ago. Since then the seasons have slipped back almost one sign.', yb + 70, 3.6)
     i = 4
     yh = head(c, t, i, 'Even the Sun.')
-    yb = body(c, t, i, 'In late March the Western chart puts the Sun in Aries. NASA’s data puts it among the stars of Pisces, like the Vedic chart, until mid-April.', yh + 92, 0.5)
-    source(c, t, i, 'Positions: NASA JPL (DE421). Star borders: IAU, as sky apps draw them.', yb + 52)
+    yb = body(c, t, i, 'In late March the Western chart puts the Sun in Aries. It still sits among the stars of Pisces, as the Vedic chart says, until mid-April.', yh + 92, 0.5)
     i = 5
     yh = head(c, t, i, 'Never more than one sign apart.')
     body(c, t, i, 'Every graha (planet) is in the same sign in both, or one sign ahead in the Western chart.', yh + 92, 0.5)
