@@ -84,8 +84,49 @@ def posts(P):
     return out
 
 
+def posts_from_text(fn):
+    """Muse's file as plain text (Sumant, 7 Dec 9:31 AM, 'Here is text'): '# section', '## Post ...', 'Title:', 'Subtitle:',
+    'Question:', 'Slides:' then '1. ...', 'Caption:' then one paragraph a line, 'Check your own chart:', the two links.
+    Labels may be bold (**Title:**). One line is one paragraph, so nothing is joined."""
+    out = []; section = None; cur = None; mode = None
+    for raw in open(fn, encoding='utf-8').read().splitlines():
+        t = re.sub(r'^\*\*([^*]+?):\*\*\s*', r'\1: ', raw.strip()).strip()
+        if not t or t == '---': continue
+        if t.startswith('# '):
+            section = t[2:].strip(); continue
+        if t.startswith('## '):
+            cur = dict(section=section, header=t[3:].strip(), date=None, title=None, subtitle=None, slides=[], check=None, caption=[], links=None)
+            m = re.search(r'\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2}) (Dec|Jan|Feb|Mar)\b', cur['header'])
+            if m:
+                y, mo = MONTH[m.group(3)]; cur['date'] = f'{y}-{mo:02d}-{int(m.group(2)):02d}'; cur['weekday'] = m.group(1)
+            out.append(cur); mode = None; continue
+        if cur is None: continue
+        if t in ('asksutram.com', 'sutram.ca/newsletter'):
+            cur['links'] = LINKS; mode = 'done'; continue
+        for key in ('Title', 'Subtitle', 'Question'):
+            if t.startswith(key + ':'):
+                cur[key.lower()] = t[len(key) + 1:].strip(); break
+        else:
+            if t == 'Slides:':
+                mode = 'slides'; continue
+            if t.startswith('Caption:'):
+                mode = 'caption'; rest = t[len('Caption:'):].strip()
+                if rest: cur['caption'].append(rest)
+                continue
+            if mode == 'slides' and re.match(r'^\d+\.\s', t):
+                cur['slides'].append(re.sub(r'^\d+\.\s+', '', t)); continue
+            if t.startswith('Check your own chart:') and mode != 'caption':
+                cur['check'] = t; mode = 'check'; continue
+            if mode == 'caption':
+                cur['caption'].append(t); continue
+            cur.setdefault('other', []).append(t)
+    return out
+
+
 if __name__ == '__main__':
     pdf = sys.argv[1]; dst = sys.argv[2] if len(sys.argv) > 2 else 'muse/posts.json'
+    if not pdf.lower().endswith('.pdf'):
+        ps = posts_from_text(pdf); json.dump(ps, open(dst, 'w'), indent=1, ensure_ascii=False); print(len(ps), 'posts ->', dst); sys.exit()
     ps = posts(paragraphs(lines_of(pdf)))
     json.dump(ps, open(dst, 'w'), indent=1, ensure_ascii=False)
     print(len(ps), 'posts ->', dst)

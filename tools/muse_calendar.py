@@ -44,7 +44,7 @@ h1{{font:600 46px/1 'Cormorant Garamond';margin:0 0 6px}} .sub{{color:#6F6A5E;fo
 .it img{{width:100%;display:block;border-radius:6px;border:1px solid #E4DCCB}} .it.pr img{{outline:3px dashed #B4643F;outline-offset:2px}}
 .tm{{font:600 11px Inter;color:#1E2A44;margin-top:3px}} .it.pr .tm{{color:#B4643F}}
 </style></head><body><div class="wrap"><h1>Muse's posts on the calendar</h1>
-<div class="sub">Instagram, Toronto time, from Wed Dec 9. Dashed: Muse gave no date, so the day is my proposal. The Saturn post went out this morning.</div>
+<div class="sub">Instagram, Toronto time, from Wed Dec 9. Dashed: Muse gave no date, so the day is my proposal. The Whole Sky, her new first post, goes out first, on your yes.</div>
 <div class="hd"><div></div>{''.join(f'<div>{w}</div>' for w in ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'))}</div>{''.join(rows)}</div></body></html>"""
     fn = os.path.join(REPO, 'posts', '_calendar.html'); open(fn, 'w').write(html)
     with sync_playwright() as p:
