@@ -2194,5 +2194,19 @@
   "whole_sky": "posts/muse-whole-sky (night look, Saturn Jupiter Mars on the cover, moving cover). Engine fixes applied and told: Jupiter turns backward Sat Dec 12 7:31 PM Toronto, Muse wrote Dec 13 (the UTC date); so 'Two days later' and '48 hours apart' (she wrote three days, 72 hours). House rule: planet -> graha in 7 places, title included. Left as written but told: 'Watch Feb 15 to Mar 1, when the two are closest'; engine has Jupiter and Ketu within a degree from mid-Feb into late April, exact again Mon 19 Apr 2027 8:46 PM. Buffer cannot remove a live Instagram post, so he deletes the two Saturn posts in the app.",
   "status": "7 Dec ~9:50 AM: The Whole Sky live on Instagram, X at 10:45 AM. The other 37 rebuilt in the new look (no graha ball); nothing of them scheduled. Next: his yes on scheduling.",
   "whole_sky_posted": "He said 'Post it now' (9:43 AM). Instagram: Buffer 6b16c60e35ee36147d120ba3, sent 9:44 AM, https://www.instagram.com/p/DgprAblHEHk/ (moving cover + 9 slides, commit e855a7d). X mirror: Buffer 6b16c62035ee36147d121a7d, 10:45 AM, cover + title, subtitle, links. He deletes this morning's Saturn post (DgpigSNj-TI) and the Dec 6 one in the Instagram app."
+ },
+ "two_wheels": {
+  "said": "Sumant, Mon 7 Dec 2026 9:48 AM: a high quality video like the Samkhya and chariot Reels on Western vs Eastern (Vedic) astrology, no jargon or degrees; eastern follows the real sky (Jupiter in Cancer seen with the naked eye); western like the seasons and the calendar; never more than one sign apart. He sent the script 'Two Wheels, One Sky' to use.",
+  "checked": "Engine (Swiss Ephemeris, Lahiri) plus the IAU star borders (astropy): on Jan 24 Jupiter enters Vedic Cancer but sits among Leo's stars; among Cancer's stars Mar 17 to May 10 2027 (Western Leo). Mars: Western Virgo, Vedic Leo, among Leo's stars to 21 Feb; 4.0 deg above Regulus on Sat 20 Feb. Regulus: Western Virgo since 2012, Vedic Leo. Sun late March: Western Aries, Vedic Pisces, among Pisces' stars; Vedic Aries Wed 14 Apr 5:58 AM. Zodiacs agreed 285 AD. Moon 2.28 days a sign.",
+  "his_pick": "9:51 AM: 'Mars now, Jupiter in spring'. Also fixed and told: no 'just your eyes' for the Sun, about 1,700 years (not 2,000), New Year's Eve Dec 31, Moon about every 2 1/4 days, graha glossed once.",
+  "files": "tools/reel/two_wheels_one_sky.py, tools/reel/two_wheels_sky.json; posts/two-wheels-one-sky/ (-1.mp4 1080x1920 106 s, -x.mp4 720x1280, -1.jpg); captions/two-wheels-one-sky.txt; x-drafts/two-wheels-one-sky-x.txt",
+  "status": "Built 7 Dec ~10:10 AM, sent for review. Not scheduled. After his yes: Instagram Reel, shouldShareToFeed, thumbnailOffset 3000; X with -x.mp4 an hour later."
+ },
+ "sunday_letter_film": {
+  "said": "Sumant, Mon 7 Dec 2026 9:53 AM: 'After this mke video. To promote newsletter again'.",
+  "claims": "Only what the live Letter does: free, every Sunday; an email and one unticked box; Your week (Act, Steady, Plan, Rest, from where the Moon travels through the chart) for readers with a chart; sky at a glance next 30 days; the lesson with its sources; Through the lens quotes; a fact from your chart. Preview-only sections left out. Sample week from the made-up test chart (6 to 12 Dec), no dates.",
+  "end_card": "sutram.ca/newsletter leads the end card (the film's point); the caption keeps asksutram.com first, then the newsletter.",
+  "files": "tools/reel/sunday_letter.py; posts/sunday-letter/ (-1.mp4 1080x1920 56 s, -x.mp4, -1.jpg); captions/sunday-letter.txt; x-drafts/sunday-letter-x.txt",
+  "status": "Built 7 Dec ~10:20 AM, sent for review. Not scheduled."
  }
 }
