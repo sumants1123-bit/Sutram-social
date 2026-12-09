@@ -10,34 +10,29 @@
   ],
   [
    "prose",
-   "Jupiter, the teacher graha (graha is the Sanskrit word for a planet), turns backward in Leo on Saturday, Dec 12, at 7:30 PM. It moves forward again on Monday, Apr 12, 2027. That is four months of review."
+   "Jupiter, the teacher graha (a graha is one of the nine that move through your chart), turns backward in Leo on Saturday, Dec 12, at 7:30 PM. It moves forward again on Monday, Apr 12, 2027."
   ],
   [
    "prose",
    "When a graha moves backward, its work turns inward. Jupiter is about growth, wisdom, and big plans. Backward, Jupiter asks: what did you start, and is it still worth growing?"
   ],
   [
-   "prose",
-   "This is not a bad time. It is a slow time. The work now is to finish, fix, and re-read, not to launch something huge."
-  ],
-  [
-   "moons",
-   "What it means for your Moon sign (1 of 3): Aries Moon, 5th house: revisit an old creative project or a course you left half done, and pick it back up slowly. Taurus Moon, 4th house: look again at home plans or a family matter you rushed, and fix one small thing there. Gemini Moon, 3rd house: re-read old notes or messages before you reply, and finish a short piece of writing you shelved. Cancer Moon, 2nd house: review your spending and savings plan, and say one honest thing you have been holding back."
-  ],
-  [
-   "moons",
-   "What it means for your Moon sign (2 of 3): Leo Moon, 1st house: slow down big personal plans and check in with your own energy before you promise anything new. Virgo Moon, 12th house: take more rest than usual, and let one quiet habit, like an evening walk, do its work. Libra Moon, 11th house: reconnect with one old friend or colleague, and review a group plan before you agree to it. Scorpio Moon, 10th house: review a work goal instead of chasing a new one, and ask for feedback from someone you trust."
-  ],
-  [
-   "moons",
-   "What it means for your Moon sign (3 of 3): Sagittarius Moon, 9th house: go back to a teacher or a book that shaped you, and re-read one chapter with fresh eyes. Capricorn Moon, 8th house: sort out one shared money matter or old paperwork, slowly and without rushing. Aquarius Moon, 7th house: talk honestly with your partner about one plan you both set aside, and listen more than you speak. Pisces Moon, 6th house: fix one daily routine, like sleep or food timings, and keep it simple for a few weeks."
-  ],
-  [
    "cta",
-   "Check your own chart: find your Moon sign, the sign your Moon was in when you were born. Then find your line in the slides above, and do the one small step it names."
+   "Check your own chart: open your free chart on sutram.ca, find Jupiter, and see which sign and house it sits in."
   ]
  ],
- "caption": "Jupiter, the teacher graha (graha is the Sanskrit word for a planet), turns backward in Leo on Saturday, Dec 12, at 7:30 PM, and it moves forward again on Monday, Apr 12, 2027. That is four months when growth slows down and review takes over. When a graha moves backward, its work turns inward, and Jupiter is about growth, wisdom, teachers, and big plans. So the question for these four months is simple: what did you start earlier this year, and is it still worth growing? This is not a bad time, and it is not a time to be scared. It is a slow time. The work now is to finish what is half done, fix what was rushed, and re-read the plan before you add anything new. Leo is the sign of pride, courage, and being seen, so the review is often about how you show up and what you want to be known for. Find your Moon sign in the slides, read your one line, and do the small step it names. One honest review now saves a big correction later.\n\nsutram.ca\nsutram.ca/newsletter",
- "fixes": [],
+ "caption": "Jupiter, the teacher graha (a graha is one of the nine that move through your chart), turns backward in Leo on Saturday, Dec 12, at 7:30 PM, and it moves forward again on Monday, Apr 12, 2027. When a graha moves backward, its work turns inward, and Jupiter is about growth, wisdom, teachers, and big plans. So the question for these four months is simple: what did you start earlier this year, and is it still worth growing?\n\nCheck your own chart: open your free chart on sutram.ca, find Jupiter, and see which sign and house it sits in.\n\nsutram.ca\nsutram.ca/newsletter",
+ "fixes": [
+  [
+   "graha is the Sanskrit word for a planet",
+   "a graha is one of the nine that move through your chart",
+   "brief: graha, never planet"
+  ],
+  [
+   "the long post",
+   "the short version",
+   "Sumant, 9 Dec: post a short version"
+  ]
+ ],
  "look": "night"
 }

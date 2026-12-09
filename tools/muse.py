@@ -40,6 +40,20 @@ FIX = {
     38: [('Sunday, Mar 1, 2027', 'Monday, Mar 1, 2027', 'Mar 1, 2027 is a Monday; the engine has Jupiter meeting Ketu Mon 1 Mar, 6:04 AM Toronto, both at 25.5 degrees Cancer in Ashlesha')],
 }
 
+# Short versions. Sumant, Wed 9 Dec 2026 1:55 PM, on the Jupiter post once the course brief covered Muse's posts
+# ("no predictions"): "post a short version". The dates and the one question stay, in her words. The Moon-sign lines,
+# the lines that say how the four months will go, and the 'not this, but that' sentences are left out. The closing line
+# is the 'Check your own chart' line of her own Jupiter post (7), because hers pointed at the Moon-sign slides.
+SHORT = {
+    33: dict(
+        subtitle='Dec 12, 7:30 PM, to Apr 12, 2027. A season of review.',
+        slides=['Jupiter, the teacher graha (graha is the Sanskrit word for a planet), turns backward in Leo on Saturday, Dec 12, at 7:30 PM. It moves forward again on Monday, Apr 12, 2027.',
+                'When a graha moves backward, its work turns inward. Jupiter is about growth, wisdom, and big plans. Backward, Jupiter asks: what did you start, and is it still worth growing?',
+                'Check your own chart: open your free chart on sutram.ca, find Jupiter, and see which sign and house it sits in.'],
+        caption=['Jupiter, the teacher graha (graha is the Sanskrit word for a planet), turns backward in Leo on Saturday, Dec 12, at 7:30 PM, and it moves forward again on Monday, Apr 12, 2027. When a graha moves backward, its work turns inward, and Jupiter is about growth, wisdom, teachers, and big plans. So the question for these four months is simple: what did you start earlier this year, and is it still worth growing?',
+                 'Check your own chart: open your free chart on sutram.ca, find Jupiter, and see which sign and house it sits in.']),
+}
+
 GRAHAS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu']
 
 # How each post is dressed: id, look, kicker (from the file's own words), the cover's drawing,
@@ -348,7 +362,9 @@ def film(pg, html, fn, out, pid, i):
 
 def render(n, motion=False):
     posts = json.load(open(POSTS)); D = design(n, posts[n]); pid = D['id']; P = L.PAL[D['look']]
-    log = []; p = clean(n, posts[n], log); sl = plan(n, p, D, log); cap_txt = caption(n, p, log)
+    log = []; raw = {**posts[n], **SHORT[n]} if n in SHORT else posts[n]
+    if n in SHORT: log.append(('the long post', 'the short version', 'Sumant, 9 Dec: post a short version'))
+    p = clean(n, raw, log); sl = plan(n, p, D, log); cap_txt = caption(n, p, log)
     out = os.path.join(REPO, 'posts', pid); os.makedirs(out, exist_ok=True); outs = []
     with sync_playwright() as pw:
         b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 1080, 'height': 1350}, device_scale_factor=2)
