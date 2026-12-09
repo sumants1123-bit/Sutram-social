@@ -96,7 +96,7 @@ def mark_thread(width, P, sw=2.2, n=9):
             f'<line class="ln" x1="6" y1="{y}" x2="{W - 6}" y2="{y}" stroke="{P["orn"]}" stroke-width="{sw}" stroke-linecap="round"/>{beads}{flame(150, y + 1, 31, P["flame"])}</svg>')
 
 
-def footer(P, kind='word', url='ASKSUTRAM.COM'):
+def footer(P, kind='word', url='SUTRAM.CA'):          # Sumant, 9 Dec 2026: everything with sutram.ca and sutram.ca/newsletter (asksutram.com goes private)
     w = f'<div class="s">Sutram</div><div class="u">{url}</div>'
     if kind == 'seal': return f'<div class="foot"><div style="display:flex;align-items:center;gap:18px">{mark_seal(78, P)}<div style="text-align:left"><div class="s" style="font-size:44px">Sutram</div><div class="u" style="margin-top:9px">{url}</div></div></div></div>'
     if kind == 'kolam': return f'<div class="foot"><div style="display:flex;align-items:center;gap:20px">{mark_kolam(78, P, sw=9)}<div style="text-align:left"><div class="s" style="font-size:44px">Sutram</div><div class="u" style="margin-top:9px">{url}</div></div></div></div>'

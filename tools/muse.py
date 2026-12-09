@@ -322,7 +322,7 @@ def plan(n, p, D, log):
 
 def caption(n, p, log):
     paras = p['caption']
-    return '\n\n'.join(paras) + '\n\nasksutram.com\nsutram.ca/newsletter'
+    return '\n\n'.join(paras) + '\n\nsutram.ca\nsutram.ca/newsletter'       # Sumant, 9 Dec 2026: sutram.ca first now, asksutram.com goes private
 
 
 def film(pg, html, fn, out, pid, i):
