@@ -35,6 +35,8 @@ FIX = {
     2: [('Jupiter turns backward on Dec 13', 'Jupiter turns backward on Dec 12', 'the engine has Jupiter turning backward Sat 12 Dec, 7:31 PM Toronto (13 Dec is the date in UTC); her own Big Sky post says Dec 12, 7:30 PM'),
         ('Three days later Jupiter', 'Two days later Jupiter', 'Saturn turns forward Thu 10 Dec 7:30 PM and Jupiter backward Sat 12 Dec 7:31 PM: two days apart'),
         ('72 hours apart', '48 hours apart', 'Thu 10 Dec 7:30 PM to Sat 12 Dec 7:31 PM is 48 hours')],
+    5: [('It rules your energy, your blood, your muscles, your land and property, and your younger siblings.', 'It rules your energy, your land and property, and your younger siblings.', 'brief, 9 Dec: never link grahas to body parts')],
+    6: [('It rules your words, your numbers, your hands, and how you pick up a new skill.', 'It rules your words, your numbers, and how you pick up a new skill.', 'brief, 9 Dec: never link grahas to body parts')],
     38: [('Sunday, Mar 1, 2027', 'Monday, Mar 1, 2027', 'Mar 1, 2027 is a Monday; the engine has Jupiter meeting Ketu Mon 1 Mar, 6:04 AM Toronto, both at 25.5 degrees Cancer in Ashlesha')],
 }
 
@@ -162,10 +164,14 @@ def kind_of(t):
 
 
 def house(t, log):
-    """Muse's house rule: call the planets grahas. A gloss that explains the word stays ('a graha, a planet',
-    'a graha, a shadow planet', 'the Sanskrit word for a planet')."""
+    """The brief's rule (Sumant, 9 Dec 2026: it covers Muse's posts too): say graha, never planet. Her glosses of the word are
+    kept as glosses but say it without the word planet, so the Sanskrit term is still explained the first time it appears."""
+    for old, new in (('a graha, a shadow planet', 'a graha, one of the two shadow grahas'),
+                     ('a graha, a planet', 'a graha, one of the nine in your chart'),
+                     ('graha is the Sanskrit word for a planet', 'a graha is one of the nine that move through your chart')):
+        if old in t:
+            t = t.replace(old, new); log.append((old, new, 'brief: graha, never planet'))
     def sub(m):
-        if re.search(r'(graha, an? (shadow )?|word for an? )$', t[max(0, m.start() - 40):m.start()]): return m.group(0)
         w = m.group(0); g = 'grahas' if w.lower().endswith('s') else 'graha'; g = g.capitalize() if w[0].isupper() else g
         log.append((w, g, 'house rule: grahas, never planets')); return g
     return re.sub(r'\b[Pp]lanets?\b', sub, t)
