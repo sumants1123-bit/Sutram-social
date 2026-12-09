@@ -1023,7 +1023,7 @@
   },
   "x_route_options": "Working since 31 Oct: Claude -> Zapier connector -> Buffer free -> X @koham1323 (X Premium). One long post replaces a thread (3,207 chars tested), one image by GitHub raw URL works; multiple images and threads don't. Limits: Zapier free 100 tasks a month (2 per call), Buffer free 10 scheduled per channel. Setup details and IDs live in the private project doc claude/x-via-buffer.md. Typefully drafts stay parked (planned or draft, nothing auto-publishes)."
  },
- "links": "Sumant, 29 Oct: every post ends with exactly two links, asksutram.com first, then sutram.ca/newsletter; nothing else. Slide footer reads ASKSUTRAM.COM. X replies carry the same two links.",
+ "links": "Sumant, Wed 9 Dec 2026 8:39 AM: 'everything with sutram.ca and https://sutram.ca/newsletter'. Every post now ends with exactly two links, sutram.ca first, then sutram.ca/newsletter. Slide footer reads SUTRAM.CA (tools/look.py default). Muse captions end with the two bare links (tools/muse.py). Quote cards end 'See your free chart at sutram.ca / Weekly newsletter: sutram.ca/newsletter'. X posts carry the same two links. Replaces the 29 Oct rule (asksutram.com first). Older one-off scripts and tools/philosophy.py still print asksutram.com; change them when they are next used.",
  "graha_stories": {
   "set": "30 Oct 2026, Sumant: grahas as characters, told the Bhrigu Nandi Nadi way, are the essence of all content. Say graha (Sanskrit for 'the one who grabs'), never planet. Project doc: claude/graha-stories.md",
   "cast": {
@@ -2226,5 +2226,48 @@
   },
   "status": "9 Dec: both Reels built, sent for his yes. Nothing committed, scheduled or posted.",
   "next_ideas_not_picked": "The lake of the mind (Yoga Sutras 1.2 to 1.4); three strands, the gunas (Gita 14; Hora Shastra ch. 3); five layers of you as a Reel (Taittiriya Upanishad 2); two birds on one tree (Mundaka Upanishad 3.1.1); the four states (Mandukya Upanishad); head and heart, the Moon and Mercury in a chart. Open each book before use. Muse's nine graha posts (built 7 Dec, 'Not yet' on scheduling) also fit this direction."
+ },
+ "rules_9dec": {
+  "said_839": "Sumant, Wed 9 Dec 2026 8:39 AM: 'everything with sutram.ca and https://sutram.ca/newsletter. And schedule muse posts as well. Also find me more list of videos u can make as chariot one. And for anger video, maybe start with little more teaching, add teachings of lets say krishnamurthi, ramana maharshi etc. mention role clearly of ahamkara etc. Wrong identifying and non observance. And power of observance. I like the astrology angle here. Before u remake anger video, show me other list of videos'",
+  "said_854": "Sumant, Wed 9 Dec 2026 8:54 AM: 'overall slowly i wanna reorient content and page towards koham - who am i through jnana yoga, philosophy and finally astrology finishing with understanding basic of your chart and who you are. and determining yourself best path in spirituality of yoga, thats the core idea now. course is being setup separately. can we somehow merge the page with that? still wanna astrology, posts, videos etc but end should be one purpose, koham. this way planets doesnt have to talk about stars etc. its all you. mercury is intellect etc. then we can also video of body and showing it as a universe, aries head i mean. and matched with concept of yat pinde tat brahmande.'",
+  "done": {
+   "links": "look.py footer, muse.py captions, all 37 Muse posts rebuilt (commits a310db2, ba37ab1, 2083bff), four quote cards rebuilt (90f2a24), the eight scheduled quote-card posts edited in Buffer, the two Reel captions and X drafts, Book 1 caption footer (the Ask Sutram perk line stays).",
+   "muse_scheduled": "Sun Wed 9 Dec 10:00 (already set); Jupiter turns backward Fri 11 Dec 10:00; Moon Fri 11 Dec 18:30; Mars Mon 14 Dec 12:00; Mercury Wed 16 Dec 10:00; Jupiter Fri 18 Dec 18:30. X one hour later each. Buffer ids in muse/schedule.json. Both Buffer queues are at the free plan's 10; top up as slots free. Next: Venus Mon 21 Dec 12:00, Saturn Wed 23 Dec 10:00, Rahu Fri 25 Dec 18:30. muse-extra-retrograde (proposed Sat 19 Dec 9 AM) clashes with Kabir and still needs a slot and his yes.",
+   "covers": "Moving covers exist for Sun, Jupiter-backward, Moon, Mars, Mercury, Jupiter. The rest are stills; render with 'python3 tools/muse.py <n> --motion' before scheduling."
+  },
+  "anger_remake_direction": "Teaching first: the I-maker (ahamkara) and wrong identification, then not observing (the eight steps), then Krishnamurti and Ramana Maharshi on observing, then the power of observing, then the chart. Do NOT remake until he has seen the video list and picked.",
+  "koham": "The page and the course get one purpose: Koham, who am I. Path in his order: jnana yoga, philosophy, astrology (your chart as a map of you), then choosing your own path of yoga. Grahas are read as parts of the person (Mercury intellect, Moon mind). The course is being set up elsewhere; its outline has not been seen in this thread.",
+  "sources_opened_9dec": "Aparokshanubhuti 12-13 (shlokam.org); Charaka Samhita Sharira 5.3-5 (carakasamhitaonline.com); Bhagavata 11.20.6-8 (Tagare, wisdomlib); Yoga Sutra 2.6 (Rama Prasada, wisdomlib); Ramana, Who am I? Q8-11, Q15 (Mahadevan, archive.arunachala.org); Krishnamurti on anger, Madras 1971 Talk 2, Rajghat 1967 Talk 2 (kfoundation.org); Drg-Drsya-Viveka 1 (Nikhilananda, advaita-vision.org); Vivekachudamani 93-94 (wisdomlib); Mundaka 3.1.1-2 and Chandogya 6.13 (Max Muller, sacred-texts); Gita 3.3, 6.5, 13.2 (holy-bhagavad-gita.org); BPHS 3.22, 4.4, 6.5 (Santhanam, archive.org); Freud's rider and horse, The Ego and the Id 1923 (Wikipedia). 'Yat pinde tat brahmande' has no verse found; Charaka 5.3 says the same in full. Not yet opened: Plato's Phaedrus passage, Phaladeepika's verse number for Mercury, Yoga Sutra 1.4."
+ },
+ "koham_9dec": {
+  "page": "Private artifact 'Koham Video List' (https://claude.ai/artifact/EwxK2FxkyA56MDJfnk5XGA), built 9 Dec about 9:15 AM from scratchpad koham/build.py (source kept outside this repo). Shows: the four-step path, the seven grahas read as parts of a person, the twelve signs on a body, 15 numbered video ideas plus 4 spare, the anger remake in 9 beats, and 5 proposed page changes.",
+  "path": [
+   "1 Ask: who is the one asking? (jnana yoga)",
+   "2 See how you are built: what is this mind made of? (philosophy as psychology)",
+   "3 Read your own map: where is all this in me? (Jyotish, grahas as parts of you)",
+   "4 Choose your path: which yoga is mine? (knowing, loving, doing)"
+  ],
+  "videos": {
+   "1": "Who is watching? Drg-Drsya-Viveka 1; Krishnamurti on the observer",
+   "2": "Who says I? ahamkara as a stamp. Gita 3.27, Yoga Sutra 2.6, Vivekachudamani 93-94, Ramana's Who am I?",
+   "3": "Not this, not this. Five layers peeled. Taittiriya 2, Brihadaranyaka 2.3.6, Aparokshanubhuti 12-13",
+   "4": "The snake and the rope. Mandukya Karika 2.17",
+   "5": "Where does anger begin? REMAKE (teaching first; see rules_9dec.anger_remake_direction)",
+   "6": "The lake of the mind. Yoga Sutras 1.2-1.4",
+   "7": "Two birds on one tree. Mundaka 3.1.1-2",
+   "8": "Three strands. Gita 14.5, Hora Shastra 3.22",
+   "9": "Four rooms of the mind. Vivekachudamani 93-94",
+   "10": "Awake, dreaming, asleep, and the fourth. Mandukya 3-7",
+   "11": "Three charioteers: Plato's Phaedrus, Freud's The Ego and the Id (1923), Katha 1.3.3-4",
+   "12": "You are a small universe (HIS IDEA): the twelve signs on the body, Aries the head to Pisces the feet. Hora Shastra 4.4, Charaka Sharira 5.3, Rig Veda 10.90.13",
+   "13": "The court inside you. Hora Shastra 3.12-3.15, Brihat Jataka 2.1",
+   "14": "You are not your chart. Gita 13.2, Hora Shastra 6.5 (kshetra)",
+   "15": "Three roads up one mountain. Gita 3.3, Bhagavata 11.20.6-8; Sutram's map of 7 Nov",
+   "spare": "16 The salt in the water (Chandogya 6.13); 17 The mirror and the dust (Gita 3.38); 18 Nachiketa at Death's door (Katha 1.2); 19 Your mind, friend and enemy (Gita 6.5)"
+  },
+  "suggested_first": "12, then 5 (the anger remake), then 11. His pick decides.",
+  "proposed_page_changes": "Profile line; a step label on every cover (Koham · Ask / How you are built / Your map / Your path) in place of Know yourself and Philosophy; one last card everywhere (Koham? Who am I? then sutram.ca); sky news as a smaller strand; the course's module names on the four steps. None applied. Each needs his yes.",
+  "status": "9 Dec: page shown to him. Waiting for the numbers he wants and for the course outline. Nothing built, scheduled or changed beyond the links and the Muse posts.",
+  "topup": "send_later set for Sat 12 Dec 10:00 AM Toronto to top up Muse's posts (Venus, Saturn, Rahu)."
  }
 }
