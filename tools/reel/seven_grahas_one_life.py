@@ -741,7 +741,7 @@ HEADS = ['The first year: the Moon', 'Ages 1 to 3: Mars', 'Ages 3 to 12: Mercury
 LINES = [  # body, mind: Sutram's plain reading of each stage
     ('Fed, held and rocked to sleep.', 'All feeling. A mother’s face.'),
     ('You stand, fall and stand again.', 'Will arrives, and the first no.'),
-    ('Quick hands, games, growing fast.', 'Words, school, friends, questions.'),
+    ('Running, climbing, growing fast.', 'Words, school, friends, questions.'),   # no body part beside a graha (course brief, 9 Dec)
     ('The body comes into bloom.', 'Love, beauty and wanting.'),
     ('You carry a home and a craft.', 'You teach, and look for meaning.'),
     ('Upright, steady and seen.', 'You stand in your own light.'),
@@ -792,10 +792,16 @@ def source(c, t, i, s, delay=2.0, right=False):
 
 
 # ---------------- the pictures ----------------
+COVER_UP = -110
+
+
 def draw_cover(c, t):
     a = sa(t, 0)
     if a > 0:
+        c.save()
+        c.translate(0, COVER_UP)                               # the picture sits higher on the opening, so "What you will learn" fits under it
         arch(c, t, a)
+        c.restore()
 
 
 RULER_Y, RULER_H = 860, 30
@@ -1040,16 +1046,24 @@ def draw_end(c, t):
 
 def scene_text(c, t):
     acc = font('fr500i', 46)
-    # 1 cover
+    # 1 the opening: the topic in plain words, and at the bottom what you learn about your chart (his rule, 9 Dec)
     i = 0
-    text(c, 'Know yourself · The seven ages', MX, 300 + slide(t, i, 0.0), font('in500', 32), TERRA, sa(t, i, 0.0))
-    for k, ln in enumerate(['Seven grahas,', 'one life']):
-        text(c, ln, MX, 430 + k * 108 + slide(t, i, 0.25), font('fr600', 100), NAVY, sa(t, i, 0.25))
-    block(c, ['The stages of a human life,', 'body and mind, in one picture'], MX, 652 + slide(t, i, 0.6), font('fr400i', 50), SLATE, sa(t, i, 0.6), 62)
+    a = sa(t, i)
+    if a > 0:
+        text(c, 'Know yourself · The seven ages', MX, 300, font('in500', 32), TERRA, a)
+        f = font('fr600', 84)
+        for k, ln in enumerate(['Seven stages of life,', 'seven parts of you']):
+            assert f.measureText(ln) <= TW, ln
+            text(c, ln, MX, 440 + k * 100, f, NAVY, a)
+        text(c, 'Body and mind, in one picture.', MX, 648, font('fr400i', 50), SLATE, a)
+        y0 = GROUND + COVER_UP
+        text(c, 'What you will learn', MX, y0 + 88, font('in500', 30), TERRA, a)
+        text(c, 'The seven grahas in your chart', MX, y0 + 150, font('fr500i', 52), NAVY, a)
+        block(c, ['The Moon, Mars, Mercury, Venus,', 'Jupiter, the Sun and Saturn'], MX, y0 + 212, font('in400', 38), SLATE, a, 50)
     # 2 one life
     i = 1
     yh = head(c, t, i, 'One life, seven stages')
-    body(c, t, i, 'Jyotish gives each graha one stretch of a life, always in the same order.', yh + 100, 0.4)
+    body(c, t, i, 'Vedic astrology, called Jyotish, gives each graha one stretch of a life, always in the same order.', yh + 100, 0.4)
     text(c, '120 years, the full span it counts.', MX, yh + 292 + slide(t, i, 3.6), acc, TERRA_DK, sa(t, i, 3.6))
     source(c, t, i, 'Brihat Jataka 8.9 · Saravali 41.21')
     # 3 to 9 the seven stages
@@ -1129,8 +1143,9 @@ def stills(times, outdir=WORK + '/stills'):
         print(p)
 
 
-def scenes(outdir=WORK + '/scenes'):
-    if os.path.isdir(outdir):
+def scenes(outdir=WORK + '/scenes', only=None):
+    """only: scene numbers (from 1) to render again; the other scene files are kept as they are"""
+    if only is None and os.path.isdir(outdir):
         shutil.rmtree(outdir)
     os.makedirs(outdir, exist_ok=True)
     names = []
@@ -1138,6 +1153,10 @@ def scenes(outdir=WORK + '/scenes'):
         f0, f1 = round(s0 * FPS), round(s1 * FPS)
         final = f'{outdir}/scene{n + 1:02d}.mp4'
         tmp = f'{outdir}/scene{n + 1:02d}.tmp.mp4'
+        if only is not None and (n + 1) not in only:
+            assert os.path.isfile(final), final
+            names.append(final)
+            continue
         cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', str(FPS), tmp]
         pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -1156,11 +1175,11 @@ def scenes(outdir=WORK + '/scenes'):
             fh.write(f"file '{p}'\n")
 
 
-def build():
+def build(only=None):
     """scenes, then join, drone and mux into posts/<ID>/<ID>-1.mp4, an X copy at 720x1280 and the cover still"""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from tanpura import drone
-    scenes()
+    scenes(only=only)
     out = os.path.join(REPO, 'posts', ID)
     os.makedirs(out, exist_ok=True)
     run = lambda *a: subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a], check=True)
@@ -1182,5 +1201,7 @@ if __name__ == '__main__':
         stills(sys.argv[2:])
     elif sys.argv[1] == 'build':
         build()
+    elif sys.argv[1] == 'rebuild':                             # rebuild 1 2 5: render only those scenes again, then join
+        build(only=[int(x) for x in sys.argv[2:]])
     else:
         scenes()
