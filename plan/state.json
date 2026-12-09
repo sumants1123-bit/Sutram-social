@@ -2342,7 +2342,6 @@
   },
   "anger_remake_v2": "Ten beats in the five parts: the question; fire with an owner (Mars, ahamkara); wrong identification; the eight steps; Krishnamurti; Ramana Maharshi; Kashmir Shaivism (Spanda Karika 1.22, opened 9 Dec); the lamp on step one; in your chart (Moon, Venus, Mars, Mercury, Sun: lessons 2, 5, 6, 3, 4); a draft mirror question, then Start Lesson 1 free.",
   "open_questions": [
-   "Jupiter Turns Backward (Fri 11 Dec): in Buffer drafts since 9 Dec 12:55 PM. Asked him: drop it, or a shorter version without the Moon-sign lines.",
    "Ending of a lesson post: the brief's 'Start Lesson 1 free' with the course link, or this morning's sutram.ca and sutram.ca/newsletter. Suggested: 'link in bio' in captions, the Linktree button carries the address.",
    "Whether lesson posts take the course's look. Current designs untouched.",
    "Five mirror-question posts: waiting for his yes to design them."
@@ -2361,7 +2360,7 @@
     "muse-graha-5-jupiter": "6b196009feec3c12134f73c3"
    },
    "x_posts": "checked, nothing to change",
-   "jupiter_backward": "Moved to Buffer drafts on both channels (IG 6b195f9683375f269b6558aa, X 6b195f9aa78ff2484588bb76) until he has looked at it: it gives each Moon sign a line for four months. Its caption and slide 2 still say 'the Sanskrit word for a planet'; a rebuild with the new tool fixes that if he wants it posted. The retrograde begins Sat 12 Dec 7:30 PM.",
+   "jupiter_backward": "Short version built (tools/muse.py SHORT[33]; 4 slides; commit 19dda62) and both Buffer drafts updated. Reminder trig_012eUid3iEPm54uCW5C1k7V9 moves them to Fri 11 Dec 10 AM IG / 11 AM X on Thu 10 Dec 10:15 AM, when the Krishnamurti posts free a slot.",
    "already_out": "The Sun post went out 9 Dec 10 AM (IG) and 11 AM (X) before this answer, with 'a graha, a planet' in its caption.",
    "before_scheduling_more": "Rebuild each post with the updated tool and check it against the brief. Sky and forecast posts go to him first."
   },
@@ -2383,8 +2382,8 @@
    },
    "where-anger-begins": {
     "status": "Remade and sent to him 9 Dec 1:20 PM; NOT scheduled: Buffer refused it (10 of 10 scheduled).",
-    "planned": "Instagram Reel Thu 17 Dec 6:30 PM, X 8 PM, once a slot frees on Thu 10 Dec after 10 AM",
-    "reminder": "trig_012eUid3iEPm54uCW5C1k7V9, Thu 10 Dec 10:15 AM Toronto",
+    "planned": "Instagram Reel Thu 17 Dec 6:30 PM, X 8 PM, scheduled by a reminder on Thu 10 Dec 8:15 PM after the Two birds posts go out",
+    "reminder": "send_later Thu 10 Dec 8:15 PM Toronto (the 10:15 AM reminder now handles the Jupiter post)",
     "commit": "ea8b4421559af3bd4be6c1b901bb8f1433fa18a4",
     "script": "tools/reel/where_anger_begins_v2.py (v1 stays as its parts library)",
     "length": "131.5 s, under X's 140 s",
@@ -2394,7 +2393,7 @@
    }
   },
   "buffer_after": "9 Dec 1:25 PM: 10 scheduled on each channel. IG: Krishnamurti Thu 10 9 AM; two birds Thu 10 6:30 PM; Moon Fri 11 6:30 PM; Iyengar Sat 12 9 AM; Mars Mon 14 noon; seven grahas Mon 14 6:30 PM; Mercury Wed 16 10 AM; Sivananda Thu 17 9 AM; Jupiter Fri 18 6:30 PM; Kabir Sat 19 9 AM. X follows each (quote cards and Muse one hour later, videos at 8 PM).",
-  "next": "Thu 10 Dec 10:15 AM: schedule the anger remake, then build video 12 (You are a small universe). Sat 12 Dec 10 AM: top up Muse's graha posts (Venus, Saturn, Rahu) after the rebuild and the rules check. Slots are tight: the anger remake and three Muse posts need four of the slots that open by Sat 12 Dec.",
-  "asked_him": "Friday's Jupiter Turns Backward: drop it, or post a shorter version with the dates and the one question and without the Moon-sign lines?"
+  "next": "Thu 10 Dec 10:15 AM: schedule the short Jupiter post, then build video 12. Thu 10 Dec 8:15 PM: schedule the anger remake. Sat 12 Dec 10 AM: top up Muse's graha posts (Venus, Saturn, Rahu) after the rebuild and the rules check, as slots allow.",
+  "asked_him": "Answered 9 Dec 1:55 PM: 'post a short version' (Jupiter Turns Backward)."
  }
 }
