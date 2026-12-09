@@ -2395,5 +2395,13 @@
   "buffer_after": "9 Dec 1:25 PM: 10 scheduled on each channel. IG: Krishnamurti Thu 10 9 AM; two birds Thu 10 6:30 PM; Moon Fri 11 6:30 PM; Iyengar Sat 12 9 AM; Mars Mon 14 noon; seven grahas Mon 14 6:30 PM; Mercury Wed 16 10 AM; Sivananda Thu 17 9 AM; Jupiter Fri 18 6:30 PM; Kabir Sat 19 9 AM. X follows each (quote cards and Muse one hour later, videos at 8 PM).",
   "next": "Thu 10 Dec 10:15 AM: schedule the short Jupiter post, then build video 12. Thu 10 Dec 8:15 PM: schedule the anger remake. Sat 12 Dec 10 AM: top up Muse's graha posts (Venus, Saturn, Rahu) after the rebuild and the rules check, as slots allow.",
   "asked_him": "Answered 9 Dec 1:55 PM: 'post a short version' (Jupiter Turns Backward)."
+ },
+ "newsletter_film_9dec": {
+  "said": "Sumant, Wed 9 Dec 2026 2:01 PM: 'and after this make highest quality video to promote sutram newsletter.'",
+  "files": "tools/reel/sunday_letter_film.py (sources and claims in its docstring); posts/the-sunday-letter/ (-1.mp4 1080x1920 79 s, -x.mp4 720x1280, -1.jpg cover at 3 s); captions/the-sunday-letter.txt; x-drafts/the-sunday-letter-x.txt; assets/fonts/noto-serif-devanagari-500.ttf (OFL, licence beside it) for the verse",
+  "claims": "Only the live site's own description of the Letter (Lovable src/components/home/LetterShowcase.tsx, read 9 Dec): free, every Sunday 9 AM ET; five readings and a little more; the eight parts and their lines; birthday edition; the consent line; first Letter right away. Through the lens says 'old voices' because lens.ts sends two or three quotes. Verse Bhagavad Gita 2.47 checked at shlokam.org.",
+  "shape": "Opening in plain words ('Every Sunday, a letter about you'; at the bottom 'Your week, read from your own birth chart'); the sealed envelope with the Sutram mark opens (bell); the Letter shows its index, then each part on a thread of eight beads; birthday edition; joining (email, one tick, 'You're in.'); the Letter folds back into the envelope, sealed (bell); end card 'Know yourself, one Sunday at a time.', The Sunday Letter, sutram.ca/newsletter.",
+  "replaces": "The 7 Dec film (posts/sunday-letter/, never posted).",
+  "status": "Built 9 Dec about 2:35 PM, stills and the video sent to him. Not scheduled: waiting for his yes and a slot (Buffer is full until the Jupiter post goes out Fri 11 Dec 10 AM). Proposed: Sat 12 Dec 6:30 PM Instagram, 8 PM X."
  }
 }
