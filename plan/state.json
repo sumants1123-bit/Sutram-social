@@ -2273,7 +2273,7 @@
   },
   "suggested_first": "12 (Lesson 1, his idea), 2 (Lesson 4, the I-maker), 5 (the anger remake, Lesson 6). His pick decides.",
   "proposed_page_changes": "Profile line; a step label on every cover (Koham · Ask / How you are built / Your map / Your path) in place of Know yourself and Philosophy; one last card everywhere (Koham? Who am I? then sutram.ca); sky news as a smaller strand; the course's module names on the four steps. None applied. Each needs his yes.",
-  "status": "9 Dec about 10:20 AM: first video in the new opening format (two birds) sent for review. Still open: whether the brief's rules cover Muse's scheduled posts (Jupiter Turns Backward goes out Fri 11 Dec 10 AM as written unless he says otherwise), the ending and link of lesson posts, the course's look, the five mirror-question posts, and which videos come next.",
+  "status": "9 Dec 1:25 PM: he approved everything at 11:43 AM. Two birds and Seven grahas are scheduled; the anger remake is built, sent, and waits for a Buffer slot. See scheduled_9dec. Still open: Jupiter Turns Backward (in drafts), the ending and link of lesson posts (sutram.ca stays for now), the course's look for lesson posts, the five mirror-question posts.",
   "topup": "send_later set for Sat 12 Dec 10:00 AM Toronto to top up Muse's posts (Venus, Saturn, Rahu).",
   "course_brief": {
    "received": "Sumant, Wed 9 Dec 2026 9:32 AM: 'here is the outline'. Saved word for word as plan/koham_course_brief.txt.",
@@ -2342,12 +2342,59 @@
   },
   "anger_remake_v2": "Ten beats in the five parts: the question; fire with an owner (Mars, ahamkara); wrong identification; the eight steps; Krishnamurti; Ramana Maharshi; Kashmir Shaivism (Spanda Karika 1.22, opened 9 Dec); the lamp on step one; in your chart (Moon, Venus, Mars, Mercury, Sun: lessons 2, 5, 6, 3, 4); a draft mirror question, then Start Lesson 1 free.",
   "open_questions": [
-   "The brief's rules against Muse's scheduled posts: Mars caption says 'your blood, your muscles' (Mon 14 Dec); Mercury caption says 'your hands' (Wed 16 Dec); 'Jupiter Turns Backward' gives each Moon sign a line for four months (Fri 11 Dec 10 AM). Asked him 9 Dec whether the rules cover Muse's posts. Nothing changed yet.",
+   "Jupiter Turns Backward (Fri 11 Dec): in Buffer drafts since 9 Dec 12:55 PM. Asked him: drop it, or a shorter version without the Moon-sign lines.",
    "Ending of a lesson post: the brief's 'Start Lesson 1 free' with the course link, or this morning's sutram.ca and sutram.ca/newsletter. Suggested: 'link in bio' in captions, the Linktree button carries the address.",
-   "Which videos to make first.",
    "Whether lesson posts take the course's look. Current designs untouched.",
    "Five mirror-question posts: waiting for his yes to design them."
   ],
   "sources_opened_9dec_more": "Brihadaranyaka 1.4.1-2 (Max Muller, universalfreemasonry.org); Spanda Karika 1.22 (Jaideva Singh, bhagavadgitausa.com); Bhagavata 8.9.24-26 (Tagare, wisdomlib); Katha 1.2.1-2 (Paramananda, gutenberg 3283). Not opened: Vijnana Bhairava on delight, Krishnamurti on pleasure and on fear and time, the text that calls the severed body Ketu."
+ },
+ "scheduled_9dec": {
+  "said": "Sumant, Wed 9 Dec 2026 11:43 AM: 'yeah brief rule cover for everything including muse post. everything is perfect lets go ahead and schedule everything all the videos as well'",
+  "reading": "The course brief's rules now cover every post, Muse's included. Schedule what is built; build the rest of the video list in the approved format, send each file, and schedule each as a Buffer slot opens (free plan: 10 scheduled posts a channel).",
+  "muse": {
+   "rule_in_tool": "tools/muse.py house(): 'a graha, a planet' is now 'a graha, one of the nine in your chart'; every other 'planet' becomes 'graha'. FIX 5 and 6 cut the body parts from Mars and Mercury.",
+   "captions_changed_in_buffer": {
+    "muse-graha-2-moon": "6b195fa883375f269b6565f4",
+    "muse-graha-3-mars": "6b195fb9feec3c12134f3fa2 (no 'your blood, your muscles')",
+    "muse-graha-4-mercury": "6b195fcbc6653585cd5bd0a1 (no 'your hands')",
+    "muse-graha-5-jupiter": "6b196009feec3c12134f73c3"
+   },
+   "x_posts": "checked, nothing to change",
+   "jupiter_backward": "Moved to Buffer drafts on both channels (IG 6b195f9683375f269b6558aa, X 6b195f9aa78ff2484588bb76) until he has looked at it: it gives each Moon sign a line for four months. Its caption and slide 2 still say 'the Sanskrit word for a planet'; a rebuild with the new tool fixes that if he wants it posted. The retrograde begins Sat 12 Dec 7:30 PM.",
+   "already_out": "The Sun post went out 9 Dec 10 AM (IG) and 11 AM (X) before this answer, with 'a graha, a planet' in its caption.",
+   "before_scheduling_more": "Rebuild each post with the updated tool and check it against the brief. Sky and forecast posts go to him first."
+  },
+  "videos": {
+   "two-birds-on-one-tree": {
+    "ig": "6b199708a80c7d6df6676b22",
+    "ig_at": "2026-12-10T18:30:00-05:00",
+    "x": "6b19970b7abee60ab782bc60",
+    "x_at": "2026-12-10T20:00:00-05:00",
+    "commit": "dde2ec07d2ad7c046732c7d66b4f72f327e1aaba"
+   },
+   "seven-grahas-one-life": {
+    "ig": "6b1998b5c9f68c148ddda695",
+    "ig_at": "2026-12-14T18:30:00-05:00",
+    "x": "6b1998b87abee60ab783ca96",
+    "x_at": "2026-12-14T20:00:00-05:00",
+    "commit": "ec24592fb1d27bc08401080f505174b71a108fcc",
+    "changed": "Opening in plain words ('Seven stages of life, seven parts of you'; What you will learn: the seven grahas in your chart, named). Jyotish glossed as Vedic astrology. Mercury's body line no longer says 'quick hands'. Only scenes 1, 2 and 5 were rendered again. Caption opens in plain words and adds Erik Erikson (eight stages; will is the strength of the toddler years), opened 9 Dec at simplypsychology.org/Erik-Erikson.html."
+   },
+   "where-anger-begins": {
+    "status": "Remade and sent to him 9 Dec 1:20 PM; NOT scheduled: Buffer refused it (10 of 10 scheduled).",
+    "planned": "Instagram Reel Thu 17 Dec 6:30 PM, X 8 PM, once a slot frees on Thu 10 Dec after 10 AM",
+    "reminder": "trig_012eUid3iEPm54uCW5C1k7V9, Thu 10 Dec 10:15 AM Toronto",
+    "commit": "ea8b4421559af3bd4be6c1b901bb8f1433fa18a4",
+    "script": "tools/reel/where_anger_begins_v2.py (v1 stays as its parts library)",
+    "length": "131.5 s, under X's 140 s",
+    "scenes": "opening; what happens (fire with an owner); what it means (two things taken as one); the picture (eight steps); in psychology (Bushman 2002, rumination); Krishnamurti; Ramana Maharshi; Kashmir Shaivism; the way out (a lamp on step one); in your chart (Moon, Venus, Mars, Mercury, Sun); a question to carry; end card",
+    "added_to_the_ten_beats": "'In psychology': Bushman, Personality and Social Psychology Bulletin 28(6), 2002, opened 9 Dec. Gita 3.27 and Hora Shastra 3.20 (fire is governed by Mars) also opened 9 Dec.",
+    "wording_changed_from_the_page": "Krishnamurti's line is 'there is only anger' (the page said 'no observer, only anger', which reads as a not-this-but-that sentence). 'Watch it without a name' left out, because the last question asks the viewer to name the step."
+   }
+  },
+  "buffer_after": "9 Dec 1:25 PM: 10 scheduled on each channel. IG: Krishnamurti Thu 10 9 AM; two birds Thu 10 6:30 PM; Moon Fri 11 6:30 PM; Iyengar Sat 12 9 AM; Mars Mon 14 noon; seven grahas Mon 14 6:30 PM; Mercury Wed 16 10 AM; Sivananda Thu 17 9 AM; Jupiter Fri 18 6:30 PM; Kabir Sat 19 9 AM. X follows each (quote cards and Muse one hour later, videos at 8 PM).",
+  "next": "Thu 10 Dec 10:15 AM: schedule the anger remake, then build video 12 (You are a small universe). Sat 12 Dec 10 AM: top up Muse's graha posts (Venus, Saturn, Rahu) after the rebuild and the rules check. Slots are tight: the anger remake and three Muse posts need four of the slots that open by Sat 12 Dec.",
+  "asked_him": "Friday's Jupiter Turns Backward: drop it, or post a shorter version with the dates and the one question and without the Moon-sign lines?"
  }
 }
