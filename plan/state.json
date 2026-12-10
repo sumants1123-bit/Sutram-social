@@ -2412,7 +2412,7 @@
    "weekly_analytics": "scheduled task trig_01EeGuhPbd6UtvAnJZHKmFVq, Sundays 7:43 PM Toronto (automatic approval); first run Sun 13 Dec",
    "baseline": "plan/analytics.md and plan/strategy.md (strategy v1)",
    "gunas_seed": "plan/gunas_seed.md",
-   "thursday_reminder": "trig_012eUid3iEPm54uCW5C1k7V9 now also turns the quote cards into short reels, then the Three strands reel, then video 12"
+   "thursday_reminder": "trig_012eUid3iEPm54uCW5C1k7V9: Jupiter post, then the quote cards as short reels, then video 12 (no three strands work)"
   },
   "quote_cards_buffer": {
    "iyengar": {
@@ -2431,6 +2431,7 @@
     "at": "Sat 19 Dec 9 AM / 10 AM"
    }
   },
-  "open": "Which first for the three strands: the reel (default) or the page."
+  "open": "None for the three strands: parked until he asks.",
+  "gunas": "9 Dec 9:19 PM: 'Lets not make any video on 3 strands yet'. Seed parked in plan/gunas_seed.md; nothing built; Thursday reminder no longer makes the reel."
  }
 }

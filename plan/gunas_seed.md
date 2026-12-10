@@ -1,5 +1,7 @@
 # Seed: the three strands (sattva, rajas, tamas)
 
+PARKED. Sumant, Wed 9 Dec 2026, 9:19 PM: "Lets not make any video on 3 strands yet". Build nothing on it until he asks.
+
 Sumant, Wed 9 Dec 2026, 8:46 PM: "Rajas, Tamas, Sattva. These rings exist everywhere, and that makes up the whole life.
 That's a fundamental strain [strand]. For example, soul is Sattva, mind is Rajas, body is Tamas, and they share the
 properties as well ... Things also operate in three: past, present, future ... Birth, life, death ... Which is called
