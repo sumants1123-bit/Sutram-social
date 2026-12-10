@@ -2360,7 +2360,7 @@
     "muse-graha-5-jupiter": "6b196009feec3c12134f73c3"
    },
    "x_posts": "checked, nothing to change",
-   "jupiter_backward": "Short version built (tools/muse.py SHORT[33]; 4 slides; commit 19dda62) and both Buffer drafts updated. Reminder trig_012eUid3iEPm54uCW5C1k7V9 moves them to Fri 11 Dec 10 AM IG / 11 AM X on Thu 10 Dec 10:15 AM, when the Krishnamurti posts free a slot.",
+   "jupiter_backward": "Short version (4 slides, commit 19dda62) scheduled 10 Dec 10:26 AM: IG 6b195f9683375f269b6558aa Fri 11 Dec 10 AM, X 6b195f9aa78ff2484588bb76 Fri 11 Dec 11 AM. Both read back as scheduled.",
    "already_out": "The Sun post went out 9 Dec 10 AM (IG) and 11 AM (X) before this answer, with 'a graha, a planet' in its caption.",
    "before_scheduling_more": "Rebuild each post with the updated tool and check it against the brief. Sky and forecast posts go to him first."
   },
@@ -2433,5 +2433,18 @@
   },
   "open": "None for the three strands: parked until he asks.",
   "gunas": "9 Dec 9:19 PM: 'Lets not make any video on 3 strands yet'. Seed parked in plan/gunas_seed.md; nothing built; Thursday reminder no longer makes the reel."
+ },
+ "sab_tera_10dec": {
+  "said": "Sumant, Thu 10 Dec 2026 10:16 AM: 'Sab Tera sab tera sab tera / Jado me hai hi nahi, ta kya mera. Write in both hindi and translate to english and make a beautiful post and post it. Add krishna element mininalostc desigj to it'",
+  "text": {
+   "hindi": "सब तेरा, सब तेरा, सब तेरा। / जदों मैं है ही नहीं, तां क्या मेरा।",
+   "english": "All is Yours, all is Yours, all is Yours. / When the 'I' itself is not, what is 'mine'?",
+   "note": "His own lines, his Punjabi 'jadon' and 'taan' kept. Not attributed to anyone. In the picture the Hindi has no commas (the Devanagari font has no Latin comma; the line breaks carry the pauses)."
+  },
+  "design": "12 s reel, cream Reels look: a bansuri (flute) with one peacock feather tied to it by red thread, small tassel; kicker 'ON LETTING GO' (plain-words opening); Hindi lines one by one, English below, Sutram mark. Tanpura drone, two soft bells, soft fade at the end for the loop.",
+  "files": "tools/reel/sab_tera.py; posts/sab-tera/ (sab-tera-1.mp4, sab-tera-x.mp4, sab-tera-1.jpg); captions/sab-tera.txt; x-drafts/sab-tera-x.txt; commit 954c80f",
+  "caption_source": "Bhagavad Gita 2.71 (nirmama, nirahankara), checked 10 Dec at holy-bhagavad-gita.org/chapter/2/verse/71/",
+  "posted": "shareNow 10 Dec 10:26 AM ET (so no scheduled slot was used): IG reel 6b1ac4aae968c730bc5d85e0 (cover at 9 s), X 6b1ac4b47d5e29247a56a01b (sent 10:26 AM). Buffer assets: IG video 6b1ac4a2ddfdaf505b065394, X video 6b1ac4a3ddfdaf505b065395.",
+  "buffer_note": "Buffer's create_post now takes media by asset id: upload_asset with the raw GitHub URL first (it came back ready at once), then attach { video: { id } }."
  }
 }
