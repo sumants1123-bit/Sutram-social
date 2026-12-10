@@ -2403,5 +2403,34 @@
   "shape": "Opening in plain words ('Every Sunday, a letter about you'; at the bottom 'Your week, read from your own birth chart'); the sealed envelope with the Sutram mark opens (bell); the Letter shows its index, then each part on a thread of eight beads; birthday edition; joining (email, one tick, 'You're in.'); the Letter folds back into the envelope, sealed (bell); end card 'Know yourself, one Sunday at a time.', The Sunday Letter, sutram.ca/newsletter.",
   "replaces": "The 7 Dec film (posts/sunday-letter/, never posted).",
   "status": "Built 9 Dec about 2:35 PM, stills and the video sent to him. Not scheduled: waiting for his yes and a slot (Buffer is full until the Jupiter post goes out Fri 11 Dec 10 AM). Proposed: Sat 12 Dec 6:30 PM Instagram, 8 PM X."
+ },
+ "rules_9dec_2046": {
+  "said": "Sumant, Wed 9 Dec 2026 8:46 PM: 'Yeah, don't worry about asking me every time, Claude and stuff. See wherever it fits best, and you can post it. You have to be my analytics manager as well. Keep analyzing past post frequencies, what worked, what not, and updating the strategy as well.'",
+  "meaning": "Schedule posts where they fit best without asking first, and tell him after. Run the analytics and keep plan/strategy.md current.",
+  "done": {
+   "newsletter_video": "send_later trig_012KP9sbfk71Hk9QhVj8b91a, Fri 11 Dec 11:20 AM: schedules it Sat 12 Dec 6:30 PM IG, 8 PM X",
+   "weekly_analytics": "scheduled task trig_01EeGuhPbd6UtvAnJZHKmFVq, Sundays 7:43 PM Toronto (automatic approval); first run Sun 13 Dec",
+   "baseline": "plan/analytics.md and plan/strategy.md (strategy v1)",
+   "gunas_seed": "plan/gunas_seed.md",
+   "thursday_reminder": "trig_012eUid3iEPm54uCW5C1k7V9 now also turns the quote cards into short reels, then the Three strands reel, then video 12"
+  },
+  "quote_cards_buffer": {
+   "iyengar": {
+    "ig": "6b0e30dccc53e2ea4f3d8d2d",
+    "x": "6b0e30df96b3c445a8b2535b",
+    "at": "Sat 12 Dec 9 AM / 10 AM"
+   },
+   "sivananda": {
+    "ig": "6b0e30e59c075e0c0e30aa76",
+    "x": "6b0e30e89c075e0c0e30abfe",
+    "at": "Thu 17 Dec 9 AM / 10 AM"
+   },
+   "kabir": {
+    "ig": "6b0e30ed80dc8b4d7f3ce6a9",
+    "x": "6b0e30ef7378ab8d190d9f74",
+    "at": "Sat 19 Dec 9 AM / 10 AM"
+   }
+  },
+  "open": "Which first for the three strands: the reel (default) or the page."
  }
 }
