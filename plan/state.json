@@ -2478,5 +2478,16 @@
    }
   },
   "check": "All six read back as scheduled at their old times, captions unchanged."
+ },
+ "video12_10dec": {
+  "what": "Video 12, You are a small universe (his idea, Lesson 1). 91 s, 8 scenes: plain-words opening; the old saying yat pinde tat brahmande; Charaka Sharira 5.3 to 5.5; the twelve signs flying from the ring onto one body, Aries the head to Pisces the feet (Hora Shastra 4.4, Santhanam), a falling note per sign; William James 1890 ch. 10 p. 301 (the felt I in the head and throat); the rising sign as house 1, the vessel (Hora Shastra 11.2, Lesson 1); Lesson 1's mirror question word for word; end card.",
+  "rules": "Signs on the body only, never grahas (brief). Scorpio shown as 'hidden parts' for Santhanam's 'privities'. No chart of any person.",
+  "files": "tools/reel/small_universe.py; posts/you-are-a-small-universe/ (-1.mp4, -x.mp4, -1.jpg cover at 3 s); captions/you-are-a-small-universe.txt; x-drafts/you-are-a-small-universe-x.txt; commit 0d4ff91",
+  "buffer": {
+   "ig_draft": "6b1ac8323d1ab2ccc3715da0 (reel, cover 3 s, asset 6b1ac8279b94dd5d79d288b4)",
+   "x_draft": "6b1ac8343d1ab2ccc3715f77 (asset 6b1ac8291ab05f1fc60c60a0)",
+   "planned": "Tue 15 Dec 6:30 PM IG / 8 PM X (a free day between Seven grahas Mon and the anger remake Thu)",
+   "status": "drafts: both channels at 10 of 10 scheduled. Reminder trig_012FjU2DaJYd3ztJbZSHyxTn, Fri 11 Dec 9 PM, moves them to the schedule after Muse's Moon post frees a slot."
+  }
  }
 }
