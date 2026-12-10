@@ -2444,7 +2444,39 @@
   "design": "12 s reel, cream Reels look: a bansuri (flute) with one peacock feather tied to it by red thread, small tassel; kicker 'ON LETTING GO' (plain-words opening); Hindi lines one by one, English below, Sutram mark. Tanpura drone, two soft bells, soft fade at the end for the loop.",
   "files": "tools/reel/sab_tera.py; posts/sab-tera/ (sab-tera-1.mp4, sab-tera-x.mp4, sab-tera-1.jpg); captions/sab-tera.txt; x-drafts/sab-tera-x.txt; commit 954c80f",
   "caption_source": "Bhagavad Gita 2.71 (nirmama, nirahankara), checked 10 Dec at holy-bhagavad-gita.org/chapter/2/verse/71/",
-  "posted": "shareNow 10 Dec 10:26 AM ET (so no scheduled slot was used): IG reel 6b1ac4aae968c730bc5d85e0 (cover at 9 s), X 6b1ac4b47d5e29247a56a01b (sent 10:26 AM). Buffer assets: IG video 6b1ac4a2ddfdaf505b065394, X video 6b1ac4a3ddfdaf505b065395.",
+  "posted": "shareNow 10 Dec 10:26 AM ET (so no scheduled slot was used): IG reel 6b1ac4aae968c730bc5d85e0 (cover at 9 s), X 6b1ac4b47d5e29247a56a01b (sent 10:26 AM). Buffer assets: IG video 6b1ac4a2ddfdaf505b065394, X video 6b1ac4a3ddfdaf505b065395. IG read back as sent at 10:29 AM ET: https://www.instagram.com/reel/DgxeYlBKgKC/",
   "buffer_note": "Buffer's create_post now takes media by asset id: upload_asset with the raw GitHub URL first (it came back ready at once), then attach { video: { id } }."
+ },
+ "quote_reels_10dec": {
+  "why": "strategy v1 (plan/strategy.md, 9 Dec): quote cards become 8 to 12 s moving reels; reels brought 62% of IG views with 9% of posts.",
+  "tool": "tools/reel/quote_reels.py (same words as the cards, from plan/wisdom_bank.json; plain-words opening line; cream Reels look; drone and soft bells)",
+  "files": "posts/<id>/<id>-reel.mp4, -reel-x.mp4, -reel.jpg (the card jpgs kept); commit 720ffd7",
+  "swapped_in_buffer_10dec": {
+   "iyengar": {
+    "ig": "6b0e30dccc53e2ea4f3d8d2d (reel, cover 8 s)",
+    "x": "6b0e30df96b3c445a8b2535b",
+    "at": "Sat 12 Dec 9 AM IG / 10 AM X",
+    "assets": "ig 6b1ac5bc211e2f86f17e250b, x 6b1ac5bd211e2f86f17e250e",
+    "motif": "one person standing still, a plumb line, a light rising from the feet to the head",
+    "opening": "ON THE BODY AND THE MIND"
+   },
+   "sivananda": {
+    "ig": "6b0e30e59c075e0c0e30aa76 (reel, cover 9.5 s)",
+    "x": "6b0e30e89c075e0c0e30abfe",
+    "at": "Thu 17 Dec 9 AM IG / 10 AM X",
+    "assets": "ig 6b1ac5c2b0a646d2b6c4cb2a, x 6b1ac5c390772e07be762948",
+    "motif": "six beads on one thread lighting one by one, a note of the scale for each",
+    "opening": "SIX WORDS FOR A WHOLE PATH"
+   },
+   "kabir": {
+    "ig": "6b0e30ed80dc8b4d7f3ce6a9 (reel, cover 8 s)",
+    "x": "6b0e30ef7378ab8d190d9f74",
+    "at": "Sat 19 Dec 9 AM IG / 10 AM X",
+    "assets": "ig 6b1ac5bf021c894880fc29d0, x 6b1ac5c0d3281ff84f71bdc5",
+    "motif": "one person sitting, rings of breath in for 4 s and out for 4 s",
+    "opening": "ON THE BREATH"
+   }
+  },
+  "check": "All six read back as scheduled at their old times, captions unchanged."
  }
 }
