@@ -2380,17 +2380,7 @@
     "commit": "ec24592fb1d27bc08401080f505174b71a108fcc",
     "changed": "Opening in plain words ('Seven stages of life, seven parts of you'; What you will learn: the seven grahas in your chart, named). Jyotish glossed as Vedic astrology. Mercury's body line no longer says 'quick hands'. Only scenes 1, 2 and 5 were rendered again. Caption opens in plain words and adds Erik Erikson (eight stages; will is the strength of the toddler years), opened 9 Dec at simplypsychology.org/Erik-Erikson.html."
    },
-   "where-anger-begins": {
-    "status": "Remade and sent to him 9 Dec 1:20 PM; NOT scheduled: Buffer refused it (10 of 10 scheduled).",
-    "planned": "Instagram Reel Thu 17 Dec 6:30 PM, X 8 PM, scheduled by a reminder on Thu 10 Dec 8:15 PM after the Two birds posts go out",
-    "reminder": "send_later Thu 10 Dec 8:15 PM Toronto (the 10:15 AM reminder now handles the Jupiter post)",
-    "commit": "ea8b4421559af3bd4be6c1b901bb8f1433fa18a4",
-    "script": "tools/reel/where_anger_begins_v2.py (v1 stays as its parts library)",
-    "length": "131.5 s, under X's 140 s",
-    "scenes": "opening; what happens (fire with an owner); what it means (two things taken as one); the picture (eight steps); in psychology (Bushman 2002, rumination); Krishnamurti; Ramana Maharshi; Kashmir Shaivism; the way out (a lamp on step one); in your chart (Moon, Venus, Mars, Mercury, Sun); a question to carry; end card",
-    "added_to_the_ten_beats": "'In psychology': Bushman, Personality and Social Psychology Bulletin 28(6), 2002, opened 9 Dec. Gita 3.27 and Hora Shastra 3.20 (fire is governed by Mars) also opened 9 Dec.",
-    "wording_changed_from_the_page": "Krishnamurti's line is 'there is only anger' (the page said 'no observer, only anger', which reads as a not-this-but-that sentence). 'Watch it without a name' left out, because the last question asks the viewer to name the step."
-   }
+   "where-anger-begins": "Remake (commit ea8b442) scheduled 10 Dec 8:16 PM by the reminder, after both Two birds posts read back as sent (IG 6:32 PM, X 8:01 PM; IG reel https://www.instagram.com/reel/DgyVwOfh4YD/). IG reel 6b1b4edf898034b45229d6e5 Thu 17 Dec 6:30 PM (cover 3 s, asset 6b1b4ed4467382196224f2be); X 6b1b4ee1a8083ebd215dc29c Thu 17 Dec 8 PM (asset 6b1b4ed60e4e9db31043bea2). Both read back as scheduled."
   },
   "buffer_after": "9 Dec 1:25 PM: 10 scheduled on each channel. IG: Krishnamurti Thu 10 9 AM; two birds Thu 10 6:30 PM; Moon Fri 11 6:30 PM; Iyengar Sat 12 9 AM; Mars Mon 14 noon; seven grahas Mon 14 6:30 PM; Mercury Wed 16 10 AM; Sivananda Thu 17 9 AM; Jupiter Fri 18 6:30 PM; Kabir Sat 19 9 AM. X follows each (quote cards and Muse one hour later, videos at 8 PM).",
   "next": "Thu 10 Dec 10:15 AM: schedule the short Jupiter post, then build video 12. Thu 10 Dec 8:15 PM: schedule the anger remake. Sat 12 Dec 10 AM: top up Muse's graha posts (Venus, Saturn, Rahu) after the rebuild and the rules check, as slots allow.",
