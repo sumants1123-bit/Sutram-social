@@ -37,6 +37,7 @@ FIX = {
         ('72 hours apart', '48 hours apart', 'Thu 10 Dec 7:30 PM to Sat 12 Dec 7:31 PM is 48 hours')],
     5: [('It rules your energy, your blood, your muscles, your land and property, and your younger siblings.', 'It rules your energy, your land and property, and your younger siblings.', 'brief, 9 Dec: never link grahas to body parts')],
     6: [('It rules your words, your numbers, your hands, and how you pick up a new skill.', 'It rules your words, your numbers, and how you pick up a new skill.', 'brief, 9 Dec: never link grahas to body parts')],
+    8: [(' Venus does not need money, it needs attention.', '', 'brief, 9 Dec: no "not this, but that" sentences')],
     38: [('Sunday, Mar 1, 2027', 'Monday, Mar 1, 2027', 'Mar 1, 2027 is a Monday; the engine has Jupiter meeting Ketu Mon 1 Mar, 6:04 AM Toronto, both at 25.5 degrees Cancer in Ashlesha')],
 }
 
@@ -53,6 +54,14 @@ SHORT = {
         caption=['Jupiter, the teacher graha (graha is the Sanskrit word for a planet), turns backward in Leo on Saturday, Dec 12, at 7:30 PM, and it moves forward again on Monday, Apr 12, 2027. When a graha moves backward, its work turns inward, and Jupiter is about growth, wisdom, teachers, and big plans. So the question for these four months is simple: what did you start earlier this year, and is it still worth growing?',
                  'Check your own chart: open your free chart on sutram.ca, find Jupiter, and see which sign and house it sits in.']),
 }
+
+# The opening rule. Sumant, Wed 9 Dec 2026 9:50 AM: every video and post opens with the topic in plain words, no astrology
+# or philosophy words, and at the bottom what you learn about your chart. Her subtitle is already the plain words, so on
+# the cover it becomes the title and the graha moves to the foot, as on the Reels ('What you will learn'); the caption
+# opens with the same line. Venus onward (built 12 Dec); Sun to Jupiter went out with her first covers.
+OPEN = {8: dict(learn='Venus in your chart'), 9: dict(learn='Saturn in your chart'),
+        10: dict(learn='Rahu in your chart'), 11: dict(learn='Ketu in your chart')}
+OPEN_KICK = 'Know yourself · In plain words'
 
 GRAHAS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu']
 
@@ -253,6 +262,13 @@ def cover(p, D, P, s):
     if D.get('art'): o.append(f'<div style="margin-bottom:{44 * s:.0f}px">{RL.orbs_row(D["art"], P, s, D.get("orbgap", 30))}</div>')
     if D.get('art_chart'): o.append(chart_html(P, 380 * s, D['art_chart'], None, 1, s))
     if D.get('art_html') == 'eclipse': o.append(f'<div style="margin-bottom:{36 * s:.0f}px">{eclipse(P, 340 * s)}</div>')
+    if D.get('open'):   # the opening rule: the topic in plain words, and at the foot what you learn about your chart
+        tt = p['subtitle']; size = 104 if len(tt) <= 28 else 94 if len(tt) <= 34 else 86
+        o.append(f'<div class="t" style="font-size:{size * s:.1f}px;max-width:900px;text-wrap:balance">{esc(tt)}</div>')
+        o.append(rule(P, s, 34))
+        o.append(f'<div class="lab" style="font-size:{23 * s:.1f}px;margin-top:{44 * s:.0f}px">What you will learn</div>'
+                 f'<div class="sub" style="margin-top:{14 * s:.0f}px;font-size:{52 * s:.1f}px">{esc(D["open"]["learn"])}</div>')
+        return ''.join(o)
     if p.get('question'): o.append(f'<div class="cv-q" style="font-size:{23 * s:.1f}px">{esc(p["question"])}</div>')
     tt = p['title']; size = 112 if len(tt) <= 18 else 100 if len(tt) <= 26 else 88
     o.append(f'<div class="t" style="font-size:{size * s:.1f}px">{esc(tt)}</div>')
@@ -341,7 +357,7 @@ def plan(n, p, D, log):
 
 
 def caption(n, p, log):
-    paras = p['caption']
+    paras = ([p['subtitle']] if n in OPEN and p.get('subtitle') else []) + p['caption']   # the opening rule: plain words first
     return '\n\n'.join(paras) + '\n\nsutram.ca\nsutram.ca/newsletter'       # Sumant, 9 Dec 2026: sutram.ca first now, asksutram.com goes private
 
 
@@ -362,6 +378,7 @@ def film(pg, html, fn, out, pid, i):
 
 def render(n, motion=False):
     posts = json.load(open(POSTS)); D = design(n, posts[n]); pid = D['id']; P = L.PAL[D['look']]
+    if n in OPEN: D = {**D, 'open': OPEN[n]}
     log = []; raw = {**posts[n], **SHORT[n]} if n in SHORT else posts[n]
     if n in SHORT: log.append(('the long post', 'the short version', 'Sumant, 9 Dec: post a short version'))
     p = clean(n, raw, log); sl = plan(n, p, D, log); cap_txt = caption(n, p, log)
@@ -370,7 +387,8 @@ def render(n, motion=False):
         b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 1080, 'height': 1350}, device_scale_factor=2)
         for i, (kind, t) in enumerate(sl, 1):
             for s in (1, .96, .92, .88, .84, .8):
-                kick = '' if i == 1 and D['kicker'].lower() in p['title'].lower() else D['kicker']   # the cover does not say its title twice
+                if i == 1 and D.get('open'): kick = OPEN_KICK                                         # the opening says no astrology word up top
+                else: kick = '' if i == 1 and D['kicker'].lower() in p['title'].lower() else D['kicker']   # the cover does not say its title twice
                 html = page(P, kick, slide_html(kind, t, p, D, P, s), i * 13 + n, swipe=(i == 1), num=(i, len(sl)))
                 fn = os.path.join(out, f'_s{i}.html'); open(fn, 'w').write(html); pg.goto('file://' + fn); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(200)
                 ov = pg.evaluate("()=>{const b=document.querySelector('.body');return b.scrollHeight-b.clientHeight}")
