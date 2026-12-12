@@ -2478,7 +2478,8 @@
    "ig_draft": "6b1ac8323d1ab2ccc3715da0 (reel, cover 3 s, asset 6b1ac8279b94dd5d79d288b4)",
    "x_draft": "6b1ac8343d1ab2ccc3715f77 (asset 6b1ac8291ab05f1fc60c60a0)",
    "planned": "Tue 15 Dec 6:30 PM IG / 8 PM X (a free day between Seven grahas Mon and the anger remake Thu)",
-   "status": "drafts: both channels at 10 of 10 scheduled. Reminder trig_012FjU2DaJYd3ztJbZSHyxTn, Fri 11 Dec 9 PM, moves them to the schedule after Muse's Moon post frees a slot."
-  }
+   "status": "scheduled 11 Dec 9 PM Toronto by reminder trig_012FjU2DaJYd3ztJbZSHyxTn after Muse's Moon post freed a slot: IG 6b1ac8323d1ab2ccc3715da0 Tue 15 Dec 6:30 PM (dueAt 2026-12-15T23:30Z), X 6b1ac8343d1ab2ccc3715f77 Tue 15 Dec 8 PM (dueAt 2026-12-16T01:00Z); both read back as scheduled"
+  },
+  "status": "scheduled"
  }
 }
