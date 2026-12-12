@@ -38,6 +38,12 @@ FIX = {
     5: [('It rules your energy, your blood, your muscles, your land and property, and your younger siblings.', 'It rules your energy, your land and property, and your younger siblings.', 'brief, 9 Dec: never link grahas to body parts')],
     6: [('It rules your words, your numbers, your hands, and how you pick up a new skill.', 'It rules your words, your numbers, and how you pick up a new skill.', 'brief, 9 Dec: never link grahas to body parts')],
     8: [(' Venus does not need money, it needs attention.', '', 'brief, 9 Dec: no "not this, but that" sentences')],
+    37: [(' It is not actually going backward.', '', 'brief, 9 Dec: no "not this, but that" sentences'),
+         ('Retrograde does not mean weak. The old books say the opposite: a backward-moving', 'The old books say a backward-moving', 'brief, 9 Dec: no "not this, but that" sentences'),
+         (' It has more power, not less.', '', 'brief, 9 Dec: no "not this, but that" sentences'),
+         ('That is not the sky working against you. ', '', 'brief, 9 Dec: no "not this, but that" sentences'),
+         ('Backward is not broken. It is review.', 'Review, fix, finish, return.', 'brief, 9 Dec: no "not this, but that" sentences'),
+         ('A graha turns retrograde when', 'A graha, one of the nine in your chart, turns retrograde when', 'brief, 9 Dec: each Sanskrit term explained where it first appears')],
     38: [('Sunday, Mar 1, 2027', 'Monday, Mar 1, 2027', 'Mar 1, 2027 is a Monday; the engine has Jupiter meeting Ketu Mon 1 Mar, 6:04 AM Toronto, both at 25.5 degrees Cancer in Ashlesha')],
 }
 
@@ -60,7 +66,9 @@ SHORT = {
 # the cover it becomes the title and the graha moves to the foot, as on the Reels ('What you will learn'); the caption
 # opens with the same line. Venus onward (built 12 Dec); Sun to Jupiter went out with her first covers.
 OPEN = {8: dict(learn='Venus in your chart'), 9: dict(learn='Saturn in your chart'),
-        10: dict(learn='Rahu in your chart'), 11: dict(learn='Ketu in your chart')}
+        10: dict(learn='Rahu in your chart'), 11: dict(learn='Ketu in your chart'),
+        # a sky post: her title says 'Retrograde', so the plain words are her own from slide 2, and the label says what kind of post it is
+        37: dict(title='Review, fix, finish, return', learn='Retrograde grahas in your chart', kick='Current sky · In plain words')}
 OPEN_KICK = 'Know yourself · In plain words'
 
 GRAHAS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu']
@@ -263,7 +271,7 @@ def cover(p, D, P, s):
     if D.get('art_chart'): o.append(chart_html(P, 380 * s, D['art_chart'], None, 1, s))
     if D.get('art_html') == 'eclipse': o.append(f'<div style="margin-bottom:{36 * s:.0f}px">{eclipse(P, 340 * s)}</div>')
     if D.get('open'):   # the opening rule: the topic in plain words, and at the foot what you learn about your chart
-        tt = p['subtitle']; size = 104 if len(tt) <= 28 else 94 if len(tt) <= 34 else 86
+        tt = D['open'].get('title') or p['subtitle']; size = 104 if len(tt) <= 28 else 94 if len(tt) <= 34 else 86
         o.append(f'<div class="t" style="font-size:{size * s:.1f}px;max-width:900px;text-wrap:balance">{esc(tt)}</div>')
         o.append(rule(P, s, 34))
         o.append(f'<div class="lab" style="font-size:{23 * s:.1f}px;margin-top:{44 * s:.0f}px">What you will learn</div>'
@@ -357,7 +365,8 @@ def plan(n, p, D, log):
 
 
 def caption(n, p, log):
-    paras = ([p['subtitle']] if n in OPEN and p.get('subtitle') else []) + p['caption']   # the opening rule: plain words first
+    first = (OPEN[n].get('title') or p.get('subtitle')) if n in OPEN else None
+    paras = ([first] if first else []) + p['caption']   # the opening rule: plain words first
     return '\n\n'.join(paras) + '\n\nsutram.ca\nsutram.ca/newsletter'       # Sumant, 9 Dec 2026: sutram.ca first now, asksutram.com goes private
 
 
@@ -387,7 +396,7 @@ def render(n, motion=False):
         b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 1080, 'height': 1350}, device_scale_factor=2)
         for i, (kind, t) in enumerate(sl, 1):
             for s in (1, .96, .92, .88, .84, .8):
-                if i == 1 and D.get('open'): kick = OPEN_KICK                                         # the opening says no astrology word up top
+                if i == 1 and D.get('open'): kick = D['open'].get('kick', OPEN_KICK)                                        # the opening says no astrology word up top
                 else: kick = '' if i == 1 and D['kicker'].lower() in p['title'].lower() else D['kicker']   # the cover does not say its title twice
                 html = page(P, kick, slide_html(kind, t, p, D, P, s), i * 13 + n, swipe=(i == 1), num=(i, len(sl)))
                 fn = os.path.join(out, f'_s{i}.html'); open(fn, 'w').write(html); pg.goto('file://' + fn); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(200)

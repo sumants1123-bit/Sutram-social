@@ -10,7 +10,7 @@
   ],
   [
    "prose",
-   "A graha turns retrograde when, seen from Earth, it looks like it is moving backward through the sky. It is not actually going backward. It only looks that way, the way a slower car looks like it is moving backward when you overtake it on the highway."
+   "A graha, one of the nine in your chart, turns retrograde when, seen from Earth, it looks like it is moving backward through the sky. It only looks that way, the way a slower car looks like it is moving backward when you overtake it on the highway."
   ],
   [
    "prose",
@@ -18,11 +18,11 @@
   ],
   [
    "prose",
-   "Retrograde does not mean weak. The old books say the opposite: a backward-moving graha is strong, because it is closest to Earth and brightest in the sky. It has more power, not less. The power just points inward."
+   "The old books say a backward-moving graha is strong, because it is closest to Earth and brightest in the sky. The power just points inward."
   ],
   [
    "prose",
-   "What it feels like: plans slow down, old people and old issues come back, things you thought were done need one more look. That is not the sky working against you. That is the review doing its job."
+   "What it feels like: plans slow down, old people and old issues come back, things you thought were done need one more look. That is the review doing its job."
   ],
   [
    "prose",
@@ -37,7 +37,38 @@
    "Check your own chart: open your free chart on sutram.ca and find which graha is retrograde in your chart right now, or was retrograde when you were born. That is the part of your life that works in review mode."
   ]
  ],
- "caption": "A graha turns retrograde when, seen from Earth, it looks like it is moving backward through the sky. It is not actually going backward. It only looks that way, the way a slower car looks like it is moving backward when you overtake it on the highway. In Vedic astrology, a retrograde graha turns its work inward. Direct motion is outward: launch, build, show. Retrograde motion is inward: review, fix, finish, return. And here is the part most people get wrong. Retrograde does not mean weak. The old books say the opposite: a backward-moving graha is strong, because it is closest to Earth and brightest in the sky. It has more power, not less. The power just points inward. So when a graha is retrograde, plans slow down, old people and old issues come back, and things you thought were done need one more look. That is not the sky working against you. That is the review doing its job. What to do: finish what is half done, fix what was rushed, re-read the plan, and do not force a big new launch. Right now Jupiter is in review since Dec 12, Mars goes into review on Jan 10, and Saturn just turned forward again on Dec 10. Find the retrograde graha in your chart, and you will find the part of your life that works in review mode.\n\nsutram.ca\nsutram.ca/newsletter",
- "fixes": [],
+ "caption": "Review, fix, finish, return\n\nA graha, one of the nine in your chart, turns retrograde when, seen from Earth, it looks like it is moving backward through the sky. It only looks that way, the way a slower car looks like it is moving backward when you overtake it on the highway. In Vedic astrology, a retrograde graha turns its work inward. Direct motion is outward: launch, build, show. Retrograde motion is inward: review, fix, finish, return. And here is the part most people get wrong. The old books say a backward-moving graha is strong, because it is closest to Earth and brightest in the sky. The power just points inward. So when a graha is retrograde, plans slow down, old people and old issues come back, and things you thought were done need one more look. That is the review doing its job. What to do: finish what is half done, fix what was rushed, re-read the plan, and do not force a big new launch. Right now Jupiter is in review since Dec 12, Mars goes into review on Jan 10, and Saturn just turned forward again on Dec 10. Find the retrograde graha in your chart, and you will find the part of your life that works in review mode.\n\nsutram.ca\nsutram.ca/newsletter",
+ "fixes": [
+  [
+   " It has more power, not less.",
+   "",
+   "brief, 9 Dec: no \"not this, but that\" sentences"
+  ],
+  [
+   " It is not actually going backward.",
+   "",
+   "brief, 9 Dec: no \"not this, but that\" sentences"
+  ],
+  [
+   "A graha turns retrograde when",
+   "A graha, one of the nine in your chart, turns retrograde when",
+   "brief, 9 Dec: each Sanskrit term explained where it first appears"
+  ],
+  [
+   "Backward is not broken. It is review.",
+   "Review, fix, finish, return.",
+   "brief, 9 Dec: no \"not this, but that\" sentences"
+  ],
+  [
+   "Retrograde does not mean weak. The old books say the opposite: a backward-moving",
+   "The old books say a backward-moving",
+   "brief, 9 Dec: no \"not this, but that\" sentences"
+  ],
+  [
+   "That is not the sky working against you. ",
+   "",
+   "brief, 9 Dec: no \"not this, but that\" sentences"
+  ]
+ ],
  "look": "night"
 }
