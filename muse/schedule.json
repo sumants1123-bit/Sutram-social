@@ -1,42 +1,248 @@
 {
  "note": "Muse's posts, Dec 2026 to Feb 2027. Times are Toronto. 'proposed': Muse gave no date, Claude picked one (Sumant to confirm). status: planned | scheduled (with buffer_id) | sent | draft (held in Buffer's drafts). 9 Dec: the course brief's rules (plan/koham_course_brief.txt) cover every post from now on. Rebuild a post with tools/muse.py and check it against the brief before scheduling it; sky and forecast posts go to Sumant first.",
  "posts": [
-  {"id": "muse-graha-1-sun", "n": 3, "at": "2026-12-09T10:00:00-05:00", "status": "sent", "buffer_ig": "6b195c1a356f3c99d6fc207a", "buffer_x": "6b195c249bb0b979dd0d77d1", "x_at": "one hour after the Instagram time", "note": "Went out 9 Dec before the brief covered Muse's posts; its caption says 'a graha, a planet'."},
-  {"id": "muse-sky-jupiter-backward", "n": 33, "at": "2026-12-11T10:00:00-05:00", "status": "scheduled", "buffer_ig": "6b195f9683375f269b6558aa", "buffer_x": "6b195f9aa78ff2484588bb76", "x_at": "one hour after the Instagram time", "note": "9 Dec 1:55 PM: Sumant chose 'post a short version'. Rebuilt as 4 slides (dates, the one question, the Jupiter 'Check your own chart' line; no Moon-sign lines, no 'not this, but that' lines; graha gloss without 'planet'), commit 19dda62. Both Buffer drafts updated. Buffer is full (10 of 10), so a reminder moves them to Fri 11 Dec 10 AM (IG) and 11 AM (X) on Thu 10 Dec 10:15 AM. Engine check 9 Dec: backward Sat 12 Dec 7:30 PM EST at Leo 2.79; forward Mon 12 Apr 2027 10:42 PM EDT at Cancer 22.75. 10 Dec 10:26 AM: scheduled by the reminder (IG Fri 11 Dec 10 AM, X 11 AM); both read back as scheduled."},
-  {"id": "muse-graha-2-moon", "n": 4, "at": "2026-12-11T18:30:00-05:00", "status": "scheduled", "buffer_ig": "6b195fa883375f269b6565f4", "buffer_x": "6b195faba78ff2484588cb39", "x_at": "one hour after the Instagram time", "note": "9 Dec 12:55 PM: caption corrected in Buffer for the brief (graha gloss without 'planet'; no body parts)."},
-  {"id": "muse-graha-3-mars", "n": 5, "at": "2026-12-14T12:00:00-05:00", "status": "scheduled", "buffer_ig": "6b195fb9feec3c12134f3fa2", "buffer_x": "6b195fbc51d9b0f27b3e808a", "x_at": "one hour after the Instagram time", "note": "9 Dec 12:55 PM: caption corrected in Buffer for the brief (graha gloss without 'planet'; no body parts)."},
-  {"id": "muse-graha-4-mercury", "n": 6, "at": "2026-12-16T10:00:00-05:00", "status": "scheduled", "buffer_ig": "6b195fcbc6653585cd5bd0a1", "buffer_x": "6b195fcd83375f269b657a55", "x_at": "one hour after the Instagram time", "note": "9 Dec 12:55 PM: caption corrected in Buffer for the brief (graha gloss without 'planet'; no body parts)."},
-  {"id": "muse-graha-5-jupiter", "n": 7, "at": "2026-12-18T18:30:00-05:00", "status": "scheduled", "buffer_ig": "6b196009feec3c12134f73c3", "buffer_x": "6b19600bc6653585cd5c05dc", "x_at": "one hour after the Instagram time", "note": "9 Dec 12:55 PM: caption corrected in Buffer for the brief (graha gloss without 'planet'; no body parts)."},
-  {"id": "muse-extra-retrograde", "n": 37, "at": "2026-12-19T09:00:00-05:00", "proposed": true, "why": "its slides say Jupiter turned backward on Dec 12 and Mars turns backward on Jan 10, so it must go out between those dates", "note": "Sat 19 Dec 9 AM is taken by the Kabir quote card; needs another slot and his yes (proposed date)"},
-  {"id": "muse-graha-6-venus", "n": 8, "at": "2026-12-21T12:00:00-05:00"},
-  {"id": "muse-graha-7-saturn", "n": 9, "at": "2026-12-23T10:00:00-05:00"},
-  {"id": "muse-graha-8-rahu", "n": 10, "at": "2026-12-25T18:30:00-05:00"},
-  {"id": "muse-extra-sade-sati", "n": 29, "at": "2026-12-26T09:00:00-05:00", "proposed": true, "why": "three days after the Saturn post"},
-  {"id": "muse-graha-9-ketu", "n": 11, "at": "2026-12-28T12:00:00-05:00"},
-  {"id": "muse-house-1", "n": 12, "at": "2026-12-30T10:00:00-05:00"},
-  {"id": "muse-extra-read-2027", "n": 32, "at": "2026-12-30T18:30:00-05:00"},
-  {"id": "muse-house-2", "n": 13, "at": "2027-01-01T18:30:00-05:00"},
-  {"id": "muse-extra-dasha", "n": 39, "at": "2027-01-02T09:00:00-05:00", "proposed": true, "why": "right after How to read 2027, which starts with your dasha"},
-  {"id": "muse-house-3", "n": 14, "at": "2027-01-04T12:00:00-05:00"},
-  {"id": "muse-house-4", "n": 15, "at": "2027-01-06T10:00:00-05:00"},
-  {"id": "muse-house-5", "n": 16, "at": "2027-01-08T18:30:00-05:00"},
-  {"id": "muse-sky-mars-backward", "n": 34, "at": "2027-01-09T09:00:00-05:00"},
-  {"id": "muse-house-6", "n": 17, "at": "2027-01-11T12:00:00-05:00"},
-  {"id": "muse-house-7", "n": 18, "at": "2027-01-13T10:00:00-05:00"},
-  {"id": "muse-house-8", "n": 19, "at": "2027-01-15T18:30:00-05:00"},
-  {"id": "muse-extra-atmakaraka", "n": 30, "at": "2027-01-16T09:00:00-05:00", "proposed": true, "why": "a week with three posts"},
-  {"id": "muse-house-9", "n": 20, "at": "2027-01-18T12:00:00-05:00"},
-  {"id": "muse-house-10", "n": 21, "at": "2027-01-20T10:00:00-05:00"},
-  {"id": "muse-house-11", "n": 22, "at": "2027-01-22T18:30:00-05:00"},
-  {"id": "muse-sky-jupiter-cancer", "n": 35, "at": "2027-01-23T09:00:00-05:00"},
-  {"id": "muse-house-12", "n": 23, "at": "2027-01-25T12:00:00-05:00"},
-  {"id": "muse-sign-aries", "n": 24, "at": "2027-01-27T10:00:00-05:00"},
-  {"id": "muse-sign-taurus", "n": 25, "at": "2027-01-29T18:30:00-05:00"},
-  {"id": "muse-extra-kaal-sarp", "n": 31, "at": "2027-01-30T09:00:00-05:00", "proposed": true, "why": "a week with three posts"},
-  {"id": "muse-sign-gemini", "n": 26, "at": "2027-02-01T12:00:00-05:00"},
-  {"id": "muse-sign-cancer", "n": 27, "at": "2027-02-03T10:00:00-05:00"},
-  {"id": "muse-sky-eclipse", "n": 36, "at": "2027-02-05T10:00:00-05:00"},
-  {"id": "muse-sign-leo", "n": 28, "at": "2027-02-05T18:30:00-05:00"},
-  {"id": "muse-extra-jupiter-ketu", "n": 38, "at": "2027-02-27T09:00:00-05:00", "proposed": true, "why": "two days before the meeting on Mar 1"}
+  {
+   "id": "muse-graha-1-sun",
+   "n": 3,
+   "at": "2026-12-09T10:00:00-05:00",
+   "status": "sent",
+   "buffer_ig": "6b195c1a356f3c99d6fc207a",
+   "buffer_x": "6b195c249bb0b979dd0d77d1",
+   "x_at": "one hour after the Instagram time",
+   "note": "Went out 9 Dec before the brief covered Muse's posts; its caption says 'a graha, a planet'."
+  },
+  {
+   "id": "muse-sky-jupiter-backward",
+   "n": 33,
+   "at": "2026-12-11T10:00:00-05:00",
+   "status": "scheduled",
+   "buffer_ig": "6b195f9683375f269b6558aa",
+   "buffer_x": "6b195f9aa78ff2484588bb76",
+   "x_at": "one hour after the Instagram time",
+   "note": "9 Dec 1:55 PM: Sumant chose 'post a short version'. Rebuilt as 4 slides (dates, the one question, the Jupiter 'Check your own chart' line; no Moon-sign lines, no 'not this, but that' lines; graha gloss without 'planet'), commit 19dda62. Both Buffer drafts updated. Buffer is full (10 of 10), so a reminder moves them to Fri 11 Dec 10 AM (IG) and 11 AM (X) on Thu 10 Dec 10:15 AM. Engine check 9 Dec: backward Sat 12 Dec 7:30 PM EST at Leo 2.79; forward Mon 12 Apr 2027 10:42 PM EDT at Cancer 22.75. 10 Dec 10:26 AM: scheduled by the reminder (IG Fri 11 Dec 10 AM, X 11 AM); both read back as scheduled."
+  },
+  {
+   "id": "muse-graha-2-moon",
+   "n": 4,
+   "at": "2026-12-11T18:30:00-05:00",
+   "status": "scheduled",
+   "buffer_ig": "6b195fa883375f269b6565f4",
+   "buffer_x": "6b195faba78ff2484588cb39",
+   "x_at": "one hour after the Instagram time",
+   "note": "9 Dec 12:55 PM: caption corrected in Buffer for the brief (graha gloss without 'planet'; no body parts)."
+  },
+  {
+   "id": "muse-graha-3-mars",
+   "n": 5,
+   "at": "2026-12-14T12:00:00-05:00",
+   "status": "scheduled",
+   "buffer_ig": "6b195fb9feec3c12134f3fa2",
+   "buffer_x": "6b195fbc51d9b0f27b3e808a",
+   "x_at": "one hour after the Instagram time",
+   "note": "9 Dec 12:55 PM: caption corrected in Buffer for the brief (graha gloss without 'planet'; no body parts)."
+  },
+  {
+   "id": "muse-graha-4-mercury",
+   "n": 6,
+   "at": "2026-12-16T10:00:00-05:00",
+   "status": "scheduled",
+   "buffer_ig": "6b195fcbc6653585cd5bd0a1",
+   "buffer_x": "6b195fcd83375f269b657a55",
+   "x_at": "one hour after the Instagram time",
+   "note": "9 Dec 12:55 PM: caption corrected in Buffer for the brief (graha gloss without 'planet'; no body parts)."
+  },
+  {
+   "id": "muse-graha-5-jupiter",
+   "n": 7,
+   "at": "2026-12-18T18:30:00-05:00",
+   "status": "scheduled",
+   "buffer_ig": "6b196009feec3c12134f73c3",
+   "buffer_x": "6b19600bc6653585cd5c05dc",
+   "x_at": "one hour after the Instagram time",
+   "note": "9 Dec 12:55 PM: caption corrected in Buffer for the brief (graha gloss without 'planet'; no body parts)."
+  },
+  {
+   "id": "muse-extra-retrograde",
+   "n": 37,
+   "at": "2026-12-19T09:00:00-05:00",
+   "proposed": true,
+   "why": "its slides say Jupiter turned backward on Dec 12 and Mars turns backward on Jan 10, so it must go out between those dates",
+   "note": "Sat 19 Dec 9 AM is taken by the Kabir quote card; needs another slot and his yes (proposed date) 12 Dec: asked Sumant for a slot, proposing Sun 20 Dec 9 AM (a sky post, so he sees it first)."
+  },
+  {
+   "id": "muse-graha-6-venus",
+   "n": 8,
+   "at": "2026-12-21T12:00:00-05:00",
+   "status": "scheduled",
+   "buffer_ig": "6b1d63eaf30f22d706d29203",
+   "buffer_x": "6b1d63ec669944ad5fdee716",
+   "x_at": "one hour after the Instagram time",
+   "note": "12 Dec 10 AM: rebuilt (commit 84a0409) with the plain-words opening (cover title 'Love, money, and good taste', 'What you will learn: Venus in your chart' at the foot, caption opens with the same line); brief: dropped 'Venus does not need money, it needs attention.' and 'a graha, a planet' glossed without 'planet'. Moving cover. Scheduled Mon 21 Dec 12 PM IG, 1 PM X."
+  },
+  {
+   "id": "muse-graha-7-saturn",
+   "n": 9,
+   "at": "2026-12-23T10:00:00-05:00",
+   "status": "draft",
+   "buffer_ig": "6b1d6416eb81417f37172337",
+   "buffer_x": "6b1d6418669944ad5fdeec4a",
+   "x_at": "one hour after the Instagram time",
+   "note": "12 Dec 10 AM: rebuilt (commit 84a0409) with the plain-words opening ('Work, limits, and the slow road'); 'a planet' glossed. In Buffer drafts with its time (both queues at 10). A reminder Mon 14 Dec 1:15 PM moves it to the schedule."
+  },
+  {
+   "id": "muse-graha-8-rahu",
+   "n": 10,
+   "at": "2026-12-25T18:30:00-05:00",
+   "status": "draft",
+   "buffer_ig": "6b1d64206424bceeb223805c",
+   "buffer_x": "6b1d6422eb81417f371723af",
+   "x_at": "one hour after the Instagram time",
+   "note": "12 Dec 10 AM: rebuilt (commit 84a0409) with the plain-words opening ('Hunger, ambition, and the pull of the new'); 'a shadow planet' glossed. In Buffer drafts with its time. A reminder Mon 14 Dec 1:15 PM moves it to the schedule."
+  },
+  {
+   "id": "muse-extra-sade-sati",
+   "n": 29,
+   "at": "2026-12-26T09:00:00-05:00",
+   "proposed": true,
+   "why": "three days after the Saturn post"
+  },
+  {
+   "id": "muse-graha-9-ketu",
+   "n": 11,
+   "at": "2026-12-28T12:00:00-05:00"
+  },
+  {
+   "id": "muse-house-1",
+   "n": 12,
+   "at": "2026-12-30T10:00:00-05:00"
+  },
+  {
+   "id": "muse-extra-read-2027",
+   "n": 32,
+   "at": "2026-12-30T18:30:00-05:00"
+  },
+  {
+   "id": "muse-house-2",
+   "n": 13,
+   "at": "2027-01-01T18:30:00-05:00"
+  },
+  {
+   "id": "muse-extra-dasha",
+   "n": 39,
+   "at": "2027-01-02T09:00:00-05:00",
+   "proposed": true,
+   "why": "right after How to read 2027, which starts with your dasha"
+  },
+  {
+   "id": "muse-house-3",
+   "n": 14,
+   "at": "2027-01-04T12:00:00-05:00"
+  },
+  {
+   "id": "muse-house-4",
+   "n": 15,
+   "at": "2027-01-06T10:00:00-05:00"
+  },
+  {
+   "id": "muse-house-5",
+   "n": 16,
+   "at": "2027-01-08T18:30:00-05:00"
+  },
+  {
+   "id": "muse-sky-mars-backward",
+   "n": 34,
+   "at": "2027-01-09T09:00:00-05:00"
+  },
+  {
+   "id": "muse-house-6",
+   "n": 17,
+   "at": "2027-01-11T12:00:00-05:00"
+  },
+  {
+   "id": "muse-house-7",
+   "n": 18,
+   "at": "2027-01-13T10:00:00-05:00"
+  },
+  {
+   "id": "muse-house-8",
+   "n": 19,
+   "at": "2027-01-15T18:30:00-05:00"
+  },
+  {
+   "id": "muse-extra-atmakaraka",
+   "n": 30,
+   "at": "2027-01-16T09:00:00-05:00",
+   "proposed": true,
+   "why": "a week with three posts"
+  },
+  {
+   "id": "muse-house-9",
+   "n": 20,
+   "at": "2027-01-18T12:00:00-05:00"
+  },
+  {
+   "id": "muse-house-10",
+   "n": 21,
+   "at": "2027-01-20T10:00:00-05:00"
+  },
+  {
+   "id": "muse-house-11",
+   "n": 22,
+   "at": "2027-01-22T18:30:00-05:00"
+  },
+  {
+   "id": "muse-sky-jupiter-cancer",
+   "n": 35,
+   "at": "2027-01-23T09:00:00-05:00"
+  },
+  {
+   "id": "muse-house-12",
+   "n": 23,
+   "at": "2027-01-25T12:00:00-05:00"
+  },
+  {
+   "id": "muse-sign-aries",
+   "n": 24,
+   "at": "2027-01-27T10:00:00-05:00"
+  },
+  {
+   "id": "muse-sign-taurus",
+   "n": 25,
+   "at": "2027-01-29T18:30:00-05:00"
+  },
+  {
+   "id": "muse-extra-kaal-sarp",
+   "n": 31,
+   "at": "2027-01-30T09:00:00-05:00",
+   "proposed": true,
+   "why": "a week with three posts"
+  },
+  {
+   "id": "muse-sign-gemini",
+   "n": 26,
+   "at": "2027-02-01T12:00:00-05:00"
+  },
+  {
+   "id": "muse-sign-cancer",
+   "n": 27,
+   "at": "2027-02-03T10:00:00-05:00"
+  },
+  {
+   "id": "muse-sky-eclipse",
+   "n": 36,
+   "at": "2027-02-05T10:00:00-05:00"
+  },
+  {
+   "id": "muse-sign-leo",
+   "n": 28,
+   "at": "2027-02-05T18:30:00-05:00"
+  },
+  {
+   "id": "muse-extra-jupiter-ketu",
+   "n": 38,
+   "at": "2027-02-27T09:00:00-05:00",
+   "proposed": true,
+   "why": "two days before the meeting on Mar 1"
+  }
  ]
 }
