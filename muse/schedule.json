@@ -1,5 +1,5 @@
 {
- "note": "Muse's posts, Dec 2026 to Feb 2027. Times are Toronto. 'proposed': Muse gave no date, Claude picked one (Sumant to confirm). status: planned | scheduled (with buffer_id) | sent | draft (held in Buffer's drafts). 9 Dec: the course brief's rules (plan/koham_course_brief.txt) cover every post from now on. Rebuild a post with tools/muse.py and check it against the brief before scheduling it; sky and forecast posts go to Sumant first.",
+ "note": "Muse's posts, Dec 2026 to Feb 2027. Times are Toronto. 'proposed': Muse gave no date, Claude picked one (Sumant to confirm). status: planned | scheduled (with buffer_id) | sent | draft (held in Buffer's drafts). 9 Dec: the course brief's rules (plan/koham_course_brief.txt) cover every post from now on. Rebuild a post with tools/muse.py and check it against the brief before scheduling it; sky and forecast posts go to Sumant first. 12 Dec 2026 11:25 AM, Sumant: \"Keep taking all these decisions independently\" (his answer when asked to pick a slot for the retrograde post and whether he wanted to see that sky post first). So Claude picks slots and schedules every Muse post itself, sky posts included, after checking each against the brief and the opening rule, and tells him afterwards.",
  "posts": [
   {
    "id": "muse-graha-1-sun",
@@ -64,10 +64,13 @@
   {
    "id": "muse-extra-retrograde",
    "n": 37,
-   "at": "2026-12-19T09:00:00-05:00",
-   "proposed": true,
+   "at": "2026-12-20T09:00:00-05:00",
    "why": "its slides say Jupiter turned backward on Dec 12 and Mars turns backward on Jan 10, so it must go out between those dates",
-   "note": "Sat 19 Dec 9 AM is taken by the Kabir quote card; needs another slot and his yes (proposed date) 12 Dec: asked Sumant for a slot, proposing Sun 20 Dec 9 AM (a sky post, so he sees it first)."
+   "note": "12 Dec: Claude chose Sun 20 Dec 9 AM (Sat 19 Dec 9 AM is the Kabir reel), after his 11:25 AM 'Keep taking all these decisions independently'. Rebuilt (commit 6f1ab6e): opening 'Review, fix, finish, return' (her words, slide 2), label 'Current sky · In plain words', 'Retrograde grahas in your chart' at the foot; brief: four 'not this, but that' sentences dropped, 'graha' explained where it first appears; dates checked with the Swiss Ephemeris. In Buffer drafts (queues full); the reminder Mon 14 Dec 8:20 PM moves it, Saturn and Rahu to the schedule.",
+   "status": "draft",
+   "buffer_ig": "6b1d766c6424bceeb228b7ec",
+   "buffer_x": "6b1d766e669944ad5fe4342b",
+   "x_at": "one hour after the Instagram time"
   },
   {
    "id": "muse-graha-6-venus",
@@ -87,7 +90,7 @@
    "buffer_ig": "6b1d6416eb81417f37172337",
    "buffer_x": "6b1d6418669944ad5fdeec4a",
    "x_at": "one hour after the Instagram time",
-   "note": "12 Dec 10 AM: rebuilt (commit 84a0409) with the plain-words opening ('Work, limits, and the slow road'); 'a planet' glossed. In Buffer drafts with its time (both queues at 10). A reminder Mon 14 Dec 1:15 PM moves it to the schedule."
+   "note": "12 Dec 10 AM: rebuilt (commit 84a0409) with the plain-words opening ('Work, limits, and the slow road'); 'a planet' glossed. In Buffer drafts with its time (both queues at 10). A reminder Mon 14 Dec 8:20 PM moves it to the schedule."
   },
   {
    "id": "muse-graha-8-rahu",
@@ -97,7 +100,7 @@
    "buffer_ig": "6b1d64206424bceeb223805c",
    "buffer_x": "6b1d6422eb81417f371723af",
    "x_at": "one hour after the Instagram time",
-   "note": "12 Dec 10 AM: rebuilt (commit 84a0409) with the plain-words opening ('Hunger, ambition, and the pull of the new'); 'a shadow planet' glossed. In Buffer drafts with its time. A reminder Mon 14 Dec 1:15 PM moves it to the schedule."
+   "note": "12 Dec 10 AM: rebuilt (commit 84a0409) with the plain-words opening ('Hunger, ambition, and the pull of the new'); 'a shadow planet' glossed. In Buffer drafts with its time. A reminder Mon 14 Dec 8:20 PM moves it to the schedule."
   },
   {
    "id": "muse-extra-sade-sati",
