@@ -4,15 +4,27 @@ Sumant, Wed 9 Dec 2026, 8:46 PM: "You have to be my analytics manager as well. K
 what worked, what not, and updating the strategy." Same message: "don't worry about asking me every time ... See wherever
 it fits best, and you can post it."
 
-## Current strategy (from 10 Dec 2026)
-1. Reels are the backbone: at least 3 a week, mind and Koham topics, each opening with a plain question
-   (his 9:50 AM rule; the two best posts ever both did this).
-2. Carousels: Muse's graha posts stay, at most 2 a week. Test turning one into a reel.
-3. Quote cards become 8 to 12 second moving reels (single quote images are the weakest format).
-4. About 5 Instagram posts a week. Fewer, better: high-volume weeks did not grow reach.
-5. Every reel ends on the free Sunday Letter (sutram.ca/newsletter); the Letter turns viewers into readers.
-6. X mirrors Instagram with the least effort; it brings almost no clicks.
+## Current strategy (v2, from 14 Dec 2026)
+1. Reels are the backbone: at least 4 a week, mind and Koham topics, each opening with a plain question
+   (his 9:50 AM rule). The question-led teaching reels hold 13 to 18 s of watch; quote reels hold 2 to 4 s.
+2. Carousels: Muse's graha posts stay, at most 2 a week (the week of 7 Dec had 5; median 30 views each).
+   Test turning one into a reel.
+3. Quote cards become 8 to 12 second moving reels (single quote images are the weakest format, median 6 views).
+4. 5 to 8 Instagram posts a week, with every extra slot going to a reel. Volume is fine when it is reels:
+   the week of 7 Dec had 11 posts (5 reels) and the most reach ever, even without the chariot reel.
+5. NEW: turn viewers into readers. Instagram captions do not make links clickable, and the best week (2,162 reach)
+   brought 1 Letter sign-up and 0 follows. Every reel's last 2 seconds show "Free Sunday Letter: link in bio",
+   and the bio link stays sutram.ca/newsletter. Captions still end sutram.ca then sutram.ca/newsletter.
+6. X mirrors Instagram with the least effort; it brings almost no clicks. Impressions a post fell from about 65
+   to about 10 in the week of 7 Dec (94 posts); if that holds next week, cut X to the reels only.
 7. Reviewed every Sunday evening by a scheduled task (plan/analytics.md keeps the log).
+
+## Changes 13 Dec and why
+- Reels from at least 3 to at least 4 a week, and posts from about 5 to 5 to 8: 5 reels in the week of 7 Dec
+  brought 2,649 views against a 381 median, and 62 saves against 3.5.
+- New point 5 (link in bio end card): reach went up 8x while Letter sign-ups went 13, 7, 2, 0, 1 over five weeks.
+- Carousel cap kept at 2 and now enforced: 5 went out this week and 3 are scheduled for 14 to 18 Dec.
+- X: watch one more week before cutting, because metrics can lag a day.
 
 Rules that never change: graha never planet; no em dashes; the course brief's rules (plan/koham_course_brief.txt);
 every post ends with sutram.ca then sutram.ca/newsletter; positions only from the engine.
