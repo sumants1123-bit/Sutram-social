@@ -26,6 +26,15 @@ it fits best, and you can post it."
 - Carousel cap kept at 2 and now enforced: 5 went out this week and 3 are scheduled for 14 to 18 Dec.
 - X: watch one more week before cutting, because metrics can lag a day.
 
+## Applied 14 Dec (scheduling, Claude)
+- Carousel cap: Muse's posts re-timed to 2 a week, Monday 12 PM and Wednesday 10 AM (X one hour later). Jupiter moved
+  to Mon 21 Dec, Venus to Wed 23, Saturn to Mon 28, Rahu to Wed 30; the rest of her list is re-planned in muse/schedule.json.
+- The reel test (point 2): "What retrograde really means" goes out Sun 20 Dec 9 AM as a 75 s reel of her slides
+  (tools/reel/carousel_reel.py), not a carousel. Compare its views, watch time and saves with her carousels' median 30 views.
+- Point 5 starts with that reel: its last 2.8 s are the "Free Sunday Letter: link in bio" card. Reels made before
+  13 Dec keep their own endings.
+- Gap to fill: the week of 21 Dec has no reel yet (2 Muse carousels only). The next reels come from the Koham video list.
+
 Rules that never change: graha never planet; no em dashes; the course brief's rules (plan/koham_course_brief.txt);
 every post ends with sutram.ca then sutram.ca/newsletter; positions only from the engine.
 
