@@ -64,8 +64,10 @@ SHORT = {
 # The opening rule. Sumant, Wed 9 Dec 2026 9:50 AM: every video and post opens with the topic in plain words, no astrology
 # or philosophy words, and at the bottom what you learn about your chart. Her subtitle is already the plain words, so on
 # the cover it becomes the title and the graha moves to the foot, as on the Reels ('What you will learn'); the caption
-# opens with the same line. Venus onward (built 12 Dec); Sun to Jupiter went out with her first covers.
-OPEN = {8: dict(learn='Venus in your chart'), 9: dict(learn='Saturn in your chart'),
+# opens with the same line. Venus onward (built 12 Dec); Jupiter added 19 Dec, before it goes out Mon 21 Dec (its subtitle is not plain
+# enough for a cover, so its title is given). Sun to Mercury went out with her first covers.
+OPEN = {7: dict(title='Wisdom, growth, and good teachers', learn='Jupiter in your chart'),
+        8: dict(learn='Venus in your chart'), 9: dict(learn='Saturn in your chart'),
         10: dict(learn='Rahu in your chart'), 11: dict(learn='Ketu in your chart'),
         # a sky post: her title says 'Retrograde', so the plain words are her own from slide 2, and the label says what kind of post it is
         37: dict(title='Review, fix, finish, return', learn='Retrograde grahas in your chart', kick='Current sky · In plain words')}
