@@ -2606,7 +2606,8 @@
    "sound": "-18.6 LUFS, peak -6.2 dBFS"
   },
   "common": "tools/reel/bts_common.py holds the six-scene layout for episodes 2 onward (same timing as episode 1)",
-  "next": "Reminder set for Tue 22 Dec 9 PM to build episode 6 (Asato Ma, Thu 31 Dec 6:30 PM) and episode 7 (Pratah Smaranam, Fri 1 Jan 8:30 AM). Instagram's queue was at 10 of 10 on 20 Dec after episodes 2 and 3."
+  "next": "Reminder set for Tue 22 Dec 9 PM to build episode 6 (Asato Ma, Thu 31 Dec 6:30 PM) and episode 7 (Pratah Smaranam, Fri 1 Jan 8:30 AM). Instagram's queue was at 10 of 10 on 20 Dec after episodes 2 and 3.",
+  "music": "Each episode its own recipe (see music_rule_20dec); episodes 6 and 7 need new ones: not Yaman, Kafi, Malkauns, Bhairav, Hamsadhwani or Marwa."
  },
  "first_principles_19dec": {
   "said": "Sumant, Sat 19 Dec 9:48 PM: 'Highlight reports and all of that. Create link tree, direct links as well for people to order report, join into newsletter, etc. So based on your suggestions on Sutra principles, let's implement.'",
@@ -2631,5 +2632,19 @@
    "ig": "6b27ef27ba690c34a1542a1e reel Tue 22 Dec 6:30 PM",
    "x": "6b27ef29c7a6e541bd43e7d3 Tue 22 Dec 8 PM"
   }
+ },
+ "music_rule_20dec": {
+  "said": "Sumant, Sun 20 Dec 2026 1:38 PM: 'every video have the same background music. I don't know why it's that. Make sure the background music is different.'",
+  "why": "Every reel since November sat on the same tanpura drone (tools/reel/tanpura.py, Sa on C#); the Beyond the Self reels added the same raga (Bhupali) on top.",
+  "rule": "Every reel gets its own soundtrack: its own raga, key, lead instrument and texture, from tools/reel/ragas.py, listed in tools/reel/rescore.py RECIPES. Never reuse a recipe; after a build, add a recipe and run rescore.py on the reel before uploading.",
+  "rescored_20dec": {
+   "tat-tvam-asi": "Yaman in D, bamboo flute, swarmandal, stream",
+   "who-says-i": "Kafi in E, sitar, soft tabla",
+   "are-you-your-thoughts": "Malkauns in C#, low veena, crickets, damaru",
+   "are-you-your-body": "Bhairav in D, bowed string, breathing drone, damaru",
+   "purnam-adah": "Hamsadhwani in F, santoor, glass notes",
+   "kena": "Marwa in B, low flute, rain that thins"
+  },
+  "instagram_music": "Instagram's own music library through Buffer needs the Instagram channel connected to Buffer through Facebook Login (search_instagram_audio refused on 20 Dec). Until then the music is our own."
  }
 }
