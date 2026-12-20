@@ -2498,5 +2498,16 @@
  "muse_jupiter_open_19dec": {
   "what": "Jupiter (Muse post 7, IG 6b196009feec3c12134f73c3 Mon 21 Dec 12 PM, X 6b19600bc6653585cd5c05dc 1 PM) had not gone out yet but still had her first cover. Gave it the 9 Dec opening: 'Wisdom, growth, and good teachers' / What you will learn: Jupiter in your chart (OPEN[7] in tools/muse.py; her subtitle 'The teacher, and how growth actually happens' kept for slide text). Caption and X text open with the plain title. Slides 2 to 8 unchanged byte for byte; all 8 re-uploaded because the old assets had no ids.",
   "commit": "0c124cd"
+ },
+ "shivoham_series_19dec": {
+  "what": "The Shivoham series (his 'few more like that', 15 Dec): reel 1 verses 4 and 5 (Mon 21 Dec); reel 2 verses 1 and 3, 'Are you your thoughts and moods?' (Thu 24 Dec); reel 3 verses 2 and 6 to close the six.",
+  "reel2": {
+   "files": "tools/reel/are_you_your_thoughts.py (reuses shivoham.py's drawings and music); posts/are-you-your-thoughts/ (-1.mp4 45.4 s, -x.mp4, -1.jpg); captions/are-you-your-thoughts.txt; x-drafts/are-you-your-thoughts-x.txt",
+   "text": "verses 1 and 3 as printed at shlokam.org/shloka/nirvana-shatakam.htm (read 19 Dec; sanskritdocuments.org asks that its files not be copied for AI use, so the series now checks against shlokam.org)",
+   "scenes": "plain opening 'Are you your thoughts and moods?'; verse 1; verse 3; 'In your chart: the Moon is the mind, Mercury is the intellect, the Sun is the sense of I' marked Sutram's reading (the course's Lessons 2 to 4); Lesson 2's mirror question word for word; end card.",
+   "sound": "-18.2 LUFS, peak -5.4 dBFS",
+   "plan": "IG reel Thu 24 Dec 6:30 PM, X 8 PM",
+   "status": "built"
+  }
  }
 }
