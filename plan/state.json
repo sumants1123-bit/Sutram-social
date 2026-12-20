@@ -2597,5 +2597,13 @@
    "a CA$39 Stripe payment link for Your 2027 by DM",
    "one tap on the reading button to see the Stripe page open"
   ]
+ },
+ "video2_20dec": {
+  "what": "Video 2 of the Koham list, 'Who says I?': ahankara drawn as a stamp printing MINE on four cards (my body, my thoughts, my job, my mood); the prints fade in the practice scene and 'to whom?' is left. Reels look of video 12; Letter end card.",
+  "sources": "Vivekachudamani 93 to 94 (wisdomlib), Gita 3.27 (holy-bhagavad-gita.org), Yoga Sutra 2.6 (wisdomlib, Vyasa), Ramana Maharshi's Who am I? section 9 (archive.arunachala.org), Sun as atma BPHS ch. 3; all opened 20 Dec. Lesson 4's mirror question word for word.",
+  "files": "tools/reel/who_says_i.py; posts/who-says-i/ (-1.mp4 82.8 s, -x.mp4, -1.jpg); captions/who-says-i.txt; x-drafts/who-says-i-x.txt",
+  "sound": "-18.3 LUFS, peak -5.3 dBFS; a soft thud on each stamp",
+  "plan": "IG reel Tue 22 Dec 6:30 PM, X 8 PM",
+  "status": "built"
  }
 }
