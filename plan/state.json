@@ -2645,6 +2645,61 @@
    "purnam-adah": "Hamsadhwani in F, santoor, glass notes",
    "kena": "Marwa in B, low flute, rain that thins"
   },
-  "instagram_music": "Instagram's own music library through Buffer needs the Instagram channel connected to Buffer through Facebook Login (search_instagram_audio refused on 20 Dec). Until then the music is our own."
+  "instagram_music": "Instagram's own music library through Buffer needs the Instagram channel connected to Buffer through Facebook Login (search_instagram_audio refused on 20 Dec). Until then the music is our own.",
+  "buffer_swapped_20dec": {
+   "done": "Sun 20 Dec, about 1:50 PM: all 12 scheduled posts (6 reels x IG and X) now carry the rescored files; times, reel settings and covers unchanged.",
+   "assets": {
+    "tat-tvam-asi": {
+     "ig_post": "6b27475b425e7504c47936cd",
+     "ig_asset": "6b28236ecbd81127216862f9",
+     "x_post": "6b27475d425e7504c47936fc",
+     "x_asset": "6b28236f7d05501a253c9af7"
+    },
+    "who-says-i": {
+     "ig_post": "6b27ef27ba690c34a1542a1e",
+     "ig_asset": "6b28237115ed6f0fc06d2445",
+     "x_post": "6b27ef29c7a6e541bd43e7d3",
+     "x_asset": "6b2823733bc763acbf489d6c"
+    },
+    "are-you-your-thoughts": {
+     "ig_post": "6b2732e4544619e160d59c22",
+     "ig_asset": "6b2823743bc763acbf489d6f",
+     "x_post": "6b2732e6c7a6e541bd01ed8f",
+     "x_asset": "6b2823767d05501a253c9afe"
+    },
+    "are-you-your-body": {
+     "ig_post": "6b2733df8853afb10bfcc6d0",
+     "ig_asset": "6b28237715ed6f0fc06d2450",
+     "x_post": "6b2733e1425e7504c47322f8",
+     "x_asset": "6b282379437a3cfb8ff92b46"
+    },
+    "purnam-adah": {
+     "ig_post": "6b281a54544619e16029dde8",
+     "ig_asset": "6b28237a15ed6f0fc06d2453",
+     "x_post": "6b281a561ade8fa540b352a1",
+     "x_asset": "6b28237cd7eb602cef3eb77b"
+    },
+    "kena": {
+     "ig_post": "6b281a5b544619e16029e2b4",
+     "ig_asset": "6b28237ed7eb602cef3eb77d",
+     "x_post": "6b281a5dcdca2b4c2aa1e3df",
+     "x_asset": "6b28237f7d05501a253c9b04"
+    }
+   },
+   "recipes_used": [
+    "yaman",
+    "kafi",
+    "malkauns",
+    "bhairav",
+    "hamsadhwani",
+    "marwa"
+   ],
+   "next_free": [
+    "desh",
+    "bhimpalasi",
+    "durga",
+    "bhupali (only as a lead, not with the old C# drone)"
+   ]
+  }
  }
 }
