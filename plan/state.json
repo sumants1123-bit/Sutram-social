@@ -2604,6 +2604,10 @@
   "files": "tools/reel/who_says_i.py; posts/who-says-i/ (-1.mp4 82.8 s, -x.mp4, -1.jpg); captions/who-says-i.txt; x-drafts/who-says-i-x.txt",
   "sound": "-18.3 LUFS, peak -5.3 dBFS; a soft thud on each stamp",
   "plan": "IG reel Tue 22 Dec 6:30 PM, X 8 PM",
-  "status": "built"
+  "status": "scheduled 20 Dec 10:07 AM",
+  "buffer": {
+   "ig": "6b27ef27ba690c34a1542a1e reel Tue 22 Dec 6:30 PM",
+   "x": "6b27ef29c7a6e541bd43e7d3 Tue 22 Dec 8 PM"
+  }
  }
 }
