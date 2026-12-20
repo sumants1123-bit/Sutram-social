@@ -2489,6 +2489,14 @@
   "design": "38.8 s reel, night look: stars, crescent moon, Kailash with a snow cap, the cleft and stair ledges; a trishul with a damaru tied by red thread on the opening; plain-words opening 'Who are you, under every label you carry?' with 'Nirvana Shatakam, verses 4 and 5' at the bottom; each verse line by line, Devanagari over English; the refrain large in gold; 'Here Shiva is the awareness that stays when every label falls away.'; the mirror question 'Who is the one noticing?'; end card 'Free Sunday Letter / Link in bio'. Tanpura drone, low hum, bells, two soft damaru rolls. -18.1 LUFS, peak -5.8 dBFS.",
   "files": "tools/reel/shivoham.py; posts/shivoham/ (shivoham-1.mp4, shivoham-x.mp4 720x1280, shivoham-1.jpg cover at 3.4 s); captions/shivoham.txt; x-drafts/shivoham-x.txt",
   "plan": "IG reel Mon 21 Dec 6:30 PM, X 8 PM.",
-  "status": "built"
+  "status": "scheduled 19 Dec 8:34 PM",
+  "buffer": {
+   "ig": "6b273098cdca2b4c2a5044c3 reel Mon 21 Dec 6:30 PM (asset 6b27307fbe1551a467d39420, cover at 3.4 s)",
+   "x": "6b27309ac7a6e541bd016805 Mon 21 Dec 8 PM (asset 6b273080cbd811272167970d, the 720x1280 copy)"
+  }
+ },
+ "muse_jupiter_open_19dec": {
+  "what": "Jupiter (Muse post 7, IG 6b196009feec3c12134f73c3 Mon 21 Dec 12 PM, X 6b19600bc6653585cd5c05dc 1 PM) had not gone out yet but still had her first cover. Gave it the 9 Dec opening: 'Wisdom, growth, and good teachers' / What you will learn: Jupiter in your chart (OPEN[7] in tools/muse.py; her subtitle 'The teacher, and how growth actually happens' kept for slide text). Caption and X text open with the plain title. Slides 2 to 8 unchanged byte for byte; all 8 re-uploaded because the old assets had no ids.",
+  "commit": "0c124cd"
  }
 }
