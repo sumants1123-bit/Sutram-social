@@ -2545,13 +2545,21 @@
     "n": 2,
     "id": "purnam-adah",
     "q": "Am I already whole?",
-    "src": "Isha Upanishad peace verse"
+    "src": "Isha Upanishad peace verse",
+    "status": "built 20 Dec",
+    "plan": "IG reel Mon 28 Dec 6:30 PM, X 8 PM",
+    "files": "tools/reel/bts_purnam.py; posts/purnam-adah/",
+    "sources": "wisdomlib Ishavasya with Shankara (Sitarama), read 20 Dec"
    },
    {
     "n": 3,
     "id": "kena",
     "q": "Who thinks my thoughts?",
-    "src": "Kena 1.1 to 1.2"
+    "src": "Kena 1.1 to 1.2",
+    "status": "built 20 Dec",
+    "plan": "IG reel Tue 29 Dec 6:30 PM, X 8 PM",
+    "files": "tools/reel/bts_kena.py; posts/kena/",
+    "sources": "alambayana.github.io/upanishad/kena, read 20 Dec"
    },
    {
     "n": 4,
@@ -2584,7 +2592,8 @@
    "files": "tools/reel/bts_tat_tvam_asi.py; posts/tat-tvam-asi/ (-1.mp4 49.0 s, -x.mp4, -1.jpg); captions/tat-tvam-asi.txt; x-drafts/tat-tvam-asi-x.txt",
    "sources": "story 6.13.1 to 2 (Max Muller SBE 1 at sacred-texts.com; wisdomlib 6.13.1-2); the line as printed at wisdomlib for 6.8.7, the refrain repeated at 6.13.3; Sun as atma, BPHS ch. 3",
    "sound": "-18.6 LUFS, peak -6.2 dBFS"
-  }
+  },
+  "common": "tools/reel/bts_common.py holds the six-scene layout for episodes 2 onward (same timing as episode 1)"
  },
  "first_principles_19dec": {
   "said": "Sumant, Sat 19 Dec 9:48 PM: 'Highlight reports and all of that. Create link tree, direct links as well for people to order report, join into newsletter, etc. So based on your suggestions on Sutra principles, let's implement.'",
