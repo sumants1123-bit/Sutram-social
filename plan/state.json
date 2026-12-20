@@ -2507,6 +2507,19 @@
    "scenes": "plain opening 'Are you your thoughts and moods?'; verse 1; verse 3; 'In your chart: the Moon is the mind, Mercury is the intellect, the Sun is the sense of I' marked Sutram's reading (the course's Lessons 2 to 4); Lesson 2's mirror question word for word; end card.",
    "sound": "-18.2 LUFS, peak -5.4 dBFS",
    "plan": "IG reel Thu 24 Dec 6:30 PM, X 8 PM",
+   "status": "scheduled 19 Dec",
+   "buffer": {
+    "ig": "6b2732e4544619e160d59c22 reel Thu 24 Dec 6:30 PM",
+    "x": "6b2732e6c7a6e541bd01ed8f Thu 24 Dec 8 PM"
+   }
+  },
+  "reel3": {
+   "files": "tools/reel/are_you_your_body.py (reuses are_you_your_thoughts.py's scenes and music); posts/are-you-your-body/ (-1.mp4 45.4 s, -x.mp4, -1.jpg); captions/are-you-your-body.txt; x-drafts/are-you-your-body-x.txt",
+   "text": "verse 2 as printed at greenmesg.org (Devanagari) and shlokam.org (IAST), both 'saptadhatuh na' and 'copasthapayu'; verse 6 as printed at both (read 19 Dec)",
+   "scenes": "plain opening 'Are you your body and breath?'; verse 2; verse 6; 'In your chart: your rising sign is the vessel you ride in' marked Sutram's reading (Lesson 1); Lesson 1's mirror question word for word; end card.",
+   "english": "verse 2 line 3 (upastha, payu: the organs of generation and excretion) rendered 'not any organ of action' (the five organs of action), to keep it plain",
+   "sound": "-18.2 LUFS, peak -5.4 dBFS",
+   "plan": "IG reel Sat 26 Dec 6:30 PM, X 8 PM",
    "status": "built"
   }
  }
