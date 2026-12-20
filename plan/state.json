@@ -2538,28 +2538,40 @@
     "id": "tat-tvam-asi",
     "q": "Am I separate from everything?",
     "src": "Chandogya 6.13",
-    "status": "built 19 Dec",
-    "plan": "IG reel Mon 21 Dec 6:30 PM, X 8 PM"
+    "status": "scheduled 19 Dec",
+    "plan": "IG reel Mon 21 Dec 6:30 PM, X 8 PM",
+    "buffer": {
+     "ig": "6b27475b425e7504c47936cd Mon 21 Dec 6:30 PM",
+     "x": "6b27475d425e7504c47936fc 8 PM"
+    }
    },
    {
     "n": 2,
     "id": "purnam-adah",
     "q": "Am I already whole?",
     "src": "Isha Upanishad peace verse",
-    "status": "built 20 Dec",
+    "status": "scheduled 20 Dec",
     "plan": "IG reel Mon 28 Dec 6:30 PM, X 8 PM",
     "files": "tools/reel/bts_purnam.py; posts/purnam-adah/",
-    "sources": "wisdomlib Ishavasya with Shankara (Sitarama), read 20 Dec"
+    "sources": "wisdomlib Ishavasya with Shankara (Sitarama), read 20 Dec",
+    "buffer": {
+     "ig": "6b281a54544619e16029dde8 Mon 28 Dec 6:30 PM",
+     "x": "6b281a561ade8fa540b352a1 8 PM"
+    }
    },
    {
     "n": 3,
     "id": "kena",
     "q": "Who thinks my thoughts?",
     "src": "Kena 1.1 to 1.2",
-    "status": "built 20 Dec",
+    "status": "scheduled 20 Dec",
     "plan": "IG reel Tue 29 Dec 6:30 PM, X 8 PM",
     "files": "tools/reel/bts_kena.py; posts/kena/",
-    "sources": "alambayana.github.io/upanishad/kena, read 20 Dec"
+    "sources": "alambayana.github.io/upanishad/kena, read 20 Dec",
+    "buffer": {
+     "ig": "6b281a5b544619e16029e2b4 Tue 29 Dec 6:30 PM",
+     "x": "6b281a5dcdca2b4c2aa1e3df 8 PM"
+    }
    },
    {
     "n": 4,
@@ -2593,7 +2605,8 @@
    "sources": "story 6.13.1 to 2 (Max Muller SBE 1 at sacred-texts.com; wisdomlib 6.13.1-2); the line as printed at wisdomlib for 6.8.7, the refrain repeated at 6.13.3; Sun as atma, BPHS ch. 3",
    "sound": "-18.6 LUFS, peak -6.2 dBFS"
   },
-  "common": "tools/reel/bts_common.py holds the six-scene layout for episodes 2 onward (same timing as episode 1)"
+  "common": "tools/reel/bts_common.py holds the six-scene layout for episodes 2 onward (same timing as episode 1)",
+  "next": "Reminder set for Tue 22 Dec 9 PM to build episode 6 (Asato Ma, Thu 31 Dec 6:30 PM) and episode 7 (Pratah Smaranam, Fri 1 Jan 8:30 AM). Instagram's queue was at 10 of 10 on 20 Dec after episodes 2 and 3."
  },
  "first_principles_19dec": {
   "said": "Sumant, Sat 19 Dec 9:48 PM: 'Highlight reports and all of that. Create link tree, direct links as well for people to order report, join into newsletter, etc. So based on your suggestions on Sutra principles, let's implement.'",
