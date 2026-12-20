@@ -2482,5 +2482,13 @@
    "status": "scheduled 11 Dec 9 PM Toronto by reminder trig_012FjU2DaJYd3ztJbZSHyxTn after Muse's Moon post freed a slot: IG 6b1ac8323d1ab2ccc3715da0 Tue 15 Dec 6:30 PM (dueAt 2026-12-15T23:30Z), X 6b1ac8343d1ab2ccc3715f77 Tue 15 Dec 8 PM (dueAt 2026-12-16T01:00Z); both read back as scheduled"
   },
   "status": "scheduled"
+ },
+ "shivoham_15dec": {
+  "said": "Sumant, Tue 15 Dec 2026 7:35 PM: his own lines of verses 4 and 5, then 'Take few paragraphs what I spoke, the correct lines actually, not all are correct. Add English translations, add a nice design, beautiful design, Shiva design, high quality. Add a nice background music and post. And similarly we'll have few more like that.'",
+  "text": "Nirvana Shatakam verses 4 and 5, checked at sanskritdocuments.org (doc_z_misc_shankara/aatmasha.html, read 19 Dec); verse 5 line 1 as printed there ('na mrityur na shanka', variant 'na me mrityu shanka'). Shankara 788 to 820 CE and the boy-of-eight story from swamij.com (read 19 Dec), told as 'the story goes'.",
+  "design": "38.8 s reel, night look: stars, crescent moon, Kailash with a snow cap, the cleft and stair ledges; a trishul with a damaru tied by red thread on the opening; plain-words opening 'Who are you, under every label you carry?' with 'Nirvana Shatakam, verses 4 and 5' at the bottom; each verse line by line, Devanagari over English; the refrain large in gold; 'Here Shiva is the awareness that stays when every label falls away.'; the mirror question 'Who is the one noticing?'; end card 'Free Sunday Letter / Link in bio'. Tanpura drone, low hum, bells, two soft damaru rolls. -18.1 LUFS, peak -5.8 dBFS.",
+  "files": "tools/reel/shivoham.py; posts/shivoham/ (shivoham-1.mp4, shivoham-x.mp4 720x1280, shivoham-1.jpg cover at 3.4 s); captions/shivoham.txt; x-drafts/shivoham-x.txt",
+  "plan": "IG reel Mon 21 Dec 6:30 PM, X 8 PM.",
+  "status": "built"
  }
 }
