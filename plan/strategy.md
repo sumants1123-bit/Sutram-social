@@ -36,7 +36,9 @@ it fits best, and you can post it."
 - Gap to fill: the week of 21 Dec has no reel yet (2 Muse carousels only). The next reels come from the Koham video list.
 
 Rules that never change: graha never planet; no em dashes; the course brief's rules (plan/koham_course_brief.txt);
-every post ends with sutram.ca then sutram.ca/newsletter; positions only from the engine.
+every post ends with sutram.ca then sutram.ca/newsletter; positions only from the engine;
+every reel has its own soundtrack (its own raga, key, lead instrument and texture, a new recipe in tools/reel/rescore.py,
+never reused; Sumant's ask on 20 Dec 2026, logged in plan/state.json music_rule_20dec).
 
 ## Why (baseline, Instagram, 30 Sep to 9 Dec 2026, 115 posts, Buffer metrics read 9 Dec 9 PM)
 - Reels: 10 posts (9%) brought 2,995 of 4,869 views (62%), 50 of 86 saves, 26 of 29 shares.
