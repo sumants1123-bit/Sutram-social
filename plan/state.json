@@ -2520,7 +2520,12 @@
    "english": "verse 2 line 3 (upastha, payu: the organs of generation and excretion) rendered 'not any organ of action' (the five organs of action), to keep it plain",
    "sound": "-18.2 LUFS, peak -5.4 dBFS",
    "plan": "IG reel Sat 26 Dec 6:30 PM, X 8 PM",
-   "status": "built"
-  }
+   "status": "scheduled 19 Dec",
+   "buffer": {
+    "ig": "6b2733df8853afb10bfcc6d0 reel Sat 26 Dec 6:30 PM",
+    "x": "6b2733e1425e7504c47322f8 Sat 26 Dec 8 PM"
+   }
+  },
+  "week_21dec": "Reels in the week of 21 Dec: Mon 21 Shivoham, Thu 24 'Are you your thoughts and moods?', Sat 26 'Are you your body and breath?'. Strategy v2 asks for 4: video 2 'Who says I?' is the fourth, for Tue 22 Dec 6:30 PM (reminder set for Sun 20 Dec)."
  }
 }
