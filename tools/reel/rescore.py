@@ -133,6 +133,42 @@ def kena(total):
     return stereo(padv + room(fx, 0.3), lead, wide)
 
 
+def asato_ma(total):
+    sa = R.KEYS['G3']
+    n = int(total * SR)
+    t = np.arange(n) / SR
+    padv = 0.15 * R.pad(sa, total, ('S', 'P'), octave=-1, breathe=0.12)
+    lead = 0.24 * room(R.bowed(R.phrases('desh', 1.0, total - 1.5, 0.72, 71), total, sa, octave=0), 0.3)
+    maze = np.clip((t - 0.5) / 3.0, 0, 1) * (1 - np.clip((t - 22.0) / 4.0, 0, 1))       # wind in the maze, gone in the light
+    wide = 0.06 * R.wind(total) * maze
+    fx = np.zeros(n)
+    place(fx, 24.6, R.sweep(sa, R.RAGAS['desh']['scale'].split(), True, gap=0.05), 0.11)   # out into the light
+    place(fx, 0.5, R.glass(hz(sa, 'S', 2), 3.0), 0.05); place(fx, 30.0, R.glass(hz(sa, 'P', 1), 3.0), 0.05)
+    place(fx, 46.2, R.glass(hz(sa, 'S', 2), 3.5), 0.07)
+    return stereo(padv + room(fx, 0.25), lead, wide)
+
+
+def pratah_smaranam(total):
+    import beyond_self as B
+    sa = R.KEYS['D#3']
+    n = int(total * SR)
+    t = np.arange(n) / SR
+    padv = 0.14 * R.pad(sa, total, ('S', 'P', "S'"), octave=0, breathe=0.10)
+    ev = R.phrases('bilawal', 0.8, total - 1.5, 0.5, 81)
+    sant = np.zeros(n)
+    for k, (t0, d, tok) in enumerate(ev):
+        g = 0.45 if t0 < 15.5 else 1.0                 # quiet through the night, fuller once the sun is up
+        place(sant, t0, B.hammered(hz(sa, tok, 1), 3.0, 1.0, seed=300 + k), 0.6 * g)
+    lead = 0.26 * room(norm(sant), 0.24)
+    day = np.clip((t - 16.0) / 3.0, 0, 1) * (1 - np.clip((t - (total - 2.5)) / 2.0, 0, 1))
+    wide = 0.05 * R.birds(total, start=16.0) * day
+    fx = np.zeros(n)
+    place(fx, 15.5, R.sweep(sa, R.RAGAS['bilawal']['scale'].split(), True, gap=0.045), 0.10)   # the sun comes up
+    for t0, tok in ((0.5, "S'"), (9.6, 'G'), (46.2, "S'")):
+        place(fx, t0, R.glass(hz(sa, tok, 1), 3.0), 0.05)
+    return stereo(padv + room(fx, 0.25), lead, wide)
+
+
 RECIPES = {
     'tat-tvam-asi': (49.0, tat_tvam_asi, 'Yaman in D: bamboo flute, harmonium drone, swarmandal sweeps, a stream, the drop'),
     'who-says-i': (82.8, who_says_i, 'Kafi in E: sitar with buzz, soft tabla (quiet in the practice scene), the stamp thuds'),
@@ -140,6 +176,8 @@ RECIPES = {
     'are-you-your-body': (45.4, are_you_your_body, 'Bhairav in D: bowed sarangi-like line, a drone that breathes, damaru'),
     'purnam-adah': (49.0, purnam_adah, 'Hamsadhwani in F: santoor, glass notes as each circle is born'),
     'kena': (49.0, kena, 'Marwa in B: low flute with long silences, rain that thins as the thoughts fade'),
+    'asato-ma': (49.0, asato_ma, 'Desh in G: low bowed line, a wind in the maze that drops away, a sweep into the light'),
+    'pratah-smaranam': (49.0, pratah_smaranam, 'Bilawal in D#: santoor, quiet at night and fuller at sunrise, morning birds'),
 }
 
 

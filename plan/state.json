@@ -2598,6 +2598,26 @@
     "q": "Who remains when I sleep?",
     "src": "Pratah Smaranam 1",
     "note": "New Year's morning, Fri 1 Jan"
+   },
+   {
+    "n": 6,
+    "id": "asato-ma",
+    "title": "What is real?",
+    "verse": "Brihadaranyaka Upanishad 1.3.28 (asato ma sad gamaya)",
+    "checked": "Wikipedia Pavamana Mantra, shlokam.org, swami-krishnananda.org (21 Dec)",
+    "chart": "Jupiter is knowledge (BPHS ch. 3)",
+    "post": "Thu 31 Dec 6:30 PM IG, 8 PM X",
+    "music": "Desh in G: low bowed line, wind in the maze, a sweep into the light"
+   },
+   {
+    "n": 7,
+    "id": "pratah-smaranam",
+    "title": "Who remains when I sleep?",
+    "verse": "Pratah Smaranam verse 1 (credited to Adi Shankaracharya)",
+    "checked": "kamakoti.org, greenmesg.org, shlokam.org (21 Dec)",
+    "chart": "The Sun is the soul (BPHS ch. 3)",
+    "post": "Fri 1 Jan 8:30 AM IG, 10 AM X",
+    "music": "Bilawal in D#: santoor, quiet at night, fuller at sunrise, morning birds"
    }
   ],
   "ep1": {
@@ -2607,7 +2627,8 @@
   },
   "common": "tools/reel/bts_common.py holds the six-scene layout for episodes 2 onward (same timing as episode 1)",
   "next": "Reminder set for Tue 22 Dec 9 PM to build episode 6 (Asato Ma, Thu 31 Dec 6:30 PM) and episode 7 (Pratah Smaranam, Fri 1 Jan 8:30 AM). Instagram's queue was at 10 of 10 on 20 Dec after episodes 2 and 3.",
-  "music": "Each episode its own recipe (see music_rule_20dec); episodes 6 and 7 need new ones: not Yaman, Kafi, Malkauns, Bhairav, Hamsadhwani or Marwa."
+  "music": "Each episode its own recipe (see music_rule_20dec); episodes 6 and 7 need new ones: not Yaman, Kafi, Malkauns, Bhairav, Hamsadhwani or Marwa.",
+  "built_6_7": "Built 21 Dec 5:30 PM, not on Tuesday: linking the computer cancelled the Tuesday reminder."
  },
  "first_principles_19dec": {
   "said": "Sumant, Sat 19 Dec 9:48 PM: 'Highlight reports and all of that. Create link tree, direct links as well for people to order report, join into newsletter, etc. So based on your suggestions on Sutra principles, let's implement.'",
@@ -2700,7 +2721,26 @@
     "durga",
     "bhupali (only as a lead, not with the old C# drone)"
    ]
-  }
+  },
+  "recipes_used": [
+   "desh",
+   "bilawal"
+  ],
+  "next_free": [
+   "bhimpalasi",
+   "durga",
+   "bhupali (as a lead only)"
+  ],
+  "pairs_used": [
+   "flute D",
+   "sitar E",
+   "veena C#",
+   "bowed D",
+   "santoor F",
+   "flute B",
+   "bowed G",
+   "santoor D#"
+  ]
  },
  "asksutram_move_21dec": {
   "asked": "Sumant, 19 to 21 Dec: move asksutram.com off Emergent so he can keep editing it elsewhere; 21 Dec 8:48 AM: 'Desktop app is open. Now keep working in moving asksutram off emergent'.",

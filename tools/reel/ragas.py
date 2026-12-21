@@ -7,8 +7,8 @@ its own raga, its own key, its own lead instrument and its own texture, all synt
   instruments: a plucked string (sitar or veena, Karplus-Strong, with jawari buzz), a bamboo flute (glides, breath,
                vibrato), a bowed string (sarangi-like), a hammered string (beyond_self.hammered), a harmonium drone pad,
                a soft tabla, a swarmandal sweep, glass bells.
-  textures:    a stream, rain, a night of crickets, a breathing swell.
-  ragas:       Yaman, Kafi, Malkauns, Bhairav, Hamsadhwani, Marwa, Bhupali, Desh, Bhimpalasi, Durga.
+  textures:    a stream, rain, a night of crickets, a breathing swell, a low wind, morning birds.
+  ragas:       Yaman, Kafi, Malkauns, Bhairav, Hamsadhwani, Marwa, Bhupali, Desh, Bhimpalasi, Durga, Bilawal.
 
 RECIPES names the recipe used by each reel. A new reel gets a new recipe: change the raga, the key or the lead.
 """
@@ -28,6 +28,7 @@ RAGAS = {
     'desh':        dict(scale='S R M P N', pakad="R M P N S' | n D P M G R | R G R n, S"),
     'bhimpalasi':  dict(scale='S g M P n', pakad="n, S M g M P | M g R S | n, S g M"),
     'durga':       dict(scale='S R M P D', pakad="S R M P D S' | D M P D M R | S R M R S"),
+    'bilawal':     dict(scale='S R G M P D N', pakad="G R G P D N S' | N D P M G M R S | G P D P M G R S"),   # a morning raga
 }
 KEYS = {'B2': 123.47, 'C3': 130.81, 'C#3': 138.59, 'D3': 146.83, 'D#3': 155.56, 'E3': 164.81, 'F3': 174.61, 'F#3': 185.00, 'G3': 196.00}
 
@@ -236,6 +237,35 @@ def rain(total, seed=7):
     for _ in range(int(total * 9)):
         k = int(0.01 * SR)
         place(y, rs.uniform(0, total), rs.standard_normal(k) * np.exp(-np.arange(k) / (0.002 * SR)) * rs.uniform(0.3, 1.0))
+    return norm(y)
+
+
+def wind(total, seed=9, period=7.0):
+    """a low wind: dark noise that rises and falls slowly"""
+    rs = np.random.default_rng(seed)
+    n = int(total * SR)
+    y = lowpass(rs.standard_normal(n), 520)
+    y = y - lowpass(y, 70)
+    t = np.arange(n) / SR
+    swell = 0.55 + 0.45 * np.sin(2 * np.pi * t / period + rs.uniform(0, 6.28)) * np.sin(2 * np.pi * t / (period * 2.3))
+    return norm(y * swell)
+
+
+def birds(total, start=0.0, seed=10, per_sec=0.9):
+    """morning birds: short rising and falling whistles, a few at a time, from start on"""
+    rs = np.random.default_rng(seed)
+    n = int(total * SR); y = np.zeros(n)
+    t0 = start + rs.uniform(0.2, 0.8)
+    while t0 < total - 0.5:
+        f0 = rs.uniform(2600, 4200)
+        for j in range(rs.integers(2, 5)):                  # one bird's little phrase
+            k = int(rs.uniform(0.06, 0.14) * SR); tt = np.arange(k) / SR
+            bend = rs.uniform(-0.35, 0.45)
+            f = f0 * (1 + bend * tt / tt[-1]) * (1 + 0.04 * np.sin(2 * np.pi * rs.uniform(18, 30) * tt))
+            env = np.clip(np.sin(np.pi * tt / tt[-1]), 0, None) ** 1.5
+            place(y, t0, np.sin(2 * np.pi * np.cumsum(f) / SR) * env * rs.uniform(0.4, 1.0))
+            t0 += tt[-1] + rs.uniform(0.04, 0.12)
+        t0 += rs.exponential(1.0 / per_sec)
     return norm(y)
 
 
