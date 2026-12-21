@@ -2701,5 +2701,25 @@
     "bhupali (only as a lead, not with the old C# drone)"
    ]
   }
+ },
+ "asksutram_move_21dec": {
+  "asked": "Sumant, 19 to 21 Dec: move asksutram.com off Emergent so he can keep editing it elsewhere; 21 Dec 8:48 AM: 'Desktop app is open. Now keep working in moving asksutram off emergent'.",
+  "found_21dec": {
+   "emergent_project": "'Sangha Preview' is asksutram.com (the only published project; agent notes mention asksutram.com/mind).",
+   "publish_renews": "6 Jan 2027 (aim to finish the move before then)",
+   "plan": "Emergent Standard (paid); Save to GitHub is offered through Profile > Connect to Github",
+   "github": "Not signed in to GitHub in his Chrome; Connect to Github opens GitHub sign-in, then the Emergent GitHub App install page."
+  },
+  "decided_21dec": "GitHub access: only a new private repo 'asksutram' (Sumant's choice). Claude creates the empty repo in his Chrome after he signs in, then installs the Emergent app on that repo only, then Save to GitHub.",
+  "support_email": "Gmail draft to Emergent support (database export + env var names) now names the project and account; not sent, waiting for his yes.",
+  "blocked_on": "Chrome extension disconnected at 8:55 AM on 21 Dec (computer asleep or Chrome closed). Needs him at the computer to sign in to GitHub.",
+  "next": [
+   "create private repo asksutram",
+   "install Emergent GitHub app on that repo only",
+   "Save to GitHub from the Sangha Preview project",
+   "add_repo + clone here (read only first)",
+   "map the stack: Emergent auth, Emergent LLM key, Mongo",
+   "port to own keys and host, run side by side, then DNS"
+  ]
  }
 }
