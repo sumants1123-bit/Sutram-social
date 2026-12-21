@@ -4,20 +4,36 @@ Sumant, Wed 9 Dec 2026, 8:46 PM: "You have to be my analytics manager as well. K
 what worked, what not, and updating the strategy." Same message: "don't worry about asking me every time ... See wherever
 it fits best, and you can post it."
 
-## Current strategy (v2, from 14 Dec 2026)
+## Current strategy (v3, from 21 Dec 2026)
 1. Reels are the backbone: at least 4 a week, mind and Koham topics, each opening with a plain question
-   (his 9:50 AM rule). The question-led teaching reels hold 13 to 18 s of watch; quote reels hold 2 to 4 s.
-2. Carousels: Muse's graha posts stay, at most 2 a week (the week of 7 Dec had 5; median 30 views each).
-   Test turning one into a reel.
+   (his 9:50 AM rule). The question-led teaching reels hold 9 to 18 s of watch; quote reels hold 2 to 4 s.
+   At least 4 of each week's reels are teaching reels built on one everyday picture (the chariot, salt in water,
+   a stamp that says "mine"): that is what got 32 shares and 52 saves. Short quote reels count as extras, at most 2
+   a week; in 3 tries they got 0 saves.
+2. Carousels: Muse's graha posts stay, at most 2 a week (median 34 views each over 14 posts in 28 days).
+   The reel test is promising: the retrograde slide reel had 117 views in 10 hours, 3.4x a carousel, but only
+   2.3 s of watch. Next test: one Muse graha post as a short reel (30 to 45 s, question first, one idea, end card),
+   not a slide-by-slide read. If it beats 100 views and 2 saves at 3 days old, Muse's posts move to reels.
 3. Quote cards become 8 to 12 second moving reels (single quote images are the weakest format, median 6 views).
 4. 5 to 8 Instagram posts a week, with every extra slot going to a reel. Volume is fine when it is reels:
    the week of 7 Dec had 11 posts (5 reels) and the most reach ever, even without the chariot reel.
 5. NEW: turn viewers into readers. Instagram captions do not make links clickable, and the best week (2,162 reach)
    brought 1 Letter sign-up and 0 follows. Every reel's last 2 seconds show "Free Sunday Letter: link in bio",
    and the bio link stays sutram.ca/newsletter. Captions still end sutram.ca then sutram.ca/newsletter.
-6. X mirrors Instagram with the least effort; it brings almost no clicks. Impressions a post fell from about 65
-   to about 10 in the week of 7 Dec (94 posts); if that holds next week, cut X to the reels only.
+6. X gets the reels only (one mirror a reel). Impressions a post fell from about 50 to 12 (7 Dec) and 7 (14 Dec),
+   with 0 clicks in two weeks, so the other X posts are not worth the effort. The queue from 21 Dec is already
+   reels only.
 7. Reviewed every Sunday evening by a scheduled task (plan/analytics.md keeps the log).
+
+## Changes 20 Dec and why
+- Point 1: teaching reels on one everyday picture get the priority; quote reels capped at 2 a week. This week's 7 reels
+  lifted reach to 712 (median 413) but every reel stayed between 71 and 137 views and shares fell from 33 to 1. The
+  quote reels (Sivananda, Kabir, Iyengar) reached as many people and got 0 saves; the teaching reels got 9.
+- Point 2: the retrograde reel test is early but 3.4x a carousel in 10 hours. Its 2.3 s watch says the slide format
+  loses people, so the next test is a short reel, not a slide read.
+- Point 6: X cut to reels only, as planned on 13 Dec, because the drop held for a second week (7 impressions a post).
+- Point 5 stays: the end card has run only since 19 Dec. One sign-up this week (source "join").
+- Small fix for reel captions: end on the two bare lines (sutram.ca, then sutram.ca/newsletter), hashtags before them.
 
 ## Changes 13 Dec and why
 - Reels from at least 3 to at least 4 a week, and posts from about 5 to 5 to 8: 5 reels in the week of 7 Dec

@@ -1,5 +1,75 @@
 # Analytics log (newest first)
 
+## 2026-12-20 (weekly review, read Sun 20 Dec 7:45 PM ET)
+Sources: Buffer list_posts (status sent, includeMetrics), Instagram channel 6ae61ca82f1f5ed64833a89e, sent 16 Nov to
+20 Dec (50 posts, two calls, one page each, metrics updated 20 Dec). Weeks start Monday, Toronto time. Format: reel = one
+video, carousel = several assets, image = one image. Buffer get_aggregated_post_metrics for X channel
+6ae61c6c2f1f5ed64833a70e (free plan reads only the last 31 days). Buffer list_posts (status scheduled) for the queue to
+4 Jan. Lovable project 56d55607 query_database (read only): subscribers and subscriber_consents.
+
+Instagram, this week (14 to 20 Dec) against the median of the four weeks before (16 Nov to 13 Dec)
+- Posts 9 (7 reels, 2 carousels, 0 images) vs 9. Reels 7 vs 1.5.
+- Views 849 vs 548 (1.6x). Reach 712 vs 413 (1.7x). Saves 11 vs 6.5. Comments 2 vs 0.
+- Likes 7 vs 18. Shares 1 vs 1.5. Follows 0 vs 0.5.
+- Against last week (7 Dec, the chariot week): views 849 vs 2,725, shares 1 vs 33, saves 11 vs 62.
+- Reels were 795 of 849 views. Every reel landed between 71 and 137 views: more reels lifted the floor, but none broke out.
+- Early (under 3 days old, numbers will grow): "Where does anger begin?" (71 views), "Kabir on the breath" (113),
+  "Who are you, under every label you carry?" (127), "Review, fix, finish, return" (the retrograde reel test, 117 in 10 hours).
+
+Weekly, refreshed (posts / reels / views / reach / saves / shares)
+  16 Nov 18/1/402/244/5/1 · 23 Nov 5/1/361/291/2/0 · 30 Nov 7/2/693/534/8/2 · 7 Dec 11/5/2,725/2,210/62/33 ·
+  14 Dec 9/7/849/712/11/1
+
+By format, last 28 days (23 Nov to 20 Dec): posts / views / reach / saves / shares, median views a post (3+ days old)
+- Reels 15 / 4,130 / 3,462 / 79 / 36, median 137 (11 posts old enough)
+- Carousels 14 / 450 / 256 / 4 / 0, median 34
+- Images 3 / 48 / 29 / 0 / 0, median 6
+Reels were 47% of posts and brought 89% of views, 95% of saves and 100% of shares.
+
+Best three, last 28 days (all reels)
+1. "Who is driving you?" (Mon 7 Dec): 1,812 views, 1,489 reach, 59 likes, 32 shares, 52 saves, 13.2 s average watch.
+2. "What is reality made of?" (Fri 4 Dec): 463 views, 379 reach, 8 saves, 2 shares, 13.6 s watch.
+3. "On letting go" (Thu 10 Dec): 378 views, 304 reach, 3 saves, 4.3 s watch.
+Best this week: "Seven stages of life, seven parts of you" (Mon 14 Dec): 137 views, 6 saves, 10.6 s watch;
+"You are a small universe" (Tue 15 Dec): 126 views, 2 saves, 8.9 s watch.
+
+Worst three, last 28 days (3+ days old)
+1. "Saturn turns forward again on Thursday, Dec 10" (carousel, 7 Dec), "Krishnamurti on fear" (image, 10 Dec) and
+   "Which graha answers your question?" (carousel, 30 Nov): still no metrics at all in Buffer.
+2. "The Buddha on thoughts" (image, Sat 5 Dec): 6 views, 3 reach.
+3. "Mercury is the messenger of the chart" (carousel, Wed 16 Dec): 20 views, 7 reach, 0 saves.
+
+Watch time and saves by reel type, this week
+- Question-led teaching reels (Seven stages, Small universe, Where does anger begin): 71 to 137 views, 3.4 to 10.6 s
+  watch, 9 saves.
+- Short quote reels, 10 to 12 s (Sivananda, Kabir): 104 and 113 views, 2.1 to 2.7 s watch, 0 saves. Last week's Iyengar
+  quote reel also had 0 saves. Moving quotes reach about as many people as teaching reels, but nobody keeps them.
+- The retrograde test (Muse's carousel as a 75 s slide reel with the Letter end card): 117 views in its first 10 hours,
+  already 3.4x the carousel median of 34, but only 2.3 s average watch. People see it; few stay for the slides.
+
+Sunday Letter sign-ups (subscribers.created_at, Toronto weeks): 16 Nov 7 · 23 Nov 2 · 30 Nov 0 · 7 Dec 1 · 14 Dec 1.
+Total 55, latest 17 Dec. This week's one sign-up has source "join" (the first row not marked "direct"); consents show
+the same single "join". The "link in bio" end card has only run since Sat 19 Dec (Shivoham reel, retrograde reel), so
+it cannot be judged yet.
+
+X (koham1323)
+- 14 to 20 Dec: 113 posts, 800 impressions (about 7 a post), 4 likes, 50 comments, 0 reposts, 0 clicks.
+- 7 to 13 Dec, re-read: 94 posts, 1,095 impressions (about 12 a post; it was 915 a week ago, so lag was small).
+- 21 Nov to 13 Dec: 219 posts, 10,926 impressions (about 50 a post), 78 likes, 84 comments, 8 reposts, 5 clicks.
+- The fall held a second week, so it is not lag. 50 comments on 800 impressions with 4 likes looks like our own
+  replies or threads being counted, not readers.
+- The queue from 21 Dec to 4 Jan already has X as reels only (6 X posts, all reel mirrors).
+
+Rule check
+- Sent 14 to 20 Dec and scheduled to 4 Jan (25 posts): no "planet", no em or en dashes in text or alt text.
+- Every post has sutram.ca then sutram.ca/newsletter in that order. The reels put them as "See your free chart at
+  sutram.ca" and "Weekly newsletter: sutram.ca/newsletter" followed by hashtags; carousels and X end on the two bare
+  lines. Order is right; worth making the reels end on the bare lines too.
+- The new reel scripts (shivoham.py, beyond_self.py, who_says_i.py, are_you_your_thoughts.py, carousel_reel.py) carry
+  the "link in bio" end card.
+
+Decision: strategy v3 (see plan/strategy.md, "Changes 20 Dec").
+
 ## 2026-12-13 (weekly review, read Sun 13 Dec 7:45 PM ET)
 Sources: Buffer list_posts (status sent, includeMetrics), Instagram channel 6ae61ca82f1f5ed64833a89e, sent 9 Nov to 13 Dec
 (59 posts, one page, metrics updated 13 Dec 11:55 PM UTC). Weeks start Monday, Toronto time. Format: reel = one video,
