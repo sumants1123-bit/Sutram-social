@@ -2628,7 +2628,17 @@
   "common": "tools/reel/bts_common.py holds the six-scene layout for episodes 2 onward (same timing as episode 1)",
   "next": "Reminder set for Tue 22 Dec 9 PM to build episode 6 (Asato Ma, Thu 31 Dec 6:30 PM) and episode 7 (Pratah Smaranam, Fri 1 Jan 8:30 AM). Instagram's queue was at 10 of 10 on 20 Dec after episodes 2 and 3.",
   "music": "Each episode its own recipe (see music_rule_20dec); episodes 6 and 7 need new ones: not Yaman, Kafi, Malkauns, Bhairav, Hamsadhwani or Marwa.",
-  "built_6_7": "Built 21 Dec 5:30 PM, not on Tuesday: linking the computer cancelled the Tuesday reminder."
+  "built_6_7": "Built 21 Dec 5:30 PM, not on Tuesday: linking the computer cancelled the Tuesday reminder.",
+  "buffer_6_7": {
+   "asato": {
+    "ig": "6b29ab64de49ca2bc5fe8f48",
+    "x": "6b29ab65bbee64b4565448cb"
+   },
+   "pratah": {
+    "ig_draft": "6b29ab6ebbee64b456544a74",
+    "x": "6b29ab65bbee64b4565448ce"
+   }
+  }
  },
  "first_principles_19dec": {
   "said": "Sumant, Sat 19 Dec 9:48 PM: 'Highlight reports and all of that. Create link tree, direct links as well for people to order report, join into newsletter, etc. So based on your suggestions on Sutra principles, let's implement.'",
@@ -2752,7 +2762,7 @@
   },
   "decided_21dec": "GitHub access: only a new private repo 'asksutram' (Sumant's choice). Claude creates the empty repo in his Chrome after he signs in, then installs the Emergent app on that repo only, then Save to GitHub.",
   "support_email": "Gmail draft to Emergent support (database export + env var names) now names the project and account; not sent, waiting for his yes.",
-  "blocked_on": "Chrome extension disconnected at 8:55 AM on 21 Dec (computer asleep or Chrome closed). Needs him at the computer to sign in to GitHub.",
+  "blocked_on": "database copy; host sign-ins",
   "next": [
    "create private repo asksutram",
    "install Emergent GitHub app on that repo only",
@@ -2760,6 +2770,7 @@
    "add_repo + clone here (read only first)",
    "map the stack: Emergent auth, Emergent LLM key, Mongo",
    "port to own keys and host, run side by side, then DNS"
-  ]
+  ],
+  "progress_21dec_evening": "Code saved from Emergent to the private repo asksutram; a version that runs without Emergent is on branch off-emergent (see MOVING.md there). Builds and serves pages. Waiting on: database copy (support email not sent, needs yes), Render + MongoDB sign-ins, keys, DNS."
  }
 }
