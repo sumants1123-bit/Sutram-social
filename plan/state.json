@@ -2772,5 +2772,12 @@
    "port to own keys and host, run side by side, then DNS"
   ],
   "progress_21dec_evening": "Code saved from Emergent to the private repo asksutram; a version that runs without Emergent is on branch off-emergent (see MOVING.md there). Builds and serves pages. Waiting on: database copy (support email not sent, needs yes), Render + MongoDB sign-ins, keys, DNS."
+ },
+ "rule_ask_first_21dec": {
+  "rule": "Ask Sumant before making, scheduling or posting any reel, video, carousel or post. Replaces the 9 Dec standing permission. Applies to every scheduled run too.",
+  "on_hold": {
+   "year-begins": "made 21 Dec without asking; two Buffer drafts (IG 6b29bd9763db521ce10a2b17, X 6b29bd9963db521ce10a304e); do not schedule unless he says so",
+   "pratah-smaranam IG draft": "6b29ab6ebbee64b456544a74, do not schedule unless he says so"
+  }
  }
 }
