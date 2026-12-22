@@ -1,13 +1,11 @@
 # Sutram social strategy (kept by Claude as analytics manager)
 
-## Rule above everything else (Sumant, Mon 21 Dec 2026, 7:04 PM)
-Ask him first. Do not make, schedule or post any reel, video, carousel or post without his yes. This replaces the
-9 Dec "don't worry about asking me every time". It covers the weekly review and every scheduled run: they may read
-numbers and suggest, and nothing more. What he had already asked for and is already booked stays booked.
-
-Sumant, Wed 9 Dec 2026, 8:46 PM: "You have to be my analytics manager as well. Keep analyzing past post frequencies,
-what worked, what not, and updating the strategy." Same message: "don't worry about asking me every time ... See wherever
-it fits best, and you can post it."
+## Rule above everything else (Sumant, Mon 21 Dec 2026, 7:04 to 7:14 PM)
+1. Ask him before making anything new: a reel, a video, a carousel, a post.
+2. What is already built gets scheduled, at a sensible time. Do not cancel it and do not publish it on the spot
+   ("schedule it and post it").
+3. The weekly review and every scheduled run may read numbers and suggest, and nothing more.
+This replaces the 9 Dec "don't worry about asking me every time".
 
 ## Current strategy (v3, from 21 Dec 2026)
 1. Reels are the backbone: at least 4 a week, mind and Koham topics, each opening with a plain question
