@@ -169,6 +169,38 @@ def pratah_smaranam(total):
     return stereo(padv + room(fx, 0.25), lead, wide)
 
 
+def year_begins(total):
+    """Durga in A on a thumb piano: a clock's soft tick while everyone shares one calendar, gone once your own path begins"""
+    import year_begins as Y
+    sa = R.KEYS['A2']
+    n = int(total * SR)
+    t = np.arange(n) / SR
+    padv = 0.13 * R.pad(sa, total, ('S', 'P', 'R\''), octave=0, breathe=0.11)
+    kal = np.zeros(n)
+    for k, (t0, d, tok) in enumerate(R.phrases('durga', 0.7, total - 1.6, 0.46, 91, gap=(1.2, 2.4))):
+        place(kal, t0, R.kalimba(hz(sa, tok, 2)), 0.62)
+        if k % 5 == 0:
+            place(kal, t0, R.kalimba(hz(sa, 'S', 1), 3.0), 0.34)
+    lead = 0.27 * room(norm(kal), 0.22)
+    fx = np.zeros(n)
+    tick = lambda g: g * np.exp(-np.arange(int(0.05 * SR)) / (0.006 * SR)) * np.sin(2 * np.pi * 1650 * np.arange(int(0.05 * SR)) / SR)
+    s0 = 0.5
+    while s0 < Y.S[Y.I_OWN][0]:
+        place(fx, s0, tick(0.055 if int(round((s0 - 0.5) * 2)) % 2 == 0 else 0.035), 1.0); s0 += 0.5
+    for k in range(4):                                  # nine calendars turning in one breath
+        place(fx, Y.FLIP_ALL - 0.02 + 0.035 * k, R.page_turn(0.62, 20 + k), 0.085)
+    for u, _, _ in Y.TURNS:                             # each season's first day
+        t0 = Y.turn_time(u)
+        place(fx, t0 - 0.08, R.page_turn(0.5, int(100 * u)), 0.075)
+        place(fx, t0 + 0.22, R.glass(hz(sa, {0.12: 'S', 0.44: 'R', 0.57: 'M', 0.80: 'P', 0.93: 'D'}[u], 2), 3.0), 0.045)
+    place(fx, Y.S[Y.I_MOON][0] + 0.8, R.sweep(sa, R.RAGAS['durga']['scale'].split(), True, gap=0.06), 0.075)   # the Moon's thread runs down
+    for k, t0 in enumerate(Y.OPEN_T):                   # three months open
+        place(fx, t0 - 0.05, R.page_turn(0.5, 60 + k), 0.085)
+        place(fx, t0 + 0.2, R.glass(hz(sa, ('S', 'M', 'P')[k], 2), 2.6), 0.05)
+    place(fx, Y.S[Y.I_END][0] + 0.1, R.glass(hz(sa, "S'", 2), 3.5), 0.06)
+    return stereo(padv + room(fx, 0.2), lead)
+
+
 RECIPES = {
     'tat-tvam-asi': (49.0, tat_tvam_asi, 'Yaman in D: bamboo flute, harmonium drone, swarmandal sweeps, a stream, the drop'),
     'who-says-i': (82.8, who_says_i, 'Kafi in E: sitar with buzz, soft tabla (quiet in the practice scene), the stamp thuds'),
@@ -177,6 +209,7 @@ RECIPES = {
     'purnam-adah': (49.0, purnam_adah, 'Hamsadhwani in F: santoor, glass notes as each circle is born'),
     'kena': (49.0, kena, 'Marwa in B: low flute with long silences, rain that thins as the thoughts fade'),
     'asato-ma': (49.0, asato_ma, 'Desh in G: low bowed line, a wind in the maze that drops away, a sweep into the light'),
+    'year-begins': (43.0, year_begins, 'Durga in A: thumb piano, a clock tick that stops, page turns, glass for each season'),
     'pratah-smaranam': (49.0, pratah_smaranam, 'Bilawal in D#: santoor, quiet at night and fuller at sunrise, morning birds'),
 }
 

@@ -6,7 +6,7 @@ its own raga, its own key, its own lead instrument and its own texture, all synt
 
   instruments: a plucked string (sitar or veena, Karplus-Strong, with jawari buzz), a bamboo flute (glides, breath,
                vibrato), a bowed string (sarangi-like), a hammered string (beyond_self.hammered), a harmonium drone pad,
-               a soft tabla, a swarmandal sweep, glass bells.
+               a soft tabla, a thumb piano, a page turn, a swarmandal sweep, glass bells.
   textures:    a stream, rain, a night of crickets, a breathing swell, a low wind, morning birds.
   ragas:       Yaman, Kafi, Malkauns, Bhairav, Hamsadhwani, Marwa, Bhupali, Desh, Bhimpalasi, Durga, Bilawal.
 
@@ -30,7 +30,7 @@ RAGAS = {
     'durga':       dict(scale='S R M P D', pakad="S R M P D S' | D M P D M R | S R M R S"),
     'bilawal':     dict(scale='S R G M P D N', pakad="G R G P D N S' | N D P M G M R S | G P D P M G R S"),   # a morning raga
 }
-KEYS = {'B2': 123.47, 'C3': 130.81, 'C#3': 138.59, 'D3': 146.83, 'D#3': 155.56, 'E3': 164.81, 'F3': 174.61, 'F#3': 185.00, 'G3': 196.00}
+KEYS = {'A2': 110.0, 'B2': 123.47, 'C3': 130.81, 'C#3': 138.59, 'D3': 146.83, 'D#3': 155.56, 'E3': 164.81, 'F3': 174.61, 'F#3': 185.00, 'G3': 196.00}
 
 
 def hz(sa, tok, octave=1):
@@ -214,6 +214,23 @@ def sweep(sa, scale_toks, up=True, gap=0.035, seed=3):
 def glass(f0, dur=3.0):
     tt = np.arange(int(dur * SR)) / SR
     return sum(a * np.exp(-tt / dk) * np.sin(2 * np.pi * f0 * r * tt) for r, a, dk in ((1, 1, 1.2), (2.76, .35, .6), (5.4, .15, .3)))
+
+
+def kalimba(f0, dur=2.4):
+    """a thumb piano: a round wooden tone with a short metal tick at the start"""
+    tt = np.arange(int(dur * SR)) / SR
+    y = np.exp(-tt / 0.75) * np.sin(2 * np.pi * f0 * tt) + 0.30 * np.exp(-tt / 0.28) * np.sin(2 * np.pi * 2.0 * f0 * tt)
+    y += 0.16 * np.exp(-tt / 0.055) * np.sin(2 * np.pi * 5.9 * f0 * tt)
+    return y * np.minimum(1, tt / 0.003)
+
+
+def page_turn(dur=0.55, seed=12, soft=1.0):
+    """a paper page lifting and falling: a band of noise that rises, then a small pat as it lands"""
+    rs = np.random.default_rng(seed)
+    n = int(dur * SR); tt = np.arange(n) / SR
+    air = bandpass(rs.standard_normal(n), 900, 6200) * np.sin(np.pi * np.clip(tt / (dur * 0.8), 0, 1)) ** 2
+    pat = lowpass(rs.standard_normal(n), 1400) * np.exp(-np.clip(tt - dur * 0.74, 0, None) / 0.018) * (tt > dur * 0.74)
+    return norm(0.55 * soft * norm(air) + 0.9 * norm(pat))
 
 
 # ---------------- textures ----------------
