@@ -2785,6 +2785,10 @@
     "ragas_left": [
       "bhupali (as a lead only)"
     ],
-    "next_reel_music": "Add new ragas to tools/reel/ragas.py before the next reel: all eleven are used except Bhupali as a lead."
+    "next_reel_music": "Add new ragas to tools/reel/ragas.py before the next reel: all eleven are used except Bhupali as a lead.",
+    "scheduled": {
+      "instagram": "Fri 25 Dec 2026, 6:30 PM Toronto (6b2bf2baf32c7232f93633ed, asset 6b2bf2b02ceabc4fb0936fc1, cover at 3.0 s)",
+      "x": "Fri 25 Dec 2026, 8:00 PM Toronto (6b2bf2bcdd84ee16c206996e, asset 6b2bf2b25650448739ab86f8)"
+    }
   }
 }
