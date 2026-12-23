@@ -201,6 +201,65 @@ def year_begins(total):
     return stereo(padv + room(fx, 0.2), lead)
 
 
+def human_astrologer(total):
+    """Bhimpalasi in C. A clockwork of dry wooden keys while the machine measures; it stops when the sky opens, and a bowed
+    glass sings over a deep drone. A bloom at the flash, water that calms, then two glasses answering each other."""
+    import human_astrologer as H
+    sa = R.KEYS['C3']
+    n = int(total * SR); t = np.arange(n) / SR
+    g = lambda a, b: np.clip((t - a) / (b - a), 0, 1)
+    # the drone: barely there under the clockwork, wide once the night opens
+    low = R.pad(sa, total, ('S', 'P'), octave=-1, breathe=0.10, seed=3)
+    air = R.pad(sa, total, ('S', "M", "S'"), octave=0, breathe=0.16, harm=6, seed=5)
+    openn = 0.45 + 0.55 * g(H.T3, H.T3 + 2.4)
+    openn *= 1 - 0.55 * g(H.T9 + 0.4, H.T9 + 2.0)
+    bed = 0.17 * low * openn + 0.075 * air * g(H.T3 + 0.6, H.T4) * (1 - 0.6 * g(H.T9, H.T9 + 2))
+    # the clockwork: the same eight keys, exactly in time
+    fx = np.zeros(n)
+    cell = ["S'", 'P', 'M', 'P', 'n', 'P', 'M', 'g']; beat = 0.2; k = 0; s0 = 0.1
+    while s0 < H.T3 + 0.05:
+        lift = 0.72 + 0.28 * min(1, max(0, (s0 - H.T2) / 1.0))
+        place(fx, s0, R.mallet(hz(sa, cell[k % 8], 2)), (0.26 if k % 4 == 0 else 0.17) * lift); s0 += beat; k += 1
+    tick = np.exp(-np.arange(int(0.04 * SR)) / (0.004 * SR)) * np.sin(2 * np.pi * 2100 * np.arange(int(0.04 * SR)) / SR)
+    s0 = H.T2 + 0.9
+    while s0 < H.T2 + 3.4:                                # the hand passing over the wheel
+        place(fx, s0, tick, 0.10); s0 += 0.1
+    # the sky opens
+    place(fx, H.T3 - 0.15, R.sweep(sa, R.RAGAS['bhimpalasi']['scale'].split(), True, gap=0.075), 0.10)
+    # the glass
+    ev = [(H.T3 + 1.0, 1.5, 'n'), (H.T3 + 2.4, 2.0, "S'"), (H.T4 + 0.2, 1.2, 'M'), (H.T4 + 1.3, 1.1, 'P'), (H.T4 + 2.3, 2.2, "n"),
+          (H.T5 + 0.3, 1.0, 'P'), (H.T5 + 1.2, 1.0, 'n'), (H.T5 + 2.1, 1.5, "S'"),
+          (H.FLASH + 0.1, 2.8, "g'"), (H.FLASH + 2.2, 1.6, "S'"),
+          (H.T6 + 0.7, 1.7, 'n'), (H.T6 + 2.2, 2.2, 'P'),
+          (H.T7 + 0.7, 1.4, 'M'), (H.T7 + 2.0, 1.4, 'g'), (H.T7 + 3.3, 1.2, 'R'), (H.T7 + 4.4, 2.4, 'S'),
+          (H.T8 + 0.4, 1.3, 'M'), (H.T8 + 2.7, 1.3, 'P'), (H.T8 + 4.6, 1.8, "S'"),
+          (H.T9 + 1.5, 3.6, "S'")]
+    two = [(H.T8 + 1.4, 1.4, "S'"), (H.T8 + 3.6, 1.4, 'n'), (H.T8 + 5.0, 1.6, 'P'), (H.T9 + 1.7, 3.4, 'P')]
+    one_ = room(R.bowed_glass(ev, total, sa, octave=1), 0.42, 3.2); two_ = room(R.bowed_glass(two, total, sa, octave=1, vib=0.005), 0.42, 3.2, 9)
+    pk = np.max(np.abs(one_)) + 1e-9
+    # every light arriving at once, and the answer
+    m0 = int((H.T5 + 0.9) * SR); m1 = int(H.FLASH * SR)
+    rise = np.zeros(n); u = np.linspace(0, 1, m1 - m0)
+    nz = R.bandpass(np.random.default_rng(21).standard_normal(m1 - m0), 1800, 7500)
+    rise[m0:m1] = 0.055 * nz / (np.max(np.abs(nz)) + 1e-9) * u ** 3
+    boom = np.exp(-np.arange(int(2.6 * SR)) / (0.75 * SR)) * np.sin(2 * np.pi * np.cumsum(46 + 26 * np.exp(-np.arange(int(2.6 * SR)) / (0.10 * SR))) / SR)
+    place(fx, H.FLASH, boom, 0.30)
+    for j, tok in enumerate(['S', 'P', "S'", "g'", "P'"]):
+        place(fx, H.FLASH + 0.05 * j, R.glass(hz(sa, tok, 2), 4.0), 0.055)
+    # water that calms
+    calm = g(H.T7 - 0.3, H.T7 + 0.6) * (1 - g(H.RELAX[0] + 0.6, H.RELAX[1]))
+    wide = 0.075 * R.stream(total, 14) * calm + rise
+    for t0, tok in ((H.T7 + 1.4, "P"), (H.T7 + 2.6, "S'"), (H.T7 + 3.9, 'S')):
+        place(fx, t0, R.glass(hz(sa, tok, 3), 1.8), 0.022)
+    # the last line: two keys of the machine, then the warm answer
+    for j in range(4):
+        place(fx, H.T9 + 0.75 + beat * j, R.mallet(hz(sa, cell[j], 2)), 0.17)
+    place(fx, H.T9 + 1.6, R.glass(hz(sa, 'S', 2), 4.0), 0.06); place(fx, H.T10 + 0.1, R.glass(hz(sa, "S'", 2), 3.2), 0.05)
+    L = bed + room(fx, 0.16) + 0.20 * one_ / pk + 0.13 * two_ / pk + wide
+    Rt = bed + room(fx, 0.16, 2.2, 7) + 0.16 * one_ / pk + 0.19 * two_ / pk + np.roll(wide, 900)
+    return L, Rt
+
+
 RECIPES = {
     'tat-tvam-asi': (49.0, tat_tvam_asi, 'Yaman in D: bamboo flute, harmonium drone, swarmandal sweeps, a stream, the drop'),
     'who-says-i': (82.8, who_says_i, 'Kafi in E: sitar with buzz, soft tabla (quiet in the practice scene), the stamp thuds'),
@@ -210,6 +269,7 @@ RECIPES = {
     'kena': (49.0, kena, 'Marwa in B: low flute with long silences, rain that thins as the thoughts fade'),
     'asato-ma': (49.0, asato_ma, 'Desh in G: low bowed line, a wind in the maze that drops away, a sweep into the light'),
     'year-begins': (43.0, year_begins, 'Durga in A: thumb piano, a clock tick that stops, page turns, glass for each season'),
+    'human-astrologer': (48.2, human_astrologer, 'Bhimpalasi in C: dry wooden keys like a clockwork that stop when the sky opens, bowed glass over a deep drone, a bloom at the flash, water that calms'),
     'pratah-smaranam': (49.0, pratah_smaranam, 'Bilawal in D#: santoor, quiet at night and fuller at sunrise, morning birds'),
 }
 

@@ -6,7 +6,7 @@ its own raga, its own key, its own lead instrument and its own texture, all synt
 
   instruments: a plucked string (sitar or veena, Karplus-Strong, with jawari buzz), a bamboo flute (glides, breath,
                vibrato), a bowed string (sarangi-like), a hammered string (beyond_self.hammered), a harmonium drone pad,
-               a soft tabla, a thumb piano, a page turn, a swarmandal sweep, glass bells.
+               a soft tabla, a thumb piano, a page turn, a swarmandal sweep, glass bells, bowed glass, a dry wooden mallet.
   textures:    a stream, rain, a night of crickets, a breathing swell, a low wind, morning birds.
   ragas:       Yaman, Kafi, Malkauns, Bhairav, Hamsadhwani, Marwa, Bhupali, Desh, Bhimpalasi, Durga, Bilawal.
 
@@ -214,6 +214,28 @@ def sweep(sa, scale_toks, up=True, gap=0.035, seed=3):
 def glass(f0, dur=3.0):
     tt = np.arange(int(dur * SR)) / SR
     return sum(a * np.exp(-tt / dk) * np.sin(2 * np.pi * f0 * r * tt) for r, a, dk in ((1, 1, 1.2), (2.76, .35, .6), (5.4, .15, .3)))
+
+
+def bowed_glass(events, total, sa, octave=1, vib=0.0035):
+    """a wet finger on the rim of a glass: almost pure tones that swell in slowly, ring on, and shimmer a little"""
+    n = int(total * SR); y = np.zeros(n)
+    for t0, d, tok in events:
+        f0 = hz(sa, tok, octave); k = int((d + 2.4) * SR)
+        tt = np.arange(k) / SR
+        env = np.minimum(1, tt / 0.42) ** 1.4 * np.where(tt < d, 1.0, np.exp(-(tt - d) / 0.75))
+        wob = 1 + vib * np.sin(2 * np.pi * 4.3 * tt) * np.clip((tt - 0.5) / 0.8, 0, 1)
+        ph = 2 * np.pi * np.cumsum(f0 * wob) / SR
+        note = np.sin(ph) + 0.20 * np.sin(2.003 * ph) + 0.09 * np.sin(2.997 * ph) + 0.05 * np.sin(4.01 * ph)
+        note *= env * (1 + 0.07 * np.sin(2 * np.pi * 5.6 * tt))
+        place(y, t0, note * np.minimum(1, (k - np.arange(k)) / (0.1 * SR)))
+    return y
+
+
+def mallet(f0, dur=0.5):
+    """a short dry wooden key: the machine's note"""
+    tt = np.arange(int(dur * SR)) / SR
+    y = np.exp(-tt / 0.085) * np.sin(2 * np.pi * f0 * tt) + 0.35 * np.exp(-tt / 0.03) * np.sin(2 * np.pi * 3.93 * f0 * tt)
+    return y * np.minimum(1, tt / 0.0015)
 
 
 def kalimba(f0, dur=2.4):
