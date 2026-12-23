@@ -2780,15 +2780,18 @@
   },
   "human_astrologer_23dec": {
     "asked": "Sumant, Wed 23 Dec 2026 10:32 AM: make a beautiful video titled why AI can never replace human astrologer (intuition comes from being connected to the whole; the whole universe does the calculation; it needs a spiritual, disciplined, contented astrologer; the person being read is part of the whole too). Beautiful, minimal, simple, technical and non-technical, make a post, not too long.",
-    "made": "tools/reel/human_astrologer.py, 48.2 s; soundtrack recipe human-astrologer (Bhimpalasi in C, dry wooden keys that stop when the sky opens, bowed glass). Files in posts/human-astrologer, caption in captions/human-astrologer.txt.",
+    "made": "Version 2, tools/reel/human_astrologer.py, 129.0 s: painted people on paper, teal and gold night, dawn; one house with six meanings, two babies with one chart, the mother on the phone, the flash, the small machine, moon on water, two people at dawn. Soundtrack recipe human-astrologer in rescore.py (Bhimpalasi in C, clockwork keys, thumb piano, plucked lullaby, bowed glass). Commit 5ad2f52.",
     "sources": "Yoga Sutra 3.33; Brihat Parashara Hora Shastra 27.39; graha positions Swiss Ephemeris (Lahiri), 25 Dec 2026 6:30 PM Toronto, which is also the posting time shown on the wheel. If the post moves to another day, the date on the wheel stays 25 December.",
     "ragas_left": [
       "bhupali (as a lead only)"
     ],
     "next_reel_music": "Add new ragas to tools/reel/ragas.py before the next reel: all eleven are used except Bhupali as a lead.",
     "scheduled": {
-      "instagram": "Fri 25 Dec 2026, 6:30 PM Toronto (6b2bf2baf32c7232f93633ed, asset 6b2bf2b02ceabc4fb0936fc1, cover at 3.0 s)",
-      "x": "Fri 25 Dec 2026, 8:00 PM Toronto (6b2bf2bcdd84ee16c206996e, asset 6b2bf2b25650448739ab86f8)"
-    }
+      "instagram": "Fri 25 Dec 2026, 6:30 PM Toronto (6b2bf2baf32c7232f93633ed, asset 6b2c27f4b5a56c23aa4b173e, cover at 4.8 s)",
+      "x": "Fri 25 Dec 2026, 8:00 PM Toronto (6b2bf2bcdd84ee16c206996e, asset 6b2c27f6a8521f015f9a3426)"
+    },
+    "feedback_v1": "Sumant, 23 Dec 2:38 PM: far too quick, far too short, does not clearly explain; did not like the purple animation; improve the quality of the colours. Version 1 (48 s) never went out.",
+    "look": "The look he asked for after the purple one: watercolour on ivory paper, peacock teal night, gold line, terracotta, sage and apricot. No purple.",
+    "length_note": "First reel over 90 s. Buffer's study (reviewed Nov 2026) found 90 s to 3 min reaches the most people; Instagram stops recommending past 3 min. Compare its reach and average watch time with the short ones a week after it goes out."
   }
 }
