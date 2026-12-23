@@ -202,61 +202,90 @@ def year_begins(total):
 
 
 def human_astrologer(total):
-    """Bhimpalasi in C. A clockwork of dry wooden keys while the machine measures; it stops when the sky opens, and a bowed
-    glass sings over a deep drone. A bloom at the flash, water that calms, then two glasses answering each other."""
+    """Bhimpalasi in C, for the long version. A clockwork of dry wooden keys while the machine measures; one thumb-piano note
+    for each meaning; the same little tune twice for the two babies; a lullaby for the mother's call. When the sky opens the
+    clock stops and a bowed glass sings over a deep drone: the bloom, the water that is stirred and calms, two glasses
+    answering each other, and the last line."""
     import human_astrologer as H
     sa = R.KEYS['C3']
     n = int(total * SR); t = np.arange(n) / SR
     g = lambda a, b: np.clip((t - a) / (b - a), 0, 1)
-    # the drone: barely there under the clockwork, wide once the night opens
+    win = lambda a, b, fi=0.8, fo=0.8: g(a, a + fi) * (1 - g(b - fo, b))
     low = R.pad(sa, total, ('S', 'P'), octave=-1, breathe=0.10, seed=3)
     air = R.pad(sa, total, ('S', "M", "S'"), octave=0, breathe=0.16, harm=6, seed=5)
-    openn = 0.45 + 0.55 * g(H.T3, H.T3 + 2.4)
-    openn *= 1 - 0.55 * g(H.T9 + 0.4, H.T9 + 2.0)
-    bed = 0.17 * low * openn + 0.075 * air * g(H.T3 + 0.6, H.T4) * (1 - 0.6 * g(H.T9, H.T9 + 2))
-    # the clockwork: the same eight keys, exactly in time
-    fx = np.zeros(n)
-    cell = ["S'", 'P', 'M', 'P', 'n', 'P', 'M', 'g']; beat = 0.2; k = 0; s0 = 0.1
-    while s0 < H.T3 + 0.05:
-        lift = 0.72 + 0.28 * min(1, max(0, (s0 - H.T2) / 1.0))
-        place(fx, s0, R.mallet(hz(sa, cell[k % 8], 2)), (0.26 if k % 4 == 0 else 0.17) * lift); s0 += beat; k += 1
+    openn = (0.42 + 0.58 * g(H.T6, H.T6 + 2.6)) * (1 - 0.5 * g(H.T11 + 0.4, H.T11 + 2.4))
+    bed = 0.17 * low * openn + 0.080 * air * (0.35 * win(H.T5 + 3.0, H.T6 + 1.0) + g(H.T6 + 0.6, H.T6 + 3.0) * (1 - 0.6 * g(H.T11, H.T11 + 2)))
+    fx = np.zeros(n); left = np.zeros(n); right = np.zeros(n)
+    # the clockwork: eight keys, exactly in time, thinning out once the meanings come
+    cell = ["S'", 'P', 'M', 'P', 'n', 'P', 'M', 'g']; beat = 0.22; k = 0; s0 = 0.1
+    while s0 < H.T3 + 3.0:
+        lift = (0.62 + 0.38 * min(1, max(0, (s0 - H.T2) / 1.2))) * (1 - 0.75 * min(1, max(0, (s0 - H.T3) / 2.6)))
+        place(fx, s0, R.mallet(hz(sa, cell[k % 8], 2)), (0.24 if k % 4 == 0 else 0.155) * lift); s0 += beat; k += 1
     tick = np.exp(-np.arange(int(0.04 * SR)) / (0.004 * SR)) * np.sin(2 * np.pi * 2100 * np.arange(int(0.04 * SR)) / SR)
-    s0 = H.T2 + 0.9
-    while s0 < H.T2 + 3.4:                                # the hand passing over the wheel
-        place(fx, s0, tick, 0.10); s0 += 0.1
-    # the sky opens
-    place(fx, H.T3 - 0.15, R.sweep(sa, R.RAGAS['bhimpalasi']['scale'].split(), True, gap=0.075), 0.10)
-    # the glass
-    ev = [(H.T3 + 1.0, 1.5, 'n'), (H.T3 + 2.4, 2.0, "S'"), (H.T4 + 0.2, 1.2, 'M'), (H.T4 + 1.3, 1.1, 'P'), (H.T4 + 2.3, 2.2, "n"),
-          (H.T5 + 0.3, 1.0, 'P'), (H.T5 + 1.2, 1.0, 'n'), (H.T5 + 2.1, 1.5, "S'"),
-          (H.FLASH + 0.1, 2.8, "g'"), (H.FLASH + 2.2, 1.6, "S'"),
-          (H.T6 + 0.7, 1.7, 'n'), (H.T6 + 2.2, 2.2, 'P'),
-          (H.T7 + 0.7, 1.4, 'M'), (H.T7 + 2.0, 1.4, 'g'), (H.T7 + 3.3, 1.2, 'R'), (H.T7 + 4.4, 2.4, 'S'),
-          (H.T8 + 0.4, 1.3, 'M'), (H.T8 + 2.7, 1.3, 'P'), (H.T8 + 4.6, 1.8, "S'"),
-          (H.T9 + 1.5, 3.6, "S'")]
-    two = [(H.T8 + 1.4, 1.4, "S'"), (H.T8 + 3.6, 1.4, 'n'), (H.T8 + 5.0, 1.6, 'P'), (H.T9 + 1.7, 3.4, 'P')]
+    s0 = H.T2 + 1.5
+    while s0 < H.T2 + 5.5:                                # the hand passing over the wheel
+        place(fx, s0, tick, 0.085); s0 += 0.11
+    # one warm note for each meaning, then a question left open
+    for j, tok in enumerate(['S', 'g', 'M', 'P', 'n', "S'"]):
+        place(fx, H.T3 + 4.6 + 0.62 * j, R.kalimba(hz(sa, tok, 2)), 0.20)
+    for j, tok in enumerate(['n', "R'"]):
+        place(fx, H.T3 + 9.4 + 0.75 * j, R.glass(hz(sa, tok, 2), 3.4), 0.085)
+    # two babies: the same small tune on each side, then together, then two different lives
+    tune = [(0.0, 'S'), (0.42, 'g'), (0.84, 'M'), (1.26, 'P')]
+    for q, s_ in tune:
+        place(left, H.T4 + 0.6 + q, R.kalimba(hz(sa, s_, 2)), 0.17); place(right, H.T4 + 2.4 + q, R.kalimba(hz(sa, s_, 2)), 0.17)
+        for side in (left, right):
+            place(side, H.T4 + 4.5 + q, R.kalimba(hz(sa, s_, 2)), 0.125)
+    for q, (up, dn) in enumerate(zip(['M', 'P', 'n', "S'", "g'"], ["S'", 'n', 'P', 'g', 'S'])):
+        place(left, H.T4 + 7.6 + 0.46 * q, R.kalimba(hz(sa, up, 2)), 0.145); place(right, H.T4 + 7.83 + 0.46 * q, R.kalimba(hz(sa, dn, 1)), 0.17)
+    for q, s_ in tune:                                    # the machine says one thing twice
+        for off in (0.0, 1.8):
+            place(fx, H.T4 + 11.0 + off + 0.5 * q, R.mallet(hz(sa, s_, 2)), 0.20)
+    # the call: a slow lullaby, and her answer
+    lull = [(0.4, 'P', 1.6), (2.0, 'M', 1.0), (3.4, 'g', 1.3), (4.7, 'M', 1.0), (5.7, 'P', 1.3)]
+    for q, s_, d in lull:
+        place(fx, H.T5 + q, R.pluck(hz(sa, s_, 1), 3.4, 2.6, 0.42), 0.30)
+    place(left, H.T5 + 7.2, R.glass(hz(sa, 'P', 2), 2.4), 0.10); place(right, H.T5 + 9.7, R.glass(hz(sa, "g'", 2), 2.4), 0.075); place(right, H.T5 + 10.05, R.glass(hz(sa, "R'", 2), 3.0), 0.085)
+    for q, s_ in ((11.4, 'S'), (11.9, 'M'), (12.4, 'P'), (12.9, "S'"), (13.7, 'n'), (14.3, "S'")):
+        place(fx, H.T5 + q, R.pluck(hz(sa, s_, 1), 3.6, 2.8, 0.42), 0.30)
+    place(fx, H.T6 - 0.1, R.sweep(sa, R.RAGAS['bhimpalasi']['scale'].split(), True, gap=0.085), 0.12)
+    # the bowed glass
+    ev = [(H.T5 + 11.6, 3.0, 'S'), (H.T6 + 1.0, 1.7, 'n'), (H.T6 + 2.6, 1.8, "S'"), (H.T6 + 4.2, 1.5, 'M'), (H.T6 + 5.6, 1.3, 'P'), (H.T6 + 6.8, 1.4, 'n'),
+          (H.T6 + 8.2, 1.6, "S'"), (H.T6 + 9.8, 2.2, "R'"), (H.T7 + 0.4, 1.5, 'P'), (H.T7 + 1.8, 1.4, 'n'), (H.T7 + 3.1, 1.8, "S'"),
+          (H.FLASH + 0.1, 3.4, "g'"), (H.FLASH + 3.2, 1.8, "R'"), (H.FLASH + 4.9, 2.0, "S'"),
+          (H.T8 + 0.9, 2.0, 'n'), (H.T8 + 3.0, 1.7, 'P'), (H.T8 + 4.8, 1.6, 'M'), (H.T8 + 6.3, 2.6, 'P'),
+          (H.T9 + 0.7, 1.7, 'g'), (H.T9 + 2.4, 2.0, 'M'), (H.T9 + 8.3, 1.8, 'P'), (H.T9 + 10.0, 2.0, "S'"), (H.T9 + 12.1, 1.5, 'n'), (H.T9 + 13.6, 1.4, 'P'), (H.T9 + 15.0, 1.8, 'M'),
+          (H.T10 + 0.6, 1.5, 'M'), (H.T10 + 3.2, 1.5, 'P'), (H.T10 + 6.4, 2.4, "S'"), (H.T10 + 10.5, 1.4, 'n'), (H.T10 + 11.9, 2.2, "S'"), (H.T11 + 2.0, 4.4, "S'")]
+    two = [(H.T9 + 4.4 + 0.42 * j, 0.36, s_) for j, s_ in enumerate(['g', 'M', 'g', 'R', 'g', 'M', 'P', 'M', 'g'])]      # stirred water
+    two += [(H.T10 + 1.9, 1.5, "S'"), (H.T10 + 4.5, 1.5, 'n'), (H.T10 + 7.4, 2.4, 'P'), (H.T10 + 8.8, 1.6, 'M'), (H.T10 + 12.2, 2.0, 'P'), (H.T11 + 2.2, 4.2, 'P')]
     one_ = room(R.bowed_glass(ev, total, sa, octave=1), 0.42, 3.2); two_ = room(R.bowed_glass(two, total, sa, octave=1, vib=0.005), 0.42, 3.2, 9)
     pk = np.max(np.abs(one_)) + 1e-9
     # every light arriving at once, and the answer
-    m0 = int((H.T5 + 0.9) * SR); m1 = int(H.FLASH * SR)
+    m0 = int((H.T7 + 1.0) * SR); m1 = int(H.FLASH * SR)
     rise = np.zeros(n); u = np.linspace(0, 1, m1 - m0)
     nz = R.bandpass(np.random.default_rng(21).standard_normal(m1 - m0), 1800, 7500)
     rise[m0:m1] = 0.055 * nz / (np.max(np.abs(nz)) + 1e-9) * u ** 3
-    boom = np.exp(-np.arange(int(2.6 * SR)) / (0.75 * SR)) * np.sin(2 * np.pi * np.cumsum(46 + 26 * np.exp(-np.arange(int(2.6 * SR)) / (0.10 * SR))) / SR)
-    place(fx, H.FLASH, boom, 0.30)
+    q = np.arange(int(2.6 * SR)) / SR
+    place(fx, H.FLASH, np.exp(-q / 0.75) * np.sin(2 * np.pi * np.cumsum(46 + 26 * np.exp(-q / 0.10)) / SR), 0.26)
     for j, tok in enumerate(['S', 'P', "S'", "g'", "P'"]):
         place(fx, H.FLASH + 0.05 * j, R.glass(hz(sa, tok, 2), 4.0), 0.055)
-    # water that calms
-    calm = g(H.T7 - 0.3, H.T7 + 0.6) * (1 - g(H.RELAX[0] + 0.6, H.RELAX[1]))
-    wide = 0.075 * R.stream(total, 14) * calm + rise
-    for t0, tok in ((H.T7 + 1.4, "P"), (H.T7 + 2.6, "S'"), (H.T7 + 3.9, 'S')):
-        place(fx, t0, R.glass(hz(sa, tok, 3), 1.8), 0.022)
-    # the last line: two keys of the machine, then the warm answer
+    # the small machine, far away in the sky
+    for j in range(26):
+        place(fx, H.T8 + 1.2 + beat * j, R.mallet(hz(sa, cell[j % 8], 2)), 0.085 * (1 - j / 26) ** 1.3)
+    # water: a little, then stirred, then calm
+    calm = win(H.T9 - 0.3, H.T9 + 10.0, 0.9, 2.4) * (0.45 + 0.55 * win(H.T9 + 4.1, H.T9 + 8.6, 0.9, 1.4))
+    wide = 0.085 * R.stream(total, 14) * calm + rise
+    for t0, tok in ((H.T9 + 1.6, "P"), (H.T9 + 8.6, "S'"), (H.T9 + 10.8, 'S')):
+        place(fx, t0, R.glass(hz(sa, tok, 3), 1.8), 0.024)
+    for j, tok in enumerate(['S', 'g', 'M', 'P', 'n']):   # the meanings again, and the one that stays
+        place(fx, H.T10 + 4.4 + 0.13 * j, R.kalimba(hz(sa, tok, 2)), 0.09)
+    place(fx, H.T10 + 6.4, R.kalimba(hz(sa, "S'", 2)), 0.20)
+    # the last line: four keys of the machine, then the warm answer
     for j in range(4):
-        place(fx, H.T9 + 0.75 + beat * j, R.mallet(hz(sa, cell[j], 2)), 0.17)
-    place(fx, H.T9 + 1.6, R.glass(hz(sa, 'S', 2), 4.0), 0.06); place(fx, H.T10 + 0.1, R.glass(hz(sa, "S'", 2), 3.2), 0.05)
-    L = bed + room(fx, 0.16) + 0.20 * one_ / pk + 0.13 * two_ / pk + wide
-    Rt = bed + room(fx, 0.16, 2.2, 7) + 0.16 * one_ / pk + 0.19 * two_ / pk + np.roll(wide, 900)
+        place(fx, H.T11 + 0.9 + beat * j, R.mallet(hz(sa, cell[j], 2)), 0.17)
+    place(fx, H.T11 + 2.05, R.glass(hz(sa, 'S', 2), 4.0), 0.06); place(fx, H.T12 + 0.1, R.glass(hz(sa, "S'", 2), 3.4), 0.05)
+    L = bed + room(fx + 0.85 * left + 0.35 * right, 0.18) + 0.20 * one_ / pk + 0.13 * two_ / pk + wide
+    Rt = bed + room(fx + 0.35 * left + 0.85 * right, 0.18, 2.2, 7) + 0.16 * one_ / pk + 0.19 * two_ / pk + np.roll(wide, 900)
     return L, Rt
 
 
@@ -269,7 +298,7 @@ RECIPES = {
     'kena': (49.0, kena, 'Marwa in B: low flute with long silences, rain that thins as the thoughts fade'),
     'asato-ma': (49.0, asato_ma, 'Desh in G: low bowed line, a wind in the maze that drops away, a sweep into the light'),
     'year-begins': (43.0, year_begins, 'Durga in A: thumb piano, a clock tick that stops, page turns, glass for each season'),
-    'human-astrologer': (48.2, human_astrologer, 'Bhimpalasi in C: dry wooden keys like a clockwork that stop when the sky opens, bowed glass over a deep drone, a bloom at the flash, water that calms'),
+    'human-astrologer': (129.0, human_astrologer, 'Bhimpalasi in C: dry wooden keys like a clockwork, thumb piano for the meanings and the babies, a plucked lullaby for the call, then bowed glass over a deep drone'),
     'pratah-smaranam': (49.0, pratah_smaranam, 'Bilawal in D#: santoor, quiet at night and fuller at sunrise, morning birds'),
 }
 
