@@ -54,7 +54,7 @@ This replaces the 9 Dec "don't worry about asking me every time".
   13 Dec keep their own endings.
 - Gap to fill: the week of 21 Dec has no reel yet (2 Muse carousels only). The next reels come from the Koham video list.
 
-Rules that never change: graha never planet; no em dashes; the course brief's rules (plan/koham_course_brief.txt);
+Rules that never change: graha never planet; no em dashes; no periods in any video or post (Sumant, 24 Dec 2026); the course brief's rules (plan/koham_course_brief.txt);
 every post ends with sutram.ca then sutram.ca/newsletter; positions only from the engine;
 every reel has its own soundtrack (its own raga, key, lead instrument and texture, a new recipe in tools/reel/rescore.py,
 never reused; Sumant's ask on 20 Dec 2026, logged in plan/state.json music_rule_20dec).

@@ -29,8 +29,8 @@ def words(sp):
     if t=='sentence': out+=[f'{a}: {b}' for a,b in sp.get('rows',[])]+[sp.get('conclusion')]
     if t=='cta': out+=sp.get('lines',[])+[sp.get('next')]
     out+=[sp.get('closing'),sp.get('note'),sp.get('source')]
-    s='. '.join(re.sub(r'\s+',' ',str(x).replace('*','')).strip().rstrip('.') for x in out if x)
-    return re.sub(r'([?!])\. ',r'\1 ',s)
+    s='; '.join(re.sub(r'\s+',' ',str(x).replace('*','')).strip().rstrip('.') for x in out if x)
+    return re.sub(r'([?!]); ',r'\1 ',s)
 def main():
     a=sys.argv[1:]; pid,sha=a[0],a[1]; video='--video' in a or '--videos' in a; notext='--notext' in a
     vids=set(int(x) for x in a[a.index('--videos')+1].split(',')) if '--videos' in a else {1}
@@ -41,8 +41,8 @@ def main():
     for i in pick:
         if video and i in vids and os.path.exists(os.path.join(REPO,'posts',pid,f'{pid}-{i}.mp4')):
             assets.append({"video":{"url":base+f'{i}.mp4',"metadata":{"thumbnailOffset":0}}}); continue
-        alt=f'Slide {i} of {n}. '+words(spec['slides'][i-1])
-        if len(alt)>300: alt=alt[:297].rsplit(' ',1)[0]+'…'
+        alt=f'Slide {i} of {n}: '+words(spec['slides'][i-1])
+        if len(alt)>300: alt=alt[:297].rsplit(' ',1)[0]
         assert os.path.exists(os.path.join(REPO,'posts',pid,f'{pid}-{i}.jpg'))
         assets.append({"image":{"url":base+f'{i}.jpg',"metadata":{"altText":alt}}})
     out={"assets":assets}

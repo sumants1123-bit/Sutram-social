@@ -3,7 +3,7 @@
 Usage: python3 tools/render.py specs/<post-id>.json
 Writes posts/<post-id>/<post-id>-<n>.jpg and posts/<post-id>/<post-id>-overview.jpg.
 Design: matched to the @sutramthread feed (centred, all serif, warm glow, thin gold orbit,
-pearl Moon and orange Sun from asksutram.com). Slide text never ends with a period.
+pearl Moon and orange Sun from asksutram.com). No periods on a slide.
 """
 import json, os, sys, math, random, re
 from playwright.sync_api import sync_playwright
@@ -98,11 +98,13 @@ radial-gradient(125% 95% at 50% 38%,#17110C 0%,#0B0806 55%,#050403 100%);}}
 GRAIN='<svg class="grain" width="1080" height="1350"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1350" filter="url(#g)"/></svg>'
 
 def clean(t):
-    """No period at the end of slide text; keep ellipses, decimals and abbreviations inside."""
+    """No periods anywhere on a slide (Sumant, 24 Dec 2026: none in any video or post): a new line instead. Web addresses and decimals keep their dots."""
     if not isinstance(t,str): return t
+    import sys, os
+    sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'reel'))
+    from noperiods import caption as _np, found as _f
     t=t.strip()
-    while t.endswith('.') and not t.endswith('..'): t=t[:-1].rstrip()
-    return t
+    return _np(t) if _f(t) else t
 def esc(t): return clean(t).replace("'",'’').replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('\n','<br>')
 def rich(t):
     """*word* makes amber italic."""

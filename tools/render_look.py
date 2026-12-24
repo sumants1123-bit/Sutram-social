@@ -40,12 +40,15 @@ import look_rules as RU
 import look_flow as FL
 import look_chain as CH
 import look_mind as MI
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reel'))
+from noperiods import found, caption as no_periods
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
 
 def esc(t):
-    return str(t).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace("'", '’').replace('\n', '<br>')
+    t = str(t); t = no_periods(t) if found(t) else t        # Sumant, 24 Dec 2026: no periods in any video or post
+    return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace("'", '’').replace('\n', '<br>')
 
 
 def orb_box(o, P, s=1.0):

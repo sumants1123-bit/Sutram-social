@@ -5,9 +5,16 @@ Dots that belong to something stay: web addresses (sutram.ca), verse numbers (3.
   found(s)    lists what is left, so a check can stop it
   python3 tools/reel/noperiods.py <script.py or caption.txt> ...   stops with a list if any period is left"""
 import re
-KEEP = re.compile(r"(?:[A-Za-z0-9-]+\.)+(?:ca|com|org|net|app|io)\b(?:/[\w./#-]*[\w/#-])?|\d+(?:\.\d+)+|\b(?:a\.m\.|p\.m\.)", re.I)
+KEEP = re.compile(r"(?:[A-Za-z0-9-]+\.)+(?:ca|com|org|net|app|io)\b(?:/[\w./#-]*[\w/#-])?|\d+(?:\.\d+)+", re.I)
+def _short(s):
+    """short forms lose their dots and never break a line: Dr. B.V. Raman, e.g., 6 a.m."""
+    s = re.sub(r"\b([ap])\.m\.\s+(?=[A-Z][a-z])", lambda m: m.group(1).upper() + "M\n", s, flags=0)
+    s = re.sub(r"\b([ap])\.m\.(?=\W|$)", lambda m: m.group(1).upper() + "M", s, flags=re.I)
+    s = re.sub(r"\b(?:[A-Za-z]\.){2,}(?=\W|$)", lambda m: m.group(0).replace(".", ""), s)
+    s = re.sub(r"\b(Dr|Mr|Mrs|Ms|St|vs|Jr|Sr|Prof|ch|vol|etc)\.(?=\s+\S)", r"\1", s, flags=re.I)
+    return re.sub(r"\b([A-HJ-Z])\.\s*(?=[A-Z][a-z])", r"\1 ", s)
 def _hide(s):
-    K = []
+    K = []; s = _short(s)
     def put(m): K.append(m.group(0)); return f"\x00{len(K)-1}\x00"
     return KEEP.sub(put, s), K
 def _show(s, K): return re.sub("\x00(\\d+)\x00", lambda m: K[int(m.group(1))], s)
