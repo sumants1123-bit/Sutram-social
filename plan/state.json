@@ -2799,12 +2799,14 @@
     "made": "Two moving stories in Koham's own look. 1 (12 s): Can you read a birth chart? The top number is 5; room left for the poll (Which sign is rising? Leo / Scorpio). 2 (14 s): It's Leo, count 1 to 5, You just read a birth chart, Now read your own, koham.ca; room left for the link sticker.",
     "posting": "By hand in the Instagram app, because no tool can add a poll or link sticker. Link: https://koham.ca/course/the-chariot-and-the-vessel. Not posted yet as of 24 Dec 12:45 PM.",
     "music": "Ahir Bhairav in F sharp (dawn), new for these two.",
-    "measure": "Koham admin, last 7 days: Personal charts cast, Personal first houses traced. Goal from the plan: 10 people start Lesson 1."
+    "measure": "Koham admin, last 7 days: Personal charts cast, Personal first houses traced. Goal from the plan: 10 people start Lesson 1.",
+    "no_periods": "Both stories drawn again without periods and sent at 12:54 PM the same day; the words live in blocks.py. He posts the two videos by hand; the guide picture is not for posting."
   },
   "no_periods_rule_24dec": {
     "said": "Sumant, Thu 24 Dec 2026, 12:45 PM: 'Everything is cool. Make this one strong note that take all the periods out for any and all the future videos or posts.'",
     "rule": "No periods in any video or post: not on screen, not in the caption, not in an X post, not on a carousel slide, not in a story. A new line does the job of a period. No '...' or the Sanskrit danda either. Dots stay only in web addresses, verse numbers, decimals.",
     "how": "tools/reel/noperiods.py: tidy(s) for on-screen lines (already inside text() of every reel engine), caption(s) turns a caption into lines; `python3 tools/reel/noperiods.py <script.py|caption.txt>` stops if one is left; tools/check_caption.py now fails on any period; tools/muse.py applies it to slides and captions.",
-    "booked_posts_cleaned": "All 9 Instagram and 7 X posts booked from 24 Dec to 1 Jan: reels drawn again with tools/reel/rewords.py (same pictures, timing and sound), slide 8 of the Saturn and Rahu carousels, every caption. Same slots."
+    "booked_posts_cleaned": "All 9 Instagram and 7 X posts booked from 24 Dec to 1 Jan: reels drawn again with tools/reel/rewords.py (same pictures, timing and sound), slide 8 of the Saturn and Rahu carousels, every caption. Same slots.",
+    "done": "Thu 24 Dec, 1:10 PM: all 16 booked posts swapped in Buffer and read back; each matches captions/ or x-drafts/ and keeps its old time."
   }
 }
