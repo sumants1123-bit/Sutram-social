@@ -22,7 +22,8 @@ The Whole Sky, Not One Planet, which replaces both Saturn posts. Her house rule,
 by house() below (a gloss that explains the word stays), and told to Sumant like a FIX."""
 import json, os, re, sys, html as H
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
+sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'reel'))
+from noperiods import tidy, found, caption as no_periods
 import look as L
 import render_look as RL
 from playwright.sync_api import sync_playwright
@@ -168,6 +169,11 @@ def sentences(t):
     return [s for s in re.split(r'(?<=[.?!])\s+(?=[A-Z(])', t.strip()) if s]
 
 
+def nd(t):
+    """no periods on a slide (Sumant, 24 Dec 2026): each sentence on its own line instead"""
+    return '<br>'.join(gloss(tidy(x)) for x in sentences(t)) if found(t) else gloss(t)
+
+
 def gloss(t):
     """a parenthesis inside a lead is set smaller, as a gloss"""
     return re.sub(r'\(([^)]*)\)', lambda m: f'<span class="gl">({m.group(1)})</span>', esc(t))
@@ -277,12 +283,12 @@ def cover(p, D, P, s):
         o.append(f'<div class="t" style="font-size:{size * s:.1f}px;max-width:900px;text-wrap:balance">{esc(tt)}</div>')
         o.append(rule(P, s, 34))
         o.append(f'<div class="lab" style="font-size:{23 * s:.1f}px;margin-top:{44 * s:.0f}px">What you will learn</div>'
-                 f'<div class="sub" style="margin-top:{14 * s:.0f}px;font-size:{52 * s:.1f}px">{esc(D["open"]["learn"])}</div>')
+                 f'<div class="sub" style="margin-top:{14 * s:.0f}px;font-size:{52 * s:.1f}px">{nd(D["open"]["learn"])}</div>')
         return ''.join(o)
     if p.get('question'): o.append(f'<div class="cv-q" style="font-size:{23 * s:.1f}px">{esc(p["question"])}</div>')
     tt = p['title']; size = 112 if len(tt) <= 18 else 100 if len(tt) <= 26 else 88
     o.append(f'<div class="t" style="font-size:{size * s:.1f}px">{esc(tt)}</div>')
-    if p.get('subtitle'): o.append(rule(P, s, 30) + f'<div class="sub" style="margin-top:{22 * s:.0f}px;font-size:{46 * s:.1f}px;max-width:860px">{esc(p["subtitle"])}</div>')
+    if p.get('subtitle'): o.append(rule(P, s, 30) + f'<div class="sub" style="margin-top:{22 * s:.0f}px;font-size:{46 * s:.1f}px;max-width:860px">{nd(p["subtitle"])}</div>')
     return ''.join(o)
 
 
@@ -290,7 +296,7 @@ def statement(t, D, P, s):
     lab, rest = split_label(t); o = []
     if lab: o.append(f'<div class="lab" style="font-size:{23 * s:.1f}px;margin-bottom:{24 * s:.0f}px">{esc(lab)}</div>')
     n = len(rest); size = 124 if n <= 24 else 112 if n <= 40 else 98 if n <= 62 else 86 if n <= 90 else 76
-    o.append(f'<div class="st" style="font-size:{size * s:.1f}px">{gloss(rest)}</div>')
+    o.append(f'<div class="st" style="font-size:{size * s:.1f}px">{nd(rest)}</div>')
     o.append(rule(P, s, 40))
     return ''.join(o)
 
@@ -305,9 +311,9 @@ def prose(t, D, P, s, label=None):
     o = []
     if lab: o.append(f'<div class="lab" style="font-size:{23 * s:.1f}px;margin-bottom:{24 * s:.0f}px">{esc(lab)}</div>')
     n = len(lead); size = 80 if n <= 60 else 72 if n <= 100 else 64 if n <= 140 else 58
-    o.append(f'<div class="lead" style="font-size:{size * s:.1f}px">{gloss(lead)}</div>')
-    if more: o.append(f'<div class="bd" style="font-size:{40 * s:.1f}px;margin-top:{30 * s:.0f}px">{gloss(" ".join(more))}</div>')
-    if closing: o.append(f'<div class="cl" style="font-size:{50 * s:.1f}px;margin-top:{30 * s:.0f}px">{gloss(closing)}</div>')
+    o.append(f'<div class="lead" style="font-size:{size * s:.1f}px">{nd(lead)}</div>')
+    if more: o.append(f'<div class="bd" style="font-size:{40 * s:.1f}px;margin-top:{30 * s:.0f}px">{nd(" ".join(more))}</div>')
+    if closing: o.append(f'<div class="cl" style="font-size:{50 * s:.1f}px;margin-top:{30 * s:.0f}px">{nd(closing)}</div>')
     return ''.join(o)
 
 
@@ -324,7 +330,7 @@ def moons(t, D, P, s):
     for i in range(1, len(parts), 3):
         sign, house, line = parts[i], parts[i + 1], parts[i + 2].strip()
         rows += (f'<div class="mrow" style="grid-template-columns:{320 * s:.0f}px 1fr;padding:{24 * s:.0f}px 2px"><div><div class="sg" style="font-size:{41 * s:.1f}px">{esc(sign)} Moon</div>'
-                 f'<div class="hs" style="font-size:{18 * s:.1f}px">{esc(house)} house</div></div><div class="ad" style="font-size:{33 * s:.1f}px">{esc(cap(line))}</div></div>')
+                 f'<div class="hs" style="font-size:{18 * s:.1f}px">{esc(house)} house</div></div><div class="ad" style="font-size:{33 * s:.1f}px">{nd(cap(line))}</div></div>')
     return (f'<div class="lab" style="font-size:{23 * s:.1f}px;margin-bottom:{28 * s:.0f}px;max-width:900px">{esc(head)}</div>'
             f'<div style="width:930px">{rows}</div>')
 
@@ -369,7 +375,7 @@ def plan(n, p, D, log):
 def caption(n, p, log):
     first = (OPEN[n].get('title') or p.get('subtitle')) if n in OPEN else None
     paras = ([first] if first else []) + p['caption']   # the opening rule: plain words first
-    return '\n\n'.join(paras) + '\n\nsutram.ca\nsutram.ca/newsletter'       # Sumant, 9 Dec 2026: sutram.ca first now, asksutram.com goes private
+    return no_periods('\n\n'.join(paras)) + '\n\nsutram.ca\nsutram.ca/newsletter'       # Sumant, 9 Dec 2026: sutram.ca first now, asksutram.com goes private
 
 
 def film(pg, html, fn, out, pid, i):

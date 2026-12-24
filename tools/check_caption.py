@@ -1,5 +1,7 @@
 """Check captions against Sutram's voice rules. Usage: python3 tools/check_caption.py captions/<id>.txt ..."""
-import sys, re
+import sys, re, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'reel'))
+from noperiods import found
 BANNED=['journey','delve','tapestry','realm','unlock','unleash','elevate','embrace','navigate','resonate','profound','essence',
  'transformative','cosmic','celestial','align','manifest','sacred','timeless','deep dive','explore','discover','insight',
  'sit with','hold space','at its core','goes deeper','dive into','vibrant','seamless','intricate','crucial','pivotal','foster',
@@ -13,9 +15,6 @@ for f in sys.argv[1:]:
     hits=[w for w in BANNED if re.search(r'\b'+re.escape(w),low)]
     if hits: issues.append('banned words: '+', '.join(hits))
     if re.search(r"\bnot (just|only|merely)\b.*\bbut\b",low): issues.append('"not X but Y" construction')
-    first=t.splitlines()[0]
-    if first.endswith('.'): issues.append('first line ends with a period')
-    for line in t.splitlines():
-        if ':' in line[:40] and line.endswith('.') and len(line)<120: issues.append(f'list line ends with a period: {line[:50]}')
+    for x in found(t): issues.append(f'period (Sumant, 24 Dec 2026: none in any video or post): {x}')
     print(f, 'OK' if not issues else 'FIX: '+'; '.join(issues)); ok=ok and not issues
 sys.exit(0 if ok else 1)

@@ -26,14 +26,14 @@ ID = 'are-you-your-thoughts'
 WORK = f'/tmp/reel/{ID}'
 
 # ---------------- the words ----------------
-REFRAIN_LINE = ('चिदानन्दरूपः शिवोऽहं शिवोऽहम्', 'I am consciousness and bliss. I am Shiva, I am Shiva.')
-V1 = [('मनोबुद्ध्यहङ्कार चित्तानि नाहं', 'I am not the mind, the intellect, the ego, or memory.'),
-      ('न च श्रोत्रजिह्वे न च घ्राणनेत्रे', 'Not the ears or the tongue, not the nose or the eyes.'),
-      ('न च व्योम भूमिर्न तेजो न वायुः', 'Not space, not earth, not fire, not air.'),
+REFRAIN_LINE = ('चिदानन्दरूपः शिवोऽहं शिवोऽहम्', 'I am consciousness and bliss, I am Shiva, I am Shiva')
+V1 = [('मनोबुद्ध्यहङ्कार चित्तानि नाहं', 'I am not the mind, the intellect, the ego, or memory'),
+      ('न च श्रोत्रजिह्वे न च घ्राणनेत्रे', 'Not the ears or the tongue, not the nose or the eyes'),
+      ('न च व्योम भूमिर्न तेजो न वायुः', 'Not space, not earth, not fire, not air'),
       REFRAIN_LINE]
-V3 = [('न मे द्वेषरागौ न मे लोभमोहौ', 'No hatred, no clinging, no greed, no confusion.'),
-      ('मदो नैव मे नैव मात्सर्यभावः', 'No pride, no envy in me.'),
-      ('न धर्मो न चार्थो न कामो न मोक्षः', 'No duty, no wealth, no desire, no liberation.'),
+V3 = [('न मे द्वेषरागौ न मे लोभमोहौ', 'No hatred, no clinging, no greed, no confusion'),
+      ('मदो नैव मे नैव मात्सर्यभावः', 'No pride, no envy in me'),
+      ('न धर्मो न चार्थो न कामो न मोक्षः', 'No duty, no wealth, no desire, no liberation'),
       REFRAIN_LINE]
 D1 = [S.deva(dv, 56, ASH, S.MAXW) for dv, _ in V1]
 D3 = [S.deva(dv, 56, ASH, S.MAXW) for dv, _ in V3]
@@ -86,7 +86,7 @@ def chart(c, t):
     if a <= 0.003:
         return
     S.spaced(c, 'IN YOUR CHART', 540, 430, font('in500', 28), GOLD, a, 6.0)
-    for k, (g, what) in enumerate((('The Moon', 'is the mind.'), ('Mercury', 'is the intellect.'), ('The Sun', 'is the sense of I.'))):
+    for k, (g, what) in enumerate((('The Moon', 'is the mind'), ('Mercury', 'is the intellect'), ('The Sun', 'is the sense of I'))):
         u = ease(clamp((t - (CHART_T0 + 0.3 + 0.45 * k)) / 0.7)) * a
         y = 534 + 78 * k + 10 * (1 - u)
         text(c, f'{g} {what}', 540, y, font('fr500i', 56), MOON if k == 0 else ASH, u, 'center')
@@ -95,7 +95,7 @@ def chart(c, t):
     u = ease(clamp((t - (CHART_T0 + 2.5)) / 0.8)) * a
     S.tripundra(c, 826, u, 110)
     text(c, 'The verses point to the one', 540, 906 + 8 * (1 - u), font('in400', 36), ASH_SOFT, u, 'center')
-    text(c, 'who sees all three.', 540, 954 + 8 * (1 - u), font('in400', 36), ASH_SOFT, u, 'center')
+    text(c, 'who sees all three', 540, 954 + 8 * (1 - u), font('in400', 36), ASH_SOFT, u, 'center')
 
 
 def question(c, t):
@@ -107,7 +107,7 @@ def question(c, t):
     text(c, 'A question to carry today', 540, 640, font('in500', 30), GOLD, u1, 'center')
     u2 = ease(clamp((t - (Q_T0 + 0.6)) / 0.8)) * a
     text(c, 'When a mood arrives today,', 540, 736 + 10 * (1 - u2), font('fr600', 54), ASH, u2, 'center')
-    text(c, 'pause and name it in one word.', 540, 802 + 10 * (1 - u2), font('fr600', 54), ASH, u2, 'center')
+    text(c, 'pause and name it in one word', 540, 802 + 10 * (1 - u2), font('fr600', 54), ASH, u2, 'center')
     u3 = ease(clamp((t - (Q_T0 + 1.8)) / 0.8)) * a
     text(c, 'Was this reaction chosen,', 540, 900 + 10 * (1 - u3), font('fr500i', 54), MOON, u3, 'center')
     text(c, 'or was it learned long ago?', 540, 966 + 10 * (1 - u3), font('fr500i', 54), MOON, u3, 'center')

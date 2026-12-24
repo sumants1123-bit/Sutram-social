@@ -26,8 +26,8 @@ D2 = deva('श्रोत्रस्य श्रोत्रं मनसो 
 
 HEAD = (540, 1196)
 HEART = (540, 1318)
-WORDS = ['work', 'dinner?', 'what if...', 'they said', 'later', 'my phone', 'tomorrow', 'am I late?', 'that email',
-         'why me?', 'remember to...', 'one more thing', 'rent', 'did I lock it?']
+WORDS = ['work', 'dinner?', 'what if', 'they said', 'later', 'my phone', 'tomorrow', 'am I late?', 'that email',
+         'why me?', 'remember to', 'one more thing', 'rent', 'did I lock it?']
 rng = np.random.default_rng(23)
 THOUGHTS = []
 tt, gap = 6.0, 0.9
@@ -90,17 +90,17 @@ E = dict(
     title=['Who thinks', 'my thoughts?'],
     source_line='Kena Upanishad 1.1 to 1.2',
     source_gloss='Kena: by whom?',
-    beats=[['Thoughts arrive all day.', 'You never sent for them.'],
-           ['Watch them come and go,', 'like weather.'],
-           ['Something sees every one.', 'It stays.']],
+    beats=[['Thoughts arrive all day', 'You never sent for them'],
+           ['Watch them come and go,', 'like weather'],
+           ['Something sees every one', 'It stays']],
     kicker_verse='KENA UPANISHAD 1.1 TO 1.2',
     e1=['Sent by whom does the mind fly out?'],
     e2=['It is the ear of the ear,'],
-    e2_big='the mind of the mind.',
+    e2_big='the mind of the mind',
     word='kena', word_gloss='BY WHOM?',
-    mean_big=['A thought appears,', 'and you notice it.'],
-    mean_small=['The Upanishad points to what notices:', 'the mind behind the mind.'],
-    chart_big=['The Moon is the mind.'],
+    mean_big=['A thought appears,', 'and you notice it'],
+    mean_small=['The Upanishad points to what notices:', 'the mind behind the mind'],
+    chart_big=['The Moon is the mind'],
     chart_src='Brihat Parashara Hora Shastra, chapter 3',
     chart_small=['Find your Moon on your free chart', 'at sutram.ca'],
     question=['Did you choose your next thought', 'before it appeared?'],

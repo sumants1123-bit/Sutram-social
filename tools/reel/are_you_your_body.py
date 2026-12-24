@@ -23,13 +23,13 @@ REPO = S.REPO
 ID = 'are-you-your-body'
 WORK = f'/tmp/reel/{ID}'
 
-V2 = [('न च प्राणसंज्ञो न वै पञ्चवायुः', 'Not the breath of life, not its five currents.'),
-      ('न वा सप्तधातुः न वा पञ्चकोशः', "Not the body's seven tissues, not its five layers."),
-      ('न वाक्पाणिपादं न चोपस्थपायु', 'Not speech, not hands or feet, not any organ of action.'),
+V2 = [('न च प्राणसंज्ञो न वै पञ्चवायुः', 'Not the breath of life, not its five currents'),
+      ('न वा सप्तधातुः न वा पञ्चकोशः', "Not the body's seven tissues, not its five layers"),
+      ('न वाक्पाणिपादं न चोपस्थपायु', 'Not speech, not hands or feet, not any organ of action'),
       A.REFRAIN_LINE]
-V6 = [('अहं निर्विकल्पो निराकाररूपो', 'I am beyond thought, without form.'),
-      ('विभुत्वाच्च सर्वत्र सर्वेन्द्रियाणाम्', 'I am everywhere, behind all the senses.'),
-      ('न चासङ्गतं नैव मुक्तिर्न मेयः', 'Never bound, never freed, never measured.'),
+V6 = [('अहं निर्विकल्पो निराकाररूपो', 'I am beyond thought, without form'),
+      ('विभुत्वाच्च सर्वत्र सर्वेन्द्रियाणाम्', 'I am everywhere, behind all the senses'),
+      ('न चासङ्गतं नैव मुक्तिर्न मेयः', 'Never bound, never freed, never measured'),
       A.REFRAIN_LINE]
 D2 = [S.deva(dv, 56, ASH, S.MAXW) for dv, _ in V2]
 D6 = [S.deva(dv, 56, ASH, S.MAXW) for dv, _ in V6]
@@ -60,13 +60,13 @@ def chart(c, t):
     u = ease(clamp((t - (t0 + 0.3)) / 0.7)) * a
     text(c, 'Your rising sign', 540, 540 + 10 * (1 - u), font('fr500i', 60), MOON, u, 'center')
     u = ease(clamp((t - (t0 + 0.75)) / 0.7)) * a
-    text(c, 'is the vessel you ride in.', 540, 620 + 10 * (1 - u), font('fr500i', 60), ASH, u, 'center')
+    text(c, 'is the vessel you ride in', 540, 620 + 10 * (1 - u), font('fr500i', 60), ASH, u, 'center')
     u = ease(clamp((t - (t0 + 1.6)) / 0.7)) * a
     text(c, "Sutram's reading", 540, 690, font('in400', 26), ASH_DIM, u, 'center')
     u = ease(clamp((t - (t0 + 2.3)) / 0.8)) * a
     S.tripundra(c, 766, u, 110)
     text(c, 'Verse 6 points to the rider,', 540, 846 + 8 * (1 - u), font('in400', 36), ASH_SOFT, u, 'center')
-    text(c, 'beyond thought, without form.', 540, 894 + 8 * (1 - u), font('in400', 36), ASH_SOFT, u, 'center')
+    text(c, 'beyond thought, without form', 540, 894 + 8 * (1 - u), font('in400', 36), ASH_SOFT, u, 'center')
 
 
 def question(c, t):
@@ -77,7 +77,7 @@ def question(c, t):
     S.tripundra(c, 540, u1, 110)
     text(c, 'A question to carry today', 540, 620, font('in500', 30), GOLD, u1, 'center')
     u2 = ease(clamp((t - (A.Q_T0 + 0.6)) / 0.8)) * a
-    for k, ln in enumerate(('The next time you walk into a room,', 'notice what your body does', 'before you have decided anything.')):
+    for k, ln in enumerate(('The next time you walk into a room,', 'notice what your body does', 'before you have decided anything')):
         text(c, ln, 540, 712 + 62 * k + 10 * (1 - u2), S.fit('fr600', 50, ln, S.MAXW), ASH, u2, 'center')
     u3 = ease(clamp((t - (A.Q_T0 + 1.9)) / 0.8)) * a
     text(c, 'Who is the one noticing?', 540, 940 + 10 * (1 - u3), font('fr500i', 60), MOON, u3, 'center')

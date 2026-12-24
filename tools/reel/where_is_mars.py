@@ -119,7 +119,11 @@ def fold(x):
     return ((x + 180) % 360) - 180
 
 
+from noperiods import tidy
+
+
 def text(c, s, x, y, f, hexc, a=1.0, align='left'):
+    s = tidy(s)      # Sumant, 24 Dec 2026: no periods in any video or post
     if a <= 0.003:
         return
     w = f.measureText(s)
