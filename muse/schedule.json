@@ -1,5 +1,5 @@
 {
- "note": "Muse's posts, Dec 2026 to Feb 2027. Times are Toronto. 'proposed': Muse gave no date, Claude picked one (Sumant to confirm). status: planned | scheduled (with buffer_id) | sent | draft (held in Buffer's drafts). 9 Dec: the course brief's rules (plan/koham_course_brief.txt) cover every post from now on. Rebuild a post with tools/muse.py and check it against the brief before scheduling it; sky and forecast posts go to Sumant first. 12 Dec 2026 11:25 AM, Sumant: \"Keep taking all these decisions independently\" (his answer when asked to pick a slot for the retrograde post and whether he wanted to see that sky post first). So Claude picks slots and schedules every Muse post itself, sky posts included, after checking each against the brief and the opening rule, and tells him afterwards. 14 Dec 2026 (strategy v2, point 2): Muse's carousels go out at most 2 a week, on Monday 12 PM and Wednesday 10 AM, X one hour later; a dated sky post keeps its day and takes one of that week's two. 'How to read 2027' moved first in January because it is about the new year. Every post is rebuilt with tools/muse.py (the brief and the plain-words opening) before it goes into Buffer.",
+ "note": "25 Dec 2026, Sumant: at most 3 or 4 Instagram posts a week in all, so Muse's carousels go out at most 1 a week, Thursday 12 PM. Saturn is Thu 7 Jan and Rahu Thu 14 Jan. Nothing after Rahu is booked: the later dates below are old proposals, and each post needs his yes first (rule of 21 Dec). Muse's posts, Dec 2026 to Feb 2027. Times are Toronto. 'proposed': Muse gave no date, Claude picked one (Sumant to confirm). status: planned | scheduled (with buffer_id) | sent | draft (held in Buffer's drafts). 9 Dec: the course brief's rules (plan/koham_course_brief.txt) cover every post from now on. Rebuild a post with tools/muse.py and check it against the brief before scheduling it; sky and forecast posts go to Sumant first. 12 Dec 2026 11:25 AM, Sumant: \"Keep taking all these decisions independently\" (his answer when asked to pick a slot for the retrograde post and whether he wanted to see that sky post first). So Claude picks slots and schedules every Muse post itself, sky posts included, after checking each against the brief and the opening rule, and tells him afterwards. 14 Dec 2026 (strategy v2, point 2): Muse's carousels go out at most 2 a week, on Monday 12 PM and Wednesday 10 AM, X one hour later; a dated sky post keeps its day and takes one of that week's two. 'How to read 2027' moved first in January because it is about the new year. Every post is rebuilt with tools/muse.py (the brief and the plain-words opening) before it goes into Buffer.",
  "posts": [
   {
    "id": "muse-graha-1-sun",
@@ -86,22 +86,22 @@
   {
    "id": "muse-graha-7-saturn",
    "n": 9,
-   "at": "2026-12-28T12:00:00-05:00",
+   "at": "2027-01-07T12:00:00-05:00",
    "status": "scheduled",
    "buffer_ig": "6b1d6416eb81417f37172337",
    "buffer_x": "6b1d6418669944ad5fdeec4a",
    "x_at": "one hour after the Instagram time",
-   "note": "12 Dec 10 AM: rebuilt (commit 84a0409) with the plain-words opening ('Work, limits, and the slow road'); 'a planet' glossed. Scheduled Mon 14 Dec 8:20 PM by the reminder; read back as scheduled. 14 Dec 8:25 PM: moved from 2026-12-23T10:00:00-05:00 to keep Muse's carousels at 2 a week (strategy v2, point 2); X one hour later."
+   "note": "12 Dec 10 AM: rebuilt (commit 84a0409) with the plain-words opening ('Work, limits, and the slow road'); 'a planet' glossed. Scheduled Mon 14 Dec 8:20 PM by the reminder; read back as scheduled. 14 Dec 8:25 PM: moved from 2026-12-23T10:00:00-05:00 to keep Muse's carousels at 2 a week (strategy v2, point 2); X one hour later. 25 Dec 9:20 PM: moved from 2026-12-28T12:00:00-05:00 (at most 3 or 4 posts a week)."
   },
   {
    "id": "muse-graha-8-rahu",
    "n": 10,
-   "at": "2026-12-30T10:00:00-05:00",
+   "at": "2027-01-14T12:00:00-05:00",
    "status": "scheduled",
    "buffer_ig": "6b1d64206424bceeb223805c",
    "buffer_x": "6b1d6422eb81417f371723af",
    "x_at": "one hour after the Instagram time",
-   "note": "12 Dec 10 AM: rebuilt (commit 84a0409) with the plain-words opening ('Hunger, ambition, and the pull of the new'); 'a shadow planet' glossed. Scheduled Mon 14 Dec 8:20 PM by the reminder; read back as scheduled. 14 Dec 8:25 PM: moved from 2026-12-25T18:30:00-05:00 to keep Muse's carousels at 2 a week (strategy v2, point 2); X one hour later."
+   "note": "12 Dec 10 AM: rebuilt (commit 84a0409) with the plain-words opening ('Hunger, ambition, and the pull of the new'); 'a shadow planet' glossed. Scheduled Mon 14 Dec 8:20 PM by the reminder; read back as scheduled. 14 Dec 8:25 PM: moved from 2026-12-25T18:30:00-05:00 to keep Muse's carousels at 2 a week (strategy v2, point 2); X one hour later. 25 Dec 9:20 PM: moved from 2026-12-30T10:00:00-05:00 (at most 3 or 4 posts a week)."
   },
   {
    "id": "muse-extra-sade-sati",

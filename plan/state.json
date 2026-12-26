@@ -2519,11 +2519,11 @@
       "scenes": "plain opening 'Are you your body and breath?'; verse 2; verse 6; 'In your chart: your rising sign is the vessel you ride in' marked Sutram's reading (Lesson 1); Lesson 1's mirror question word for word; end card.",
       "english": "verse 2 line 3 (upastha, payu: the organs of generation and excretion) rendered 'not any organ of action' (the five organs of action), to keep it plain",
       "sound": "-18.2 LUFS, peak -5.4 dBFS",
-      "plan": "IG reel Sat 26 Dec 6:30 PM, X 8 PM",
+      "plan": "IG reel Mon 28 Dec 6:30 PM, X 8 PM (moved 25 Dec from Sat 26 Dec: at most 3 or 4 posts a week)",
       "status": "scheduled 19 Dec",
       "buffer": {
-        "ig": "6b2733df8853afb10bfcc6d0 reel Sat 26 Dec 6:30 PM",
-        "x": "6b2733e1425e7504c47322f8 Sat 26 Dec 8 PM"
+        "ig": "6b2733df8853afb10bfcc6d0 reel Mon 28 Dec 6:30 PM",
+        "x": "6b2733e1425e7504c47322f8 Mon 28 Dec 8 PM"
       }
     },
     "week_21dec": "Reels in the week of 21 Dec: Mon 21 Shivoham, Thu 24 'Are you your thoughts and moods?', Sat 26 'Are you your body and breath?'. Strategy v2 asks for 4: video 2 'Who says I?' is the fourth, for Tue 22 Dec 6:30 PM (reminder set for Sun 20 Dec)."
@@ -2551,11 +2551,11 @@
         "q": "Am I already whole?",
         "src": "Isha Upanishad peace verse",
         "status": "scheduled 20 Dec",
-        "plan": "IG reel Mon 28 Dec 6:30 PM, X 8 PM",
+        "plan": "IG reel Tue 5 Jan 2027 6:30 PM, X 8 PM (moved 25 Dec from Mon 28 Dec: at most 3 or 4 posts a week)",
         "files": "tools/reel/bts_purnam.py; posts/purnam-adah/",
         "sources": "wisdomlib Ishavasya with Shankara (Sitarama), read 20 Dec",
         "buffer": {
-          "ig": "6b281a54544619e16029dde8 Mon 28 Dec 6:30 PM",
+          "ig": "6b281a54544619e16029dde8 Tue 5 Jan 2027 6:30 PM",
           "x": "6b281a561ade8fa540b352a1 8 PM"
         }
       },
@@ -2565,11 +2565,11 @@
         "q": "Who thinks my thoughts?",
         "src": "Kena 1.1 to 1.2",
         "status": "scheduled 20 Dec",
-        "plan": "IG reel Tue 29 Dec 6:30 PM, X 8 PM",
+        "plan": "IG reel Tue 12 Jan 2027 6:30 PM, X 8 PM (moved 25 Dec from Tue 29 Dec: at most 3 or 4 posts a week)",
         "files": "tools/reel/bts_kena.py; posts/kena/",
         "sources": "alambayana.github.io/upanishad/kena, read 20 Dec",
         "buffer": {
-          "ig": "6b281a5b544619e16029e2b4 Tue 29 Dec 6:30 PM",
+          "ig": "6b281a5b544619e16029e2b4 Tue 12 Jan 2027 6:30 PM",
           "x": "6b281a5dcdca2b4c2aa1e3df 8 PM"
         }
       },

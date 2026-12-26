@@ -5,21 +5,22 @@
 2. What is already built gets scheduled, at a sensible time. Do not cancel it and do not publish it on the spot
    ("schedule it and post it").
 3. The weekly review and every scheduled run may read numbers and suggest, and nothing more.
+4. At most 3 Instagram posts a week, 4 at the very most (Sumant, Fri 25 Dec 2026, 8:18 PM). Reels and carousels count
+   together, Sunday to Saturday, Toronto time. No review or scheduled run may raise this number; only he can.
 This replaces the 9 Dec "don't worry about asking me every time".
 
-## Current strategy (v3, from 21 Dec 2026)
-1. Reels are the backbone: at least 4 a week, mind and Koham topics, each opening with a plain question
+## Current strategy (v4, from 25 Dec 2026)
+1. Reels are the backbone: 1 or 2 of each week's 3 posts, mind and Koham topics, each opening with a plain question
    (his 9:50 AM rule). The question-led teaching reels hold 9 to 18 s of watch; quote reels hold 2 to 4 s.
-   At least 4 of each week's reels are teaching reels built on one everyday picture (the chariot, salt in water,
-   a stamp that says "mine"): that is what got 32 shares and 52 saves. Short quote reels count as extras, at most 2
-   a week; in 3 tries they got 0 saves.
-2. Carousels: Muse's graha posts stay, at most 2 a week (median 34 views each over 14 posts in 28 days).
+   Teaching reels built on one everyday picture (the chariot, salt in water, a stamp that says "mine") come first:
+   that is what got 32 shares and 52 saves. Short quote reels got 0 saves in 3 tries, so they no longer get a place.
+2. Carousels: Muse's graha posts stay, at most 1 a week, Thursday 12 PM (median 34 views each over 14 posts in 28 days).
    The reel test is promising: the retrograde slide reel had 117 views in 10 hours, 3.4x a carousel, but only
    2.3 s of watch. Next test: one Muse graha post as a short reel (30 to 45 s, question first, one idea, end card),
    not a slide-by-slide read. If it beats 100 views and 2 saves at 3 days old, Muse's posts move to reels.
 3. Quote cards become 8 to 12 second moving reels (single quote images are the weakest format, median 6 views).
-4. 5 to 8 Instagram posts a week, with every extra slot going to a reel. Volume is fine when it is reels:
-   the week of 7 Dec had 11 posts (5 reels) and the most reach ever, even without the chariot reel.
+4. The week's shape: Tuesday 6:30 PM a reel, Thursday 12 PM a carousel, Saturday one more only when he says yes to it.
+   The fourth place is for a special day in the sky (Mars turns back on Sun 10 Jan 2027). An empty place stays empty.
 5. NEW: turn viewers into readers. Instagram captions do not make links clickable, and the best week (2,162 reach)
    brought 1 Letter sign-up and 0 follows. Every reel's last 2 seconds show "Free Sunday Letter: link in bio",
    and the bio link stays sutram.ca/newsletter. Captions still end sutram.ca then sutram.ca/newsletter.
@@ -27,6 +28,16 @@ This replaces the 9 Dec "don't worry about asking me every time".
    with 0 clicks in two weeks, so the other X posts are not worth the effort. The queue from 21 Dec is already
    reels only.
 7. Reviewed every Sunday evening by a scheduled task (plan/analytics.md keeps the log).
+
+## Changes 25 Dec and why
+- Sumant asked for a maximum of 3 or 4 posts a week. The four weeks before had 7, 12, 8 and 8 through Buffer,
+  plus 2 videos he posted himself on 24 Dec.
+- The seven booked posts were spread out, none removed. Instagram, Toronto time:
+  Mon 28 Dec 6:30 PM Are you your body and breath? · Thu 31 Dec 6:30 PM What is real? · Fri 1 Jan 8:30 AM Who remains
+  when I sleep? · Tue 5 Jan 6:30 PM Am I already whole? · Thu 7 Jan 12 PM Saturn · Tue 12 Jan 6:30 PM Who thinks my
+  thoughts? · Thu 14 Jan 12 PM Rahu. The two New Year reels keep their days because their words name them.
+- X: each reel's mirror moved with it (same day, 8 PM; 10 AM on 1 Jan).
+- Watch: whether each post gets more views and saves when there are fewer of them. Compare with the 28 days before 27 Dec.
 
 ## Changes 20 Dec and why
 - Point 1: teaching reels on one everyday picture get the priority; quote reels capped at 2 a week. This week's 7 reels
@@ -54,7 +65,7 @@ This replaces the 9 Dec "don't worry about asking me every time".
   13 Dec keep their own endings.
 - Gap to fill: the week of 21 Dec has no reel yet (2 Muse carousels only). The next reels come from the Koham video list.
 
-Rules that never change: graha never planet; no em dashes; no periods in any video or post (Sumant, 24 Dec 2026); the course brief's rules (plan/koham_course_brief.txt);
+Rules that never change: at most 3 Instagram posts a week, 4 at the very most (Sumant, 25 Dec 2026); graha never planet; no em dashes; no periods in any video or post (Sumant, 24 Dec 2026); the course brief's rules (plan/koham_course_brief.txt);
 every post ends with sutram.ca then sutram.ca/newsletter; positions only from the engine;
 every reel has its own soundtrack (its own raga, key, lead instrument and texture, a new recipe in tools/reel/rescore.py,
 never reused; Sumant's ask on 20 Dec 2026, logged in plan/state.json music_rule_20dec).
